@@ -132,7 +132,7 @@ def main() -> int:
     batch_size = 8
     losses: list[float] = []
     t0 = time.perf_counter()
-    for ep in range(epochs):
+    for _ep in range(epochs):
         random.shuffle(encoded)
         tot = 0.0
         steps = 0

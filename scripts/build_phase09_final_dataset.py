@@ -23,7 +23,7 @@ import json
 import re
 import shutil
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -1213,7 +1213,7 @@ def main() -> None:
     # vs v1, v2, v3 Jaccard
     max_prior_jaccard = 0.0
     prior_dups: list[dict[str, Any]] = []
-    for qid, sp, tset in q_toks:
+    for qid, _sp, tset in q_toks:
         for ver, pqid, ptset in prior_queries:
             jac = jaccard(tset, ptset)
             if jac > max_prior_jaccard:
@@ -1297,7 +1297,7 @@ def main() -> None:
         "dataset_id": "stratum_py_real_final_v1",
         "evaluation_label": "final_hard_semantic_and_temporal_absence_v1",
         "authorship_origin": "ai_authored_stage_a_pending_human_sample_review",
-        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "created_at_utc": datetime.now(UTC).isoformat(),
         "protocol_id": "stratum_eval_v1",
         "protocol_sha256": protocol_sha,
         "addendum_id": "stratum_eval_v1_addendum_p09",

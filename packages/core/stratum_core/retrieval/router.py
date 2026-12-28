@@ -56,7 +56,8 @@ class RouterSignals:
 
 @dataclass(frozen=True)
 class AdaptiveRouteResult:
-    action: str  # dynamic_only|parametric_only|dual_rrf_weighted|abstain|degraded_dynamic_only|unavailable
+    # dynamic_only|parametric_only|dual_rrf_weighted|abstain|degraded_dynamic_only|unavailable
+    action: str
     reason: str
     degraded: bool
     policy_sha256: str

@@ -46,7 +46,8 @@ select = ["E", "F", "I", "B", "UP", "S", "SIM"]
 ignore = ["S101"]  # allow assert in tests (scoped below too)
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**/*.py" = ["S101", "S105", "S106", "S107"]
+"tests/**/*.py" = ["E501", "S101", "S105", "S106", "S107", "S603"]
+"scripts/**/*.py" = ["E501", "E731", "E741", "S311", "S603", "S607"]
 "db/migrations/**/*.py" = ["E501"]
 
 [tool.mypy]

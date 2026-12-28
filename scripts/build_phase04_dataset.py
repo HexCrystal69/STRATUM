@@ -14,9 +14,7 @@ Zero third-party source code is committed to Git; zero external LLM APIs are cal
 import ast
 import hashlib
 import json
-import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile

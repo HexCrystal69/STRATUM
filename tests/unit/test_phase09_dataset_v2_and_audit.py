@@ -35,7 +35,7 @@ def test_v2_manifest_hashes_and_adjudication_rules() -> None:
     assert _raw(MANIFEST_DIR / "phase09_absence_evidence_v2.json") == m2["absence_evidence_sha256"]
     assert _raw(MANIFEST_DIR / "phase09_v1_to_v2_adjudication_diff.json") == m2["adjudication_diff_sha256"]
 
-    queries = [json.loads(l) for l in (V2_DIR / "queries.jsonl").open("r", encoding="utf-8")]
+    queries = [json.loads(line) for line in (V2_DIR / "queries.jsonl").open("r", encoding="utf-8")]
     assert len(queries) == 131
     assert m2["unique_family_count_all_splits"] == 101
     assert m2["heldout_family_count"] == 81
@@ -43,7 +43,7 @@ def test_v2_manifest_hashes_and_adjudication_rules() -> None:
 
     # Excluded Row 4 family completely absent (both s0 and s2)
     assert all(q["query_family_id"] != "f9_a969ffbd0d569d" for q in queries)
-    assert all("q9_74b7ee59e6b12b" != q["query_id"] for q in queries)
+    assert all(q["query_id"] != "q9_74b7ee59e6b12b" for q in queries)
 
     # Extracted helpers reclassified honestly
     qmap = {q["query_id"]: q for q in queries}

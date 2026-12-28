@@ -12,12 +12,12 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 
+from stratum_api.auth.passwords import hash_password
 from stratum_api.main import create_app
 from stratum_core.config import Settings
 from stratum_core.storage.db import create_session_factory
 from stratum_core.storage.models import ModelCheckpoint, User
 from stratum_core.types import GlobalRole
-from stratum_api.auth.passwords import hash_password
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 

@@ -206,8 +206,8 @@ def _hardware_info() -> dict[str, Any]:
             info["gpu_name"] = torch.cuda.get_device_name(0)
             props = torch.cuda.get_device_properties(0)
             info["gpu_total_mb"] = round(props.total_memory / (1024 * 1024), 1)
-    except Exception:
-        pass
+    except Exception as exc:
+        info["gpu_probe_error"] = type(exc).__name__
     return info
 
 
@@ -316,7 +316,7 @@ def run_b1_b2_b3(
     ).to(device)
     enc.eval()
 
-    def _embed(texts: list[str], batch_size: int = 64) -> np.ndarray:
+    def _embed(texts: list[str], batch_size: int = 64, _enc: Any = enc) -> np.ndarray:
         vecs: list[np.ndarray] = []
         with torch.no_grad():
             for i in range(0, len(texts), batch_size):
@@ -324,7 +324,7 @@ def run_b1_b2_b3(
                 inputs = tok(
                     batch, padding=True, truncation=True, max_length=256, return_tensors="pt"
                 ).to(device)
-                out = enc(**inputs)
+                out = _enc(**inputs)
                 # CLS pooling + L2 normalize per official BGE card
                 emb = out.last_hidden_state[:, 0]
                 emb = torch.nn.functional.normalize(emb, p=2, dim=1)

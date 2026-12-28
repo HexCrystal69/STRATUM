@@ -107,9 +107,8 @@ def evaluate_promotion_gates(
         "n": metrics.val_retention_n,
     }
     if not c_ret:
-        failed.append(
-            f"val_retention_loss_exceeded ({ret_loss_pp:.2f}pp>{criteria.max_val_retention_loss_pp:.2f}pp)"
-        )
+        max_ret = criteria.max_val_retention_loss_pp
+        failed.append(f"val_retention_loss_exceeded ({ret_loss_pp:.2f}pp>{max_ret:.2f}pp)")
 
     c_acq = acq_delta_pp >= criteria.min_val_acquisition_r1_delta_pp
     checks["val_acquisition_r1_delta_pp"] = {
@@ -121,9 +120,8 @@ def evaluate_promotion_gates(
         "n": metrics.val_acquisition_n,
     }
     if not c_acq:
-        failed.append(
-            f"val_acquisition_below_gate ({acq_delta_pp:.2f}pp<{criteria.min_val_acquisition_r1_delta_pp:.2f}pp)"
-        )
+        min_acq = criteria.min_val_acquisition_r1_delta_pp
+        failed.append(f"val_acquisition_below_gate ({acq_delta_pp:.2f}pp<{min_acq:.2f}pp)")
 
     return PromotionGateResult(
         passed=len(failed) == 0,

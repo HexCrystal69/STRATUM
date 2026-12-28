@@ -441,7 +441,13 @@ def build_dynamic_revision_in_db(
             reused_count += 1
             bytes_reused += raw_len
             staged_entries.append(
-                (m, hit.doc_len, dict(hit.term_freqs_json), hit.entry_payload_sha256, hit.revision_id)
+                (
+                    m,
+                    hit.doc_len,
+                    dict(hit.term_freqs_json),
+                    hit.entry_payload_sha256,
+                    hit.revision_id,
+                )
             )
             checksum_items.append(
                 (
@@ -711,7 +717,11 @@ def rrf_fuse_stair_and_dynamic(
         binfo = branches[sv_id]
         has_p = "parametric_rank" in binfo
         has_d = "dynamic_rank" in binfo
-        route = "both_rrf" if (has_p and has_d) else ("parametric_only_rrf" if has_p else "dynamic_only_rrf")
+        route = (
+            "both_rrf"
+            if (has_p and has_d)
+            else ("parametric_only_rrf" if has_p else "dynamic_only_rrf")
+        )
         fused.append(
             RawCandidate(
                 symbol_version_id_or_address=sv_id,

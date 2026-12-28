@@ -74,7 +74,6 @@ from stratum_core.retrieval.router import (  # noqa: E402
 from stratum_core.retrieval.trie import SnapshotAddressTrie  # noqa: E402
 from stratum_core.retrieval.validation import validate_candidates  # noqa: E402
 from stratum_core.training.serialization import (  # noqa: E402
-    PREFIX_PROMPT_DELIMITER,
     TARGET_PREFIX_SPACE,
     build_masked_sequence,
     compute_module_hints,

@@ -28,7 +28,7 @@ import hashlib
 import json
 import shutil
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -216,7 +216,7 @@ def main() -> None:
         "from_dataset_id": "stratum_py_real_final_v1",
         "from_manifest_sha256": EXPECTED_V1_MANIFEST_INT_SHA,
         "to_dataset_id": "stratum_py_real_final_v2",
-        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "created_at_utc": datetime.now(UTC).isoformat(),
         "pre_outcome_adjudication": True,
         "stage_b_executed_before_diff": False,
         "excluded_rows": excluded_rows,
@@ -238,7 +238,7 @@ def main() -> None:
         "preserved_v1_queries_sha256": EXPECTED_V1_QUERIES_SHA,
         "evaluation_label": "final_hard_semantic_and_temporal_absence_v2",
         "authorship_origin": "ai_authored_stage_a_pending_human_sample_review",
-        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "created_at_utc": datetime.now(UTC).isoformat(),
         "protocol_id": m1["protocol_id"],
         "protocol_sha256": m1["protocol_sha256"],
         "addendum_id": m1["addendum_id"],
@@ -283,12 +283,11 @@ def main() -> None:
     # Build v2 review packet (27 active rows, preserving original v1 row numbers, separated Flagged vs Clean)
     qmap = {q["query_id"]: q for q in v2_queries}
     abs_by_pair = {p["temporal_pair_id"]: p for p in v2_abs_pairs}
-    v1_rows_by_id = {r["query_id"]: r for r in v1_tpl["rows"]}
 
     md = [
         "# STRATUM Phase 09 Stage A — Revised Human Review Packet v2 (`stratum_py_real_final_v2`)",
         "",
-        f"- **Dataset ID:** `stratum_py_real_final_v2` (`131` queries, `101` families across all splits; **`81` held-out families / `80` independent cross-repo semantic clusters**; `4,230` candidate versions)",
+        "- **Dataset ID:** `stratum_py_real_final_v2` (`131` queries, `101` families across all splits; **`81` held-out families / `80` independent cross-repo semantic clusters**; `4,230` candidate versions)",
         f"- **Manifest v2 internal SHA-256:** `{m2_int}` (raw: `{m2_raw}`)",
         f"- **Queries v2 SHA-256:** `{v2_queries_sha}`",
         f"- **Corpus SHA-256 (unchanged):** `{EXPECTED_V1_CORPUS_SHA}`",

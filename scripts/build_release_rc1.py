@@ -135,18 +135,17 @@ def _should_include(rel: Path) -> bool:
         if part in EXCLUDE_DIR_NAMES or part.endswith(".egg-info"):
             return False
     name = parts[-1]
-    if name in EXCLUDE_EXACT_NAMES or name.startswith(".compose.") or name.endswith(".env"):
-        if name != ".env.example":
-            return False
+    if (
+        name in EXCLUDE_EXACT_NAMES or name.startswith(".compose.") or name.endswith(".env")
+    ) and name != ".env.example":
+        return False
     if name.startswith(".") and name not in ALLOW_ROOT_FILES and parts[0] != ".github":
         return False
     if rel.suffix.lower() in EXCLUDE_SUFFIXES:
         return False
     # Never include local generated secrets or backup dumps anywhere
     posix = rel.as_posix().lower()
-    if "protected_primary_backup" in posix or "private_key" in posix:
-        return False
-    return True
+    return not ("protected_primary_backup" in posix or "private_key" in posix)
 
 
 def _collect_files() -> list[Path]:

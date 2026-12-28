@@ -658,7 +658,11 @@ def test_phase10a_all_34_operations_authz_idempotency_and_faults(tmp_path: Path)
         assert final_j.error_code == "RETRY_EXHAUSTED"
 
     # 10. Tampered blob on disk -> validate_candidates rejects tampered artifact (no silent trust)
-    from stratum_core.retrieval.interfaces import CandidateDocument, RawCandidate, RetrievalQueryContext
+    from stratum_core.retrieval.interfaces import (
+        CandidateDocument,
+        RawCandidate,
+        RetrievalQueryContext,
+    )
     from stratum_core.retrieval.validation import validate_candidates
 
     blob_p = store._blob_path(sv_a.blob_sha256)

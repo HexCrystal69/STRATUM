@@ -383,10 +383,10 @@ def run_part_b() -> None:
     bge_enc = AutoModel.from_pretrained(BGE_MODEL_ID, revision=BGE_REVISION, trust_remote_code=False, use_safetensors=True, local_files_only=True).to("cuda")
     bge_enc.eval()
 
-    def _embed(qt: str) -> Any:
+    def _embed(qt: str, _enc: Any = bge_enc) -> Any:
         inp = bge_tok(BGE_QUERY_PREFIX + qt, return_tensors="pt", truncation=True, max_length=256).to("cuda")
         with torch.no_grad():
-            vec = bge_enc(**inp).last_hidden_state[:, 0]
+            vec = _enc(**inp).last_hidden_state[:, 0]
             vec = torch.nn.functional.normalize(vec, p=2, dim=1)
         return vec.cpu().numpy().astype(np.float32)
 

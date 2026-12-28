@@ -625,7 +625,7 @@ def main() -> int:
         tok.pad_token_id = tok.eos_token_id
     tok.padding_side = "left"
     tok_fp = hashlib.sha256(
-        f"{QWEN_MODEL_ID}:{QWEN_REVISION}:{tok.vocab_size}:{tok.eos_token_id}".encode("utf-8")
+        f"{QWEN_MODEL_ID}:{QWEN_REVISION}:{tok.vocab_size}:{tok.eos_token_id}".encode()
     ).hexdigest()
 
     # Precompute label-free module hints & exact SnapshotAddressTrie per snapshot

@@ -662,7 +662,7 @@ def main() -> int:
                     f"### Row {i} — `{q['query_id']}` (`{q['split']}` · `{q['category']}`)",
                     f"- **Family ID:** `{q['query_family_id']}` | **Repo @ Commit:** `{q['repository_slug']}@{q['commit_sha']}`",
                     f"- **Query:** {q['query_text']}",
-                    f"- **Expected Answerable:** `False` (empty qrels)",
+                    "- **Expected Answerable:** `False` (empty qrels)",
                     f"- **Inspected Active Symbols:** `{ev['active_symbol_count_inspected']}` (`corpus_sha={ev['corpus_jsonl_sha256'][:12]}...`)",
                     f"- **Nearest BM25 Active Symbols:** `{ev['top3_bm25_nearest_active_symbols']}`",
                     f"- **Term Counts at Target Commit:** `{ev['non_zero_term_counts_at_target']}`",

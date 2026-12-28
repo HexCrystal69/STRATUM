@@ -11,7 +11,6 @@ STRICT BOUNDARY:
 from __future__ import annotations
 
 import hashlib
-import json
 import random
 import subprocess
 import sys
@@ -74,7 +73,7 @@ def _extract_snapshot_docs(commit_sha: str) -> list[CandidateDocument]:
                 "utf-8", errors="replace"
             )
             sv_id = "sv_" + hashlib.sha256(
-                f"{commit_sha}:{sym.qualified_address}".encode("utf-8")
+                f"{commit_sha}:{sym.qualified_address}".encode()
             ).hexdigest()[:24]
             ln_id = "ln_" + hashlib.sha256(
                 sym.qualified_address.encode("utf-8")

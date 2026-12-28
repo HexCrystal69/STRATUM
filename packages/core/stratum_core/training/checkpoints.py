@@ -47,9 +47,12 @@ def verify_checkpoint_compatibility(
         mismatches.append("tokenizer_sha256_mismatch")
     if candidate.target_format_version != expected.target_format_version:
         mismatches.append("target_format_version_mismatch")
-    if candidate.is_cpu_fixture_only and not expected.is_cpu_fixture_only:
-        if not allow_fixture_override:
-            mismatches.append("fixture_checkpoint_disallowed_for_research_scope")
+    if (
+        candidate.is_cpu_fixture_only
+        and not expected.is_cpu_fixture_only
+        and not allow_fixture_override
+    ):
+        mismatches.append("fixture_checkpoint_disallowed_for_research_scope")
     if len(candidate.adapter_or_weights_sha256) != 64:
         mismatches.append("invalid_weights_sha256_format")
     return CompatibilityCheckResult(compatible=len(mismatches) == 0, mismatches=mismatches)
