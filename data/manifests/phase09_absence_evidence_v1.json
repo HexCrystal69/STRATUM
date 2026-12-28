@@ -1,0 +1,729 @@
+{
+  "dataset_id": "stratum_py_real_final_v1",
+  "pairs": [
+    {
+      "temporal_pair_id": "tp9_f7af2af0987a8e",
+      "absence_kind": "deleted_absent_at_s2",
+      "split": "val",
+      "repository_slug": "pallets/click",
+      "query_text": "Where is Click's _FakeSubclassCheck metaclass that delegates isinstance and issubclass checks to the first base class?",
+      "present_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "qualified_address": "src/click/core.py::_FakeSubclassCheck",
+        "symbol_version_id": "sv_80f255050efd5c5cbaa769f8d4be7509",
+        "lineage_id": "ln_e72ebcb2554754d56f7da3a8a0855f3b",
+        "line_span": "L1586-L1591",
+        "excerpt": "class _FakeSubclassCheck(type):\n    def __subclasscheck__(cls, subclass: type) -> bool:\n        return issubclass(subclass, cls.__bases__[0])\n\n    def __instancecheck__(cls, instance: t.Any) -> bool:\n        return isinstance(instance, cls.__bases__[0])"
+      },
+      "absent_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "search_terms": [
+          "_FakeSubclassCheck"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": []
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Removed with deprecated Click 8.2 alias classes before s2."
+    },
+    {
+      "temporal_pair_id": "tp9_7257e342481a57",
+      "absence_kind": "deleted_absent_at_s2",
+      "split": "val",
+      "repository_slug": "pallets/click",
+      "query_text": "Which typing protocol named _BufferedTextPagerStream requires a binary buffer attribute on a text pager stream?",
+      "present_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "qualified_address": "src/click/_termui_impl.py::_BufferedTextPagerStream",
+        "symbol_version_id": "sv_f49f83a0d269a67d0ff01c638453f291",
+        "lineage_id": "ln_b724b398396ae8c0d6bcc34dcc698ddd",
+        "line_span": "L37-L38",
+        "excerpt": "class _BufferedTextPagerStream(t.Protocol):\n    buffer: t.BinaryIO"
+      },
+      "absent_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "search_terms": [
+          "_BufferedTextPagerStream"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/_termui_impl.py::_PagerWriter",
+            "symbol_version_id": "sv_ca843329a3d0597d9c3aee3a8ffb4041",
+            "line_span": "L383-L420",
+            "match_score": 1
+          },
+          {
+            "qualified_address": "src/click/_termui_impl.py::_PagerWriter.__getattr__",
+            "symbol_version_id": "sv_96e7b864503541e3cb6777938365a5ec",
+            "line_span": "L419-L420",
+            "match_score": 1
+          },
+          {
+            "qualified_address": "src/click/_termui_impl.py::_PagerWriter.__init__",
+            "symbol_version_id": "sv_1da3c9c1d85940fccd0b4bb4642897bd",
+            "line_span": "L397-L399",
+            "match_score": 1
+          }
+        ]
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Removed before s2 during pager stream refactor."
+    },
+    {
+      "temporal_pair_id": "tp9_d60c99de56fc9b",
+      "absence_kind": "deleted_absent_at_s2",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "query_text": "Where is the CliRunner.isolated_filesystem context manager that creates a temporary working directory and chdirs into it for CLI tests?",
+      "present_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "qualified_address": "src/click/testing.py::CliRunner.isolated_filesystem",
+        "symbol_version_id": "sv_8cc0e6c3982951eb239bcab9bd0f7fc1",
+        "lineage_id": "ln_1e186ac337408635bec6994fe0782983",
+        "line_span": "L741-L772",
+        "excerpt": "@contextlib.contextmanager\n    def isolated_filesystem(\n        self, temp_dir: str | os.PathLike[str] | None = None\n    ) -> cabc.Generator[str]:\n        \"\"\"A context manager that creates a temporary directory and\n        changes the current working directory to it. This isolates tests\n        that affect the contents of the CWD to prevent them from\n        interfering with each other.\n\n        :param temp_dir: Create the temporary directory under this"
+      },
+      "absent_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "search_terms": [
+          "isolated_filesystem"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/testing.py::CliRunner.isolation",
+            "symbol_version_id": "sv_6f43b2b2513761f31f4b67fc2438bd02",
+            "line_span": "L427-L623",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/testing.py::CliRunner.isolation._getchar",
+            "symbol_version_id": "sv_be9b84df1c99592fc665ecea6b908e06",
+            "line_span": "L523-L531",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/testing.py::CliRunner.isolation._patched_pdb_init",
+            "symbol_version_id": "sv_85cdae1b4a67efe6c044175d7ed52c97",
+            "line_span": "L554-L589",
+            "match_score": 2
+          }
+        ]
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Genuinely removed from CliRunner in s2; zero address or body hits."
+    },
+    {
+      "temporal_pair_id": "tp9_bef2cbf2e6af27",
+      "absence_kind": "deleted_absent_at_s2",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "query_text": "Which Context property named protected_args warns about deprecation before Click 9.0 while returning unparsed subcommand arguments?",
+      "present_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "qualified_address": "src/click/core.py::Context.protected_args",
+        "symbol_version_id": "sv_e4ade3232c7d86da6e07cd0e49022d0f",
+        "lineage_id": "ln_917891d40bc20fd80d83345d81b70269",
+        "line_span": "L512-L522",
+        "excerpt": "@property\n    def protected_args(self) -> list[str]:\n        import warnings\n\n        warnings.warn(\n            \"'protected_args' is deprecated and will be removed in Click 9.0.\"\n            \" 'args' will contain remaining unparsed tokens.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )"
+      },
+      "absent_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "search_terms": [
+          "protected_args"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/core.py::Context.forward",
+            "symbol_version_id": "sv_ad7409a1ad874032268b7da71363d56f",
+            "line_span": "L924-L941",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/core.py::Context.invoke#def-1",
+            "symbol_version_id": "sv_7195ff2c0bd0eb69269111a99aef3db8",
+            "line_span": "L872-L922",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/core.py::Parameter._check_name_is_usable",
+            "symbol_version_id": "sv_71889d9b11ae5befe8180f50d1ae9647",
+            "line_span": "L2899-L2934",
+            "match_score": 2
+          }
+        ]
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Deprecated property completely removed by s2; zero hits."
+    },
+    {
+      "temporal_pair_id": "tp9_789b6225f2c370",
+      "absence_kind": "deleted_absent_at_s2",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "query_text": "Where is the get_text_stream helper that returns a wrapped stdin, stdout, or stderr text IO stream with encoding control?",
+      "present_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "qualified_address": "src/click/utils.py::get_text_stream",
+        "symbol_version_id": "sv_a215c6bdd6ab2ff1e8edf80afdb764a8",
+        "lineage_id": "ln_cd1cdc6550baa3a18d5586c78e54fa4d",
+        "line_span": "L355-L373",
+        "excerpt": "def get_text_stream(\n    name: t.Literal[\"stdin\", \"stdout\", \"stderr\"],\n    encoding: str | None = None,\n    errors: str | None = \"strict\",\n) -> t.TextIO:\n    \"\"\"Returns a system stream for text processing.  This usually returns\n    a wrapped stream around a binary stream returned from\n    :func:`get_binary_stream` but it also can take shortcuts for already\n    correctly configured streams."
+      },
+      "absent_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "search_terms": [
+          "get_text_stream"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/utils.py::_get_binary_stream",
+            "symbol_version_id": "sv_dc1b3485beb221a0e2d0437344f85e44",
+            "line_span": "L332-L343",
+            "match_score": 3
+          },
+          {
+            "qualified_address": "src/click/testing.py::CliRunner",
+            "symbol_version_id": "sv_4fba31a434685be46f5261b9e9b38510",
+            "line_span": "L341-L782",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/testing.py::CliRunner.isolation._patched_pdb_init",
+            "symbol_version_id": "sv_85cdae1b4a67efe6c044175d7ed52c97",
+            "line_span": "L554-L589",
+            "match_score": 2
+          }
+        ]
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Removed from src/click/utils.py by s2; distinct from _compat.get_text_stdin/stdout/stderr."
+    },
+    {
+      "temporal_pair_id": "tp9_8a7f6f11e12768",
+      "absence_kind": "deleted_absent_at_s2",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "query_text": "Where is the deprecated compatibility class _BaseCommand subclassing Command with a fake subclass-check metaclass?",
+      "present_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "qualified_address": "src/click/core.py::_BaseCommand",
+        "symbol_version_id": "sv_5abba96e0b16bd91ebf595e27fe25c05",
+        "lineage_id": "ln_e220e8c5ff95e78f6d24f4ffc5c27440",
+        "line_span": "L1594-L1598",
+        "excerpt": "class _BaseCommand(Command, metaclass=_FakeSubclassCheck):\n    \"\"\"\n    .. deprecated:: 8.2\n        Will be removed in Click 9.0. Use ``Command`` instead.\n    \"\"\""
+      },
+      "absent_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "search_terms": [
+          "_BaseCommand"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/_termui_impl.py::_less_uses_raw_mode",
+            "symbol_version_id": "sv_2ae0775d337c831a93fb08e6954af265",
+            "line_span": "L518-L543",
+            "match_score": 1
+          },
+          {
+            "qualified_address": "src/click/_termui_impl.py::_resolve_pager_command",
+            "symbol_version_id": "sv_d3fb8cbca3234ad29c6971066e18c05f",
+            "line_span": "L423-L446",
+            "match_score": 1
+          },
+          {
+            "qualified_address": "src/click/_termui_impl.py::_tempfilepager",
+            "symbol_version_id": "sv_9f86f89317d97e5953c1ade3edc3cd8d",
+            "line_span": "L633-L665",
+            "match_score": 1
+          }
+        ]
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Deprecated Click 8.2 alias removed completely by s2."
+    },
+    {
+      "temporal_pair_id": "tp9_ec6aff23c8bbb6",
+      "absence_kind": "deleted_absent_at_s2",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "query_text": "Where is Click's optparse-modeled internal parser class _OptionParser located?",
+      "present_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "qualified_address": "src/click/parser.py::_OptionParser",
+        "symbol_version_id": "sv_a7173878a2eb060e08c8beda7a0473ec",
+        "lineage_id": "ln_5583c3cea93aa8be826878b2b08c8697",
+        "line_span": "L224-L500",
+        "excerpt": "class _OptionParser:\n    \"\"\"The option parser is an internal class that is ultimately used to\n    parse options and arguments.  It's modelled after optparse and brings\n    a similar but vastly simplified API.  It should generally not be used\n    directly as the high level Click classes wrap it for you.\n\n    It's not nearly as extensible as optparse or argparse as it does not\n    implement features that are implemented on a higher level (such as\n    types or defaults)."
+      },
+      "absent_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "search_terms": [
+          "_OptionParser"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/core.py::Option._infer_flag_kind",
+            "symbol_version_id": "sv_b4238c60235b101ed6b6c363c7539ffa",
+            "line_span": "L3644-L3675",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/_base_utils.py::_split_opt",
+            "symbol_version_id": "sv_5aa815465b6685ed58e19d9036348bb1",
+            "line_span": "L7-L14",
+            "match_score": 1
+          },
+          {
+            "qualified_address": "src/click/_termui_impl.py::ProgressBar.update",
+            "symbol_version_id": "sv_199f1052e876e3af19a38ee431208bf1",
+            "line_span": "L318-L342",
+            "match_score": 1
+          }
+        ]
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Entire src/click/parser.py module removed by s2 and replaced with stateless Command._scan_tokens."
+    },
+    {
+      "temporal_pair_id": "tp9_961407b7e2c736",
+      "absence_kind": "deleted_absent_at_s2",
+      "split": "test",
+      "repository_slug": "encode/httpx",
+      "query_text": "Where is httpx's custom SSLContext subclass defined inside the configuration module?",
+      "present_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6212e8fa3bf90154b891c7721f6d29737caac861",
+        "qualified_address": "httpx/_config.py::SSLContext",
+        "symbol_version_id": "sv_82f6eaac4a366c7aca2775067e415bcc",
+        "lineage_id": "ln_43861ece3eff28855ab3e4fe2780f2de",
+        "line_span": "L73-L121",
+        "excerpt": "class SSLContext(ssl.SSLContext):\n    def __init__(\n        self,\n        verify: bool = True,\n    ) -> None:\n        import certifi\n\n        # ssl.SSLContext sets OP_NO_SSLv2, OP_NO_SSLv3, OP_NO_COMPRESSION,\n        # OP_CIPHER_SERVER_PREFERENCE, OP_SINGLE_DH_USE and OP_SINGLE_ECDH_USE\n        # by default. (from `ssl.create_default_context`)"
+      },
+      "absent_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+        "search_terms": [
+          "class SSLContext",
+          "httpx/_config.py::SSLContext"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "httpx/_config.py::create_ssl_context",
+            "symbol_version_id": "sv_8c05b0cd2780616b558c34ed41407d42",
+            "line_span": "L23-L69",
+            "match_score": 2
+          }
+        ]
+      },
+      "verification_status": "verified_replaced_with_distinct_contract",
+      "note": "create_ssl_context replaces SSLContext subclass contract with a factory returning stdlib ssl.SSLContext."
+    },
+    {
+      "temporal_pair_id": "tp9_30b2252f998538",
+      "absence_kind": "not_yet_introduced_at_s0",
+      "split": "val",
+      "repository_slug": "pallets/click",
+      "query_text": "Where is the static parameter helper _hide_unset that converts the internal UNSET sentinel into None at public boundaries?",
+      "absent_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "search_terms": [
+          "_hide_unset"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/core.py::Parameter.process_value",
+            "symbol_version_id": "sv_58ff44e33a3dacf8743cf83b6f418500",
+            "line_span": "L2550-L2614",
+            "match_score": 3
+          },
+          {
+            "qualified_address": "src/click/core.py::Context._default_map_has",
+            "symbol_version_id": "sv_f16c26376acc050fdcd2fe2c777578b5",
+            "line_span": "L757-L769",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/core.py::Parameter.consume_value",
+            "symbol_version_id": "sv_d768d46c7612ecca7e98c500a7323669",
+            "line_span": "L2428-L2474",
+            "match_score": 2
+          }
+        ]
+      },
+      "present_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "qualified_address": "src/click/core.py::Parameter._hide_unset",
+        "symbol_version_id": "sv_7ba02b26ca0af263f39f1308166e622d",
+        "lineage_id": "ln_d10f7d5fbe86252ea1a25e8e2c21b778",
+        "line_span": "L2857-L2863",
+        "excerpt": "@staticmethod\n    def _hide_unset(value: t.Any) -> t.Any:\n        \"\"\"Present the internal :data:`UNSET` sentinel as ``None`` at a boundary that\n        exposes a parameter's value (introspection, prompts), keeping the sentinel an\n        implementation detail.\n        \"\"\"\n        return None if value is UNSET else value"
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Did not exist at s0; introduced before s2."
+    },
+    {
+      "temporal_pair_id": "tp9_a969ffbd0d569d",
+      "absence_kind": "not_yet_introduced_at_s0",
+      "split": "val",
+      "repository_slug": "pallets/click",
+      "query_text": "Which Option method introduced for Click 8.6 warns callers about an explicit parameter name that Click 9.0 will normalize differently?",
+      "absent_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "search_terms": [
+          "_check_name_is_normalized"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/_termui_impl.py::ProgressBar.update",
+            "symbol_version_id": "sv_0cd5ec1bfcdbfc85fb7acdc9be742e09",
+            "line_span": "L324-L348",
+            "match_score": 1
+          },
+          {
+            "qualified_address": "src/click/_textwrap.py::TextWrapper",
+            "symbol_version_id": "sv_16a32707758a30b3c4f0dd07d1248682",
+            "line_span": "L38-L188",
+            "match_score": 1
+          },
+          {
+            "qualified_address": "src/click/core.py::Argument",
+            "symbol_version_id": "sv_99576ab3db1ec6c906a6e0113773b6b5",
+            "line_span": "L3545-L3657",
+            "match_score": 1
+          }
+        ]
+      },
+      "present_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "qualified_address": "src/click/core.py::Option._check_name_is_normalized",
+        "symbol_version_id": "sv_879b1ac3ace72d82e6df94ed19aa61e8",
+        "lineage_id": "ln_77cdbab1e3a866bd958054ea948264bc",
+        "line_span": "L3826-L3844",
+        "excerpt": "def _check_name_is_normalized(self, name: str, decls: cabc.Sequence[str]) -> None:\n        \"\"\"Warn about an explicit name Click 9.0 will spell differently.\n\n        .. versionadded:: 8.6.0\n        \"\"\"\n        normalized = name.lower()\n\n        if normalized == name:\n            return"
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Marked versionadded 8.6.0; absent at s0."
+    },
+    {
+      "temporal_pair_id": "tp9_5fcce6bed5bcc8",
+      "absence_kind": "not_yet_introduced_at_s0",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "query_text": "Where is the shell completion adapter implementing tab completion support for PowerShell and pwsh?",
+      "absent_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "search_terms": [
+          "PowerShellComplete",
+          "powershell",
+          "pwsh"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/shell_completion.py::BashComplete",
+            "symbol_version_id": "sv_6198901c88cfb9b2f2a932e6f5ac0ad3",
+            "line_span": "L327-L383",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/shell_completion.py::BashComplete._check_version",
+            "symbol_version_id": "sv_87f0f515b5ef79ac9ac1e183be43cac5",
+            "line_span": "L333-L364",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/shell_completion.py::BashComplete.format_completion",
+            "symbol_version_id": "sv_0950623f6806085fca8167e0ca36146d",
+            "line_span": "L382-L383",
+            "match_score": 2
+          }
+        ]
+      },
+      "present_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "qualified_address": "src/click/shell_completion.py::PowerShellComplete",
+        "symbol_version_id": "sv_36c31af580268e13f539e49b581b90fa",
+        "lineage_id": "ln_b17e569d7673093cf8cb7118e1f302dd",
+        "line_span": "L516-L547",
+        "excerpt": "class PowerShellComplete(ShellComplete):\n    \"\"\"Shell completion for PowerShell (Windows PowerShell 5.1+ and pwsh 7+).\n\n    .. versionadded:: 8.5.0\n    \"\"\"\n\n    name: t.ClassVar[str] = \"powershell\"\n    source_template: t.ClassVar[str] = _SOURCE_POWERSHELL\n\n    def get_completion_args(self) -> tuple[list[str], str]:"
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Marked versionadded 8.5.0; zero hits anywhere in s0."
+    },
+    {
+      "temporal_pair_id": "tp9_45cbe28683f818",
+      "absence_kind": "not_yet_introduced_at_s0",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "query_text": "Which decorator adds a customizable --version CLI flag whose printed string is generated by a user-supplied callback function?",
+      "absent_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "search_terms": [
+          "custom_version_option"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/decorators.py::version_option.callback",
+            "symbol_version_id": "sv_1334a896800346e31f0d05e6a86879e1",
+            "line_span": "L491-L538",
+            "match_score": 3
+          },
+          {
+            "qualified_address": "src/click/core.py::Group.result_callback.decorator",
+            "symbol_version_id": "sv_b8198a37bf0def0510d88194cad6be40",
+            "line_span": "L1873-L1885",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/core.py::Group.result_callback.decorator.function",
+            "symbol_version_id": "sv_cf8bfe6283bbc7f48f23d61490e48179",
+            "line_span": "L1880-L1882",
+            "match_score": 2
+          }
+        ]
+      },
+      "present_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "qualified_address": "src/click/decorators.py::custom_version_option",
+        "symbol_version_id": "sv_798d9223bee3899b1bbf316053e8aaa6",
+        "lineage_id": "ln_00506f98749ede9c7a85ea88fa86a070",
+        "line_span": "L555-L594",
+        "excerpt": "def custom_version_option(\n    callback: t.Callable[[Context], str],\n    *param_decls: str,\n    **kwargs: t.Any,\n) -> t.Callable[[FC], FC]:\n    \"\"\"Add a ``--version`` option whose output is produced by ``callback``.\n\n    This is the customizable companion to :func:`version_option`. Where\n    :func:`version_option` is intentionally limited to a fixed message and\n    a small set of values, this option calls ``callback`` to build the"
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Did not exist at s0; added as companion to version_option before s2."
+    },
+    {
+      "temporal_pair_id": "tp9_edd4cc0e359ddf",
+      "absence_kind": "not_yet_introduced_at_s0",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "query_text": "Which internal pager helper resolves a command argv sequence to an absolute executable path using shutil.which?",
+      "absent_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "search_terms": [
+          "_resolve_pager_command"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/_termui_impl.py::_pipepager",
+            "symbol_version_id": "sv_f1548a21a1081d4bd41992fcb76b91ec",
+            "line_span": "L469-L576",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/_termui_impl.py::_tempfilepager",
+            "symbol_version_id": "sv_e1a95131c2fa909a6d539156f53d29f8",
+            "line_span": "L579-L633",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/_termui_impl.py::get_pager_file",
+            "symbol_version_id": "sv_b75534a299c1382ddb05ed0344b6c44a",
+            "line_span": "L431-L466",
+            "match_score": 2
+          }
+        ]
+      },
+      "present_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "qualified_address": "src/click/_termui_impl.py::_resolve_pager_command",
+        "symbol_version_id": "sv_d3fb8cbca3234ad29c6971066e18c05f",
+        "lineage_id": "ln_2e8d652521668b3d17cc60942180c503",
+        "line_span": "L423-L446",
+        "excerpt": "def _resolve_pager_command(cmd_parts: list[str]) -> tuple[Path, list[str]] | None:\n    \"\"\"Resolve a pager ``argv`` to an absolute command path and its parameters.\n\n    The command is looked up with :func:`shutil.which`, which the\n    :mod:`subprocess` docs recommend on every platform for an unqualified name:\n    https://docs.python.org/3/library/subprocess.html#popen-constructor\n\n    Returns ``None`` when there is no command to run or it is not on the path,\n    leaving the..."
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Absent at s0; added before s2."
+    },
+    {
+      "temporal_pair_id": "tp9_09452ede1f5800",
+      "absence_kind": "not_yet_introduced_at_s0",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "query_text": "Which terminal helper inspects both the LESS environment variable and command arguments to detect raw ANSI control-character mode?",
+      "absent_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+        "search_terms": [
+          "_less_uses_raw_mode"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/click/_termui_impl.py::_pipepager",
+            "symbol_version_id": "sv_f1548a21a1081d4bd41992fcb76b91ec",
+            "line_span": "L469-L576",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/_termui_impl.py::get_pager_file",
+            "symbol_version_id": "sv_b75534a299c1382ddb05ed0344b6c44a",
+            "line_span": "L431-L466",
+            "match_score": 2
+          },
+          {
+            "qualified_address": "src/click/termui.py::echo_via_pager",
+            "symbol_version_id": "sv_43d451698b990f47693434e83bc28ef4",
+            "line_span": "L309-L341",
+            "match_score": 2
+          }
+        ]
+      },
+      "present_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+        "qualified_address": "src/click/_termui_impl.py::_less_uses_raw_mode",
+        "symbol_version_id": "sv_2ae0775d337c831a93fb08e6954af265",
+        "lineage_id": "ln_e6c6207dd52cd7cf1331ea238935cceb",
+        "line_span": "L518-L543",
+        "excerpt": "def _less_uses_raw_mode(less_env: str, cmd_params: list[str]) -> bool:\n    \"\"\"Detect a raw-control-characters request in a ``less`` invocation.\n\n    Parses the tokens of the ``LESS`` environment variable and the command\n    line: only short-option clusters (``-R``, ``-rX``, ``-XrY``) and the\n    ``--raw-control-chars`` long option request raw mode. Filenames and\n    long-option values may carry the letter ``r`` without being such a\n    request.\n    \"\"\"\n    try:"
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Absent at s0; added before s2."
+    },
+    {
+      "temporal_pair_id": "tp9_20278663bc3249",
+      "absence_kind": "not_yet_introduced_at_s0",
+      "split": "test",
+      "repository_slug": "pytest-dev/pluggy",
+      "query_text": "Which internal pluggy tracing check determines whether a printable text value contains no spaces and can appear without quotes?",
+      "absent_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "54fb4ddda7d0e0dc9dde12fa5cebb9ae13d8cff9",
+        "search_terms": [
+          "_is_plain_token"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/pluggy/_manager.py::PluginManager",
+            "symbol_version_id": "sv_314cc33285da04a52652f6c33cbfcbf2",
+            "line_span": "L142-L634",
+            "match_score": 1
+          },
+          {
+            "qualified_address": "src/pluggy/_manager.py::PluginManager.add_hookcall_monitoring",
+            "symbol_version_id": "sv_21b6fb3dab86336930c61f62c6586ae5",
+            "line_span": "L556-L591",
+            "match_score": 1
+          },
+          {
+            "qualified_address": "src/pluggy/_manager.py::PluginManager.add_hookcall_monitoring.traced_hookexec",
+            "symbol_version_id": "sv_3a1e807819b5e47b06cb0e1f96e8de6b",
+            "line_span": "L573-L584",
+            "match_score": 1
+          }
+        ]
+      },
+      "present_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+        "qualified_address": "src/pluggy/_tracing.py::_is_plain_token",
+        "symbol_version_id": "sv_9b74ea3ada615874eccd0f15266bf22b",
+        "lineage_id": "ln_5dbefad0bfc193cf4d1200fc289293ea",
+        "line_span": "L60-L62",
+        "excerpt": "def _is_plain_token(text: str) -> bool:\n    \"\"\"Whether ``text`` can be shown bare, without quotes around it.\"\"\"\n    return bool(text) and text.isprintable() and \" \" not in text"
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Absent at s0; added during pluggy tracing refactor before s2."
+    },
+    {
+      "temporal_pair_id": "tp9_662bcac17a3ef6",
+      "absence_kind": "not_yet_introduced_at_s0",
+      "split": "test",
+      "repository_slug": "pytest-dev/pluggy",
+      "query_text": "Which internal pluggy tracing helper indents multi-line formatted output lines beneath their corresponding key label?",
+      "absent_snapshot": {
+        "chain_index": 0,
+        "commit_sha": "54fb4ddda7d0e0dc9dde12fa5cebb9ae13d8cff9",
+        "search_terms": [
+          "_format_block"
+        ],
+        "addr_hits": [],
+        "body_hits": [],
+        "plausible_alternates": [
+          {
+            "qualified_address": "src/pluggy/_manager.py::PluginManager",
+            "symbol_version_id": "sv_314cc33285da04a52652f6c33cbfcbf2",
+            "line_span": "L142-L634",
+            "match_score": 1
+          },
+          {
+            "qualified_address": "src/pluggy/_manager.py::PluginManager.add_hookcall_monitoring",
+            "symbol_version_id": "sv_21b6fb3dab86336930c61f62c6586ae5",
+            "line_span": "L556-L591",
+            "match_score": 1
+          },
+          {
+            "qualified_address": "src/pluggy/_manager.py::PluginManager.add_hookcall_monitoring.traced_hookexec",
+            "symbol_version_id": "sv_3a1e807819b5e47b06cb0e1f96e8de6b",
+            "line_span": "L573-L584",
+            "match_score": 1
+          }
+        ]
+      },
+      "present_snapshot": {
+        "chain_index": 2,
+        "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+        "qualified_address": "src/pluggy/_tracing.py::_format_block",
+        "symbol_version_id": "sv_f8113773cb1752da64e789ac3d798976",
+        "lineage_id": "ln_b17dc398ced68a2f4008752aa05cf282",
+        "line_span": "L65-L67",
+        "excerpt": "def _format_block(indent: str, lines: list[str]) -> list[str]:\n    \"\"\"Indent a multi line value under its key, so it reads as one value.\"\"\"\n    return [f\"{indent}      {line}\\n\" for line in lines]"
+      },
+      "verification_status": "verified_zero_direct_hit",
+      "note": "Absent at s0; added during pluggy tracing refactor before s2."
+    }
+  ]
+}

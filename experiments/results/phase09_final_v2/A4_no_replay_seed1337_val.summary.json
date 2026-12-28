@@ -1,0 +1,62 @@
+{
+  "run_key": "A4_no_replay_seed1337",
+  "split": "val",
+  "jsonl_sha256": "8092724208b86c0724164a03c526120f50d43eff02ae136fae97f75aaaeafd0b",
+  "created_at_utc": "2026-12-27T09:45:18.120796+00:00",
+  "calibration": null,
+  "metrics_uncalibrated": {
+    "query_count": 26,
+    "answerable_count": 18,
+    "no_answer_count": 8,
+    "recall_at_1": 0.444444,
+    "recall_at_5": 0.666667,
+    "recall_at_10": 0.666667,
+    "hit_at_1": 0.444444,
+    "hit_at_5": 0.666667,
+    "hit_at_10": 0.666667,
+    "mrr_at_10": 0.546296,
+    "ndcg_at_10": 0.577377,
+    "raw_invalid_identifier_rate": 0.0,
+    "published_version_violations": 0,
+    "stale_retrieval_rate": 0.0,
+    "coverage": 0.807692,
+    "no_answer_precision": 0.8,
+    "no_answer_recall": 0.5,
+    "error_at_coverage": 0.619048,
+    "latency_p50_ms": 675.6185,
+    "latency_p95_ms": 785.2295
+  },
+  "metrics_val_calibrated": null,
+  "method": "A4_no_replay",
+  "seed": 1337,
+  "router_calibration": {
+    "val_objective": 0.671296,
+    "val_mrr_at_10": 0.546296,
+    "val_no_answer_recall": 0.5,
+    "val_actions": {
+      "dual_rrf_weighted": 15,
+      "parametric_only": 6,
+      "abstain": 5
+    },
+    "dyn_strong_score": 7.0,
+    "dyn_strong_margin": 1.5,
+    "param_abstain_lnorm": -1.8,
+    "w_dynamic_dual": 1.0,
+    "policy_sha256": "2b34206484f40cffe28c0c6e888d297b28b67cbb16f6b8b9de9ae6ddde377a35"
+  },
+  "checkpoint_dir": "artifacts\\checkpoints\\phase09_v2\\b7_naive_matched_seed1337",
+  "adapter_safetensors_sha256": "3402482189ae56b33197d3920a85417173a08c395232d762d504fd2d47fa34ab",
+  "artifact_bytes": 17468861,
+  "pairs": 195,
+  "steps": 158,
+  "tokens": 54473,
+  "train_wall_seconds": 19.974,
+  "peak_gpu_vram_mb": 5070.0,
+  "peak_ram_mb": 2310.3,
+  "loss_curve": [
+    0.081,
+    0.0248,
+    0.0069,
+    0.0006
+  ]
+}

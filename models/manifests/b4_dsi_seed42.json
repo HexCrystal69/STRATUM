@@ -1,0 +1,21 @@
+{
+  "mode": "dsi",
+  "base_model_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "base_revision_sha": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "license": "Apache-2.0",
+  "finetuning": "bf16_lora_r16",
+  "seed": 42,
+  "train_pairs": 240,
+  "opaque_doc_count": 120,
+  "epochs": 4,
+  "epoch_losses": [
+    0.7093,
+    0.5457,
+    0.4726,
+    0.3949
+  ],
+  "train_wall_seconds": 166.657,
+  "adapter_safetensors_sha256": "fbf69fa632b24c5a53100dc2329f43b034f15221107de74701b10cede2405d46",
+  "trust_remote_code": false,
+  "peak_gpu_vram_mb": 3584.8
+}

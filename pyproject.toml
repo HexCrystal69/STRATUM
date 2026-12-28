@@ -1,0 +1,76 @@
+[project]
+name = "stratum-workspace"
+version = "0.1.0"
+description = "STRATUM — Version-Consistent Continual Structure-Aware Generative Retrieval (Phase 01 Platform Foundation)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "stratum-core",
+    "stratum-api",
+    "stratum-worker",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<9.0",
+    "pytest-cov>=5.0,<7.0",
+    "httpx>=0.27,<1.0",
+    "ruff>=0.8,<1.0",
+    "mypy>=1.13,<2.0",
+    "hypothesis>=6.100,<7.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+    "packages/core",
+    "apps/api",
+    "apps/worker",
+]
+
+[tool.uv.sources]
+stratum-core = { workspace = true }
+stratum-api = { workspace = true }
+stratum-worker = { workspace = true }
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["packages/core", "apps/api", "apps/worker", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101"]  # allow assert in tests (scoped below too)
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106", "S107"]
+"db/migrations/**/*.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+files = [
+    "packages/core/stratum_core",
+    "apps/api/stratum_api",
+    "apps/worker/stratum_worker",
+]
+
+[[tool.mypy.overrides]]
+module = ["torch", "torch.*", "safetensors", "safetensors.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: requires running PostgreSQL database",
+    "contract: validates OpenAPI schema contract",
+]

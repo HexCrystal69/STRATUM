@@ -1,0 +1,163 @@
+# STRATUM Deterministic Multi-Commit Fixture Specification (v1)
+# Status: Phase 00 SPECIFICATION ONLY. Fixture Git repo will be materialized in Phase 02
+# under data/fixtures/ (or tests/fixtures/). Contains expected structural ground truth,
+# NOT fabricated retrieval metrics.
+
+fixture_id: stratum-fixture-py
+spec_version: "1.0.0"
+created_date: "2026-12-24"
+language: Python
+materialization_phase: PHASE_02
+license: first_party_synthetic_fixture
+
+commits:
+  - logical_id: C0
+    parent: null
+    purpose: Base snapshot with modules, classes, methods, async, nested closure, and duplicates
+    files:
+      - path: pkg/auth/tokens.py
+        symbols:
+          - qualified_address: "pkg/auth/tokens.py"
+            kind: module
+          - qualified_address: "pkg/auth/tokens.py::TokenService"
+            kind: class
+          - qualified_address: "pkg/auth/tokens.py::TokenService.validate_token"
+            kind: method
+          - qualified_address: "pkg/auth/tokens.py::TokenService.refresh_token"
+            kind: method
+          - qualified_address: "pkg/auth/tokens.py::TokenService.value#property_getter-1"
+            kind: method
+            decorator_role: property_getter
+          - qualified_address: "pkg/auth/tokens.py::TokenService.value#property_setter-1"
+            kind: method
+            decorator_role: property_setter
+      - path: pkg/auth/legacy.py
+        symbols:
+          - qualified_address: "pkg/auth/legacy.py::old_verify"
+            kind: function
+      - path: pkg/utils/hash.py
+        symbols:
+          - qualified_address: "pkg/utils/hash.py::digest_bytes"
+            kind: function
+            notes: ">= 5 AST nodes for unique normalized AST move detection in C2"
+      - path: pkg/validators.py
+        symbols:
+          - qualified_address: "pkg/validators.py::make_validator"
+            kind: function
+          - qualified_address: "pkg/validators.py::make_validator.check"
+            kind: function
+            notes: Nested closure inside make_validator
+          - qualified_address: "pkg/validators.py::parse#overload-1"
+            kind: function
+            decorator_role: overload
+          - qualified_address: "pkg/validators.py::parse#def-1"
+            kind: function
+            decorator_role: def
+      - path: pkg/helpers.py
+        symbols:
+          - qualified_address: "pkg/helpers.py::noop_a"
+            kind: function
+            notes: Trivial helper (< 5 AST nodes) for ambiguous-match testing in C3
+          - qualified_address: "pkg/helpers.py::noop_b"
+            kind: function
+            notes: Identical AST shape to noop_a
+      - path: pkg/async_io.py
+        symbols:
+          - qualified_address: "pkg/async_io.py::fetch_record"
+            kind: function
+            notes: async def
+
+  - logical_id: C1
+    parent: C0
+    purpose: Additions and in-place body modification
+    expected_changes_from_prev:
+      - change_kind: added
+        new_address: "pkg/billing/invoice.py"
+      - change_kind: added
+        new_address: "pkg/billing/invoice.py::compute_total"
+      - change_kind: modified
+        old_address: "pkg/auth/tokens.py::TokenService.validate_token"
+        new_address: "pkg/auth/tokens.py::TokenService.validate_token"
+        lineage_preserved: true
+      - change_kind: added
+        new_address: "pkg/billing/invoice.py::compute_total.apply_tax"
+        notes: Nested helper added inside compute_total
+
+  - logical_id: C2
+    parent: C1
+    purpose: Exact-body move across files and method rename
+    expected_changes_from_prev:
+      - change_kind: moved
+        old_address: "pkg/utils/hash.py::digest_bytes"
+        new_address: "pkg/security/crypto.py::digest_bytes"
+        lineage_preserved: true
+        expected_rule: unique_norm_ast
+      - change_kind: renamed_or_moved_fuzzy
+        old_address: "pkg/auth/tokens.py::TokenService.refresh_token"
+        new_address: "pkg/auth/tokens.py::TokenService.rotate_token"
+        lineage_preserved: true
+        notes: Body preserved except minor rename/doc update meeting Jaccard>=0.85, margin>=0.15
+
+  - logical_id: C3
+    parent: C2
+    purpose: Deletion and conservative ambiguous-match handling
+    expected_changes_from_prev:
+      - change_kind: deleted
+        old_address: "pkg/auth/legacy.py::old_verify"
+        lineage_preserved: false
+        historical_query_assertion: "Retrievable at C0-C2; MUST NOT be active or returned at C3+"
+      - change_kind: ambiguous_match
+        old_addresses: ["pkg/helpers.py::noop_a", "pkg/helpers.py::noop_b"]
+        new_addresses: ["pkg/helpers.py::stub_x", "pkg/helpers.py::stub_y"]
+        lineage_preserved: false
+        notes: Must emit ambiguous_match and assign fresh lineage_ids (no fabricated continuity)
+
+  - logical_id: C4
+    parent: C3
+    purpose: Malformed syntax file, binary asset exclusion, duplicate conditional def, negative queries
+    files_added_or_modified:
+      - path: pkg/broken.py
+        expected_parse_status: partial_or_failed
+        must_not_abort_snapshot: true
+      - path: pkg/assets/sample.bin
+        expected_status: excluded_binary
+      - path: pkg/dup_cond.py
+        symbols:
+          - qualified_address: "pkg/dup_cond.py::choose#def-1"
+            kind: function
+          - qualified_address: "pkg/dup_cond.py::choose#def-2"
+            kind: function
+        notes: Conditional if/else duplicate definitions in same scope
+
+negative_and_control_queries:
+  - id: neg-01
+    query: "legacy old_verify signature check"
+    commit_logical_id: C3
+    change_type: deleted_at_snapshot
+    expected_relevant_ids: []
+    expected_behavior: must_exclude_old_verify_and_abstain_or_return_only_valid_unrelated_filtered
+  - id: neg-02
+    query: "quantum entanglement teleportation handler"
+    commit_logical_id: C4
+    change_type: negative_no_answer
+    expected_relevant_ids: []
+    expected_behavior: abstain_with_low_confidence_after_threshold_calibration
+  - id: hist-01
+    query: "legacy old_verify signature check"
+    commit_logical_id: C0
+    change_type: unchanged
+    expected_relevant_address: "pkg/auth/legacy.py::old_verify"
+    expected_behavior: must_resolve_exact_C0_evidence_and_hash
+  - id: col-01
+    query: "property setter for token value"
+    commit_logical_id: C0
+    change_type: duplicate_ambiguous
+    expected_relevant_address: "pkg/auth/tokens.py::TokenService.value#property_setter-1"
+    expected_behavior: must_distinguish_setter_from_getter
+
+invariants_checked:
+  - unique_qualified_address_per_snapshot
+  - zero_cross_snapshot_evidence
+  - zero_deleted_symbols_active_at_C3_plus
+  - exact_blob_and_body_sha256_match
+  - zero_code_execution_during_parse

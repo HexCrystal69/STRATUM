@@ -1,0 +1,56 @@
+# STRATUM Protocol Addendum — Phase 04C Dataset Repair & Closure (`stratum_py_real_v3`)
+# Frozen BEFORE v3 generation and v3 baseline evaluation.
+# Preserves v1 (eff7ba0d...) and v2 (2f9c9a23...) + all 54 DB records + all 7 checkpoints untouched.
+
+addendum_id: stratum_eval_v1_addendum_p04c
+parent_protocol_id: stratum_eval_v1
+parent_protocol_sha256: b49e841b0f08576d0f35adb71eb2aed408db1c509993a0fd50b0ebc742b2256d
+supersedes_for_closure: stratum_eval_v1_addendum_p04a
+dataset_id: stratum_py_real_v3
+evaluation_label: repeated_public_repo_diagnostic_v3
+status: pre_registered_before_v3_evaluation
+created_date: "2026-12-26"
+
+preservation:
+  v1_manifest_sha256: eff7ba0d62e43d285be79d6413bef7c4c7edbf728e649ff4f9078479308960b6
+  v2_manifest_sha256: 2f9c9a23bae0c38d3ca2024990f4ed287327bc708cc6bc33679c28219aea5e3b
+  v1_db_runs_preserved: 15
+  v2_db_runs_preserved: 39
+  honesty_note: >
+    Because v1 and v2 on the same 4 public repositories were already inspected,
+    all v3 held-out scores remain labeled 'repeated_public_repo_diagnostic_v3',
+    NOT an untouched final blind holdout.
+
+repair_rules:
+  eliminate_destructive_masking: true
+  ban_substrings: ["this unit"]
+  complete_sentence_extraction: >
+    Join wrapped lines of the first docstring paragraph and stop strictly at a
+    complete sentence boundary (. ? !), rejecting chopped mid-sentence extracts.
+  honest_lexical_labels:
+    - copied_docstring_wrapped  # complete docstring sentence with neutral wrapper (NOT called paraphrased!)
+    - lexical_structural        # undocumented symbol queried via module/kind/name/signature
+    - out_of_scope              # empty qrels + reproducible BM25/token top-3 absence proof
+    - absent_in_snapshot        # empty qrels + reproducible absence + historical-snapshot check
+  family_and_duplicate_policy:
+    strip_wrappers_before_comparison: true
+    cross_split_substantive_jaccard_max: 0.70
+    disallow_same_repo_lineage_across_splits: true
+    disjoint_no_answer_across_all_splits: true
+    no_performance_based_selection: true
+
+evaluation_plan:
+  methods: [bm25, dense, hybrid, dsi_strict_v1_compat, dsi_lineage_indexed, zero_shot_structural]
+  stochastic_seeds_b4: [13, 42, 1337]
+  retrain_b4_required_reason: >
+    Because v3 train queries changed (removed 'this unit' masks, complete sentences,
+    disjoint lineage families), ALL B4 checkpoints are freshly retrained under
+    artifacts/checkpoints/v3/ with identical budgets (batch_size=4, use_kernels=False, LoRA r=16).
+  abstention_calibration: val_only_balanced_accuracy_min_ans_recall_090
+  b5_context_cap: 120  # label-free deterministic cap, exposure disclosed honestly
+
+human_review:
+  delta_packet: data/manifests/phase04_human_review_delta_v3.md
+  delta_template: data/manifests/phase04_human_review_delta_template_v3.json
+  companion_status: phase04_review_recommendations.json_not_present_on_disk
+  require_explicit_human_signoff: true

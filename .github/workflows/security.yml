@@ -1,0 +1,46 @@
+name: Security & Supply Chain
+
+on:
+  pull_request:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-and-security-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Sync frozen environment
+        run: uv sync --frozen
+      - name: Ruff security rules (S)
+        run: uv run ruff check --select S packages/core apps/api apps/worker packages/sdk packages/cli
+      - name: Mypy strict check
+        run: uv run mypy packages/core apps/api apps/worker
+      - name: Unit, contract & security tests
+        run: uv run pytest -q tests/unit tests/contract tests/security
+      - name: SBOM, secret scan & route authz coverage
+        run: uv run python scripts/generate_phase10_sbom_and_scans.py
+
+  node-audit-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Clean locked install
+        working-directory: apps/web
+        run: npm ci
+      - name: Audit runtime dependencies
+        working-directory: apps/web
+        run: npm audit --omit=dev --audit-level=high
+      - name: Lint, typecheck, test & build
+        working-directory: apps/web
+        run: npm run lint && npm run typecheck && npm run test -- --run && npm run build

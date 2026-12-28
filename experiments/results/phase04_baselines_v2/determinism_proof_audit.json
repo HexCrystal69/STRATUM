@@ -1,0 +1,26 @@
+{
+  "audit_note": "Non-destructive audit addendum referencing immutable per-run determinism proofs recorded inside *_uncal_val_v2.summary.json (no immutable artifact overwritten).",
+  "dataset_id": "stratum_py_real_v2",
+  "dataset_manifest_sha256": "2f9c9a23bae0c38d3ca2024990f4ed287327bc708cc6bc33679c28219aea5e3b",
+  "why_top_level_index_summary_was_empty": "Initial run_phase04_v2_evals.py pass completed B1/B2/B3/B5 (writing per-run config.deterministic_proof inside each summary JSON) then hit a transient CUDA WDDM error in B4 batch_size=16 before reaching index_summary.json write. Resumed B4 pass (--skip-non-llm --skip-b5) merged all 39 summary JSONs without re-initializing in-memory det_proof dict.",
+  "verified_per_run_proofs": {
+    "bm25": {
+      "summary_file": "experiments/results/phase04_baselines_v2/bm25_uncal_val_v2.summary.json",
+      "per_query_sha256": "d2707570cd199229bbf536843fbfe15724fd8b3ca386eb11683c4e222e77d2f6",
+      "identical_repeat": true,
+      "val_ranking_sha256": "4a3fd75739f9d42d5f76f80c9b6d7ac625126c4fdce73ae6ea6a114380f8bad2"
+    },
+    "dense": {
+      "summary_file": "experiments/results/phase04_baselines_v2/dense_uncal_val_v2.summary.json",
+      "per_query_sha256": "613b992fdfd4f889715b10f839aea57af55055cd779495557a65b63052cc189e",
+      "identical_repeat": true,
+      "val_ranking_sha256": "0e56058a1573808ac124085fde315a31be624afb166f1c0201fefe4aae971ed2"
+    },
+    "hybrid": {
+      "summary_file": "experiments/results/phase04_baselines_v2/hybrid_uncal_val_v2.summary.json",
+      "per_query_sha256": "da580dff885a3f05451e4eb51b7ae5d8abff6296fdccc1ba33d43dc4badb300d",
+      "identical_repeat": true,
+      "val_ranking_sha256": "9eb6dd580d0fab2841adabb2e864b931975d91de2f072c73cc163b0ad6020c12"
+    }
+  }
+}

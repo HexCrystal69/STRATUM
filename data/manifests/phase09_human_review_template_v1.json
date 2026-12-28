@@ -1,0 +1,611 @@
+{
+  "dataset_id": "stratum_py_real_final_v1",
+  "manifest_sha256": "c50909549dbb13d1d589b0bf57e1f841dbaee6d7bc1ca78350b40ff0f890fb11",
+  "review_packet_sha256": "8b768be3e0b35a37289259e2362cb28a3d892d7e67373d9383c9747434e5fe42",
+  "queries_jsonl_sha256": "ff1d6338cda58be145de613a8df7a5ff69c756a5fb295877b5e462f4cca854d6",
+  "absence_evidence_sha256": "576f935025b0fbac4882718dcbcd67d83fcfac1af755960504162d6e33b2d93a",
+  "status": "pending_human_review",
+  "reviewer_signoff": null,
+  "rows": [
+    {
+      "row": 1,
+      "query_id": "q9_74de57b61b81d6",
+      "query_family_id": "f9_240dd076999a4c",
+      "split": "val",
+      "category": "hard_semantic_unchanged_s2",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_c7a7d8b954add0c4e46a9a33b80f8ed7"
+      ],
+      "gold_addresses": [
+        "httpx/_utils.py::to_str"
+      ],
+      "query_sha256": "39a5e4a8ce997d9635ff9209a46ddb8c521404d3530f7d3af2a8e7aa6a83769a",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 2,
+      "query_id": "q9_2b54fc3e8a58d5",
+      "query_family_id": "f9_2b54fc3e8a58d5",
+      "split": "val",
+      "category": "hard_semantic_modified",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_d6e55754a8cca0c4670ea7959c576bfe"
+      ],
+      "gold_addresses": [
+        "httpx/_api.py::stream"
+      ],
+      "query_sha256": "77154ee0ef65071bce9ee1c0b809c034691826a4b5e75dbb37e21bb798f06635",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 3,
+      "query_id": "q9_0921ad10e1625d",
+      "query_family_id": "f9_7257e342481a57",
+      "split": "val",
+      "category": "temporal_deleted_absent_at_s2",
+      "repository_slug": "pallets/click",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "chain_index": 2,
+      "answerable": false,
+      "gold_symbol_version_ids": [],
+      "gold_addresses": [],
+      "query_sha256": "ce7849f1e17693ae408611c55a7a922a659852d22b41001f89f605555fade328",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 4,
+      "query_id": "q9_74b7ee59e6b12b",
+      "query_family_id": "f9_a969ffbd0d569d",
+      "split": "val",
+      "category": "temporal_not_yet_absent_at_s0",
+      "repository_slug": "pallets/click",
+      "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+      "chain_index": 0,
+      "answerable": false,
+      "gold_symbol_version_ids": [],
+      "gold_addresses": [],
+      "query_sha256": "4e7ec794ea3d8cd2b82d7920ab1b417410f4fdafb94cdaa7b32985f088249da9",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 5,
+      "query_id": "q9_186394c1eb603f",
+      "query_family_id": "f9_c3a642efcf130f",
+      "split": "test",
+      "category": "hard_semantic_unchanged_s2",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_883c88ac540691db76fd3f0bc4b75b98"
+      ],
+      "gold_addresses": [
+        "httpx/_utils.py::to_bytes"
+      ],
+      "query_sha256": "3f72148eb1bb1d3270619b747147192e893a67b51cc0241db4cec61d956520b0",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 6,
+      "query_id": "q9_2e95414c6b4969",
+      "query_family_id": "f9_93097b92d4b151",
+      "split": "test",
+      "category": "hard_semantic_unchanged_s2",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_e8025a1c5b1e78e88f0a3c0fed535cd5"
+      ],
+      "gold_addresses": [
+        "httpx/_client.py::AsyncClient.aclose"
+      ],
+      "query_sha256": "62bad728baca61deaf8e16f4d551666b3c70e9e9134cdf80788f38ff55d5a8dd",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 7,
+      "query_id": "q9_6d42ca5fb36ef2",
+      "query_family_id": "f9_83e25f01ce9724",
+      "split": "test",
+      "category": "hard_semantic_unchanged_s2",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_3780b5c8df8ebf3677022b012afad271"
+      ],
+      "gold_addresses": [
+        "httpx/_status_codes.py::codes.is_client_error"
+      ],
+      "query_sha256": "1de8e49036379d0cd4fa5478da0126a10fedbe2a79d3da52c1c95f1cf7c2efbd",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 8,
+      "query_id": "q9_86082b51d55a8a",
+      "query_family_id": "f9_86082b51d55a8a",
+      "split": "test",
+      "category": "hard_semantic_modified",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_87d12c5fd76ac8a57f399160ebbf7857"
+      ],
+      "gold_addresses": [
+        "httpx/_decoders.py::ZStandardDecoder"
+      ],
+      "query_sha256": "009765946325e594d6803d2959c292857ce384b2cab3c3676c814ca74ed67e33",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 9,
+      "query_id": "q9_abe0198ebf848c",
+      "query_family_id": "f9_abe0198ebf848c",
+      "split": "test",
+      "category": "hard_semantic_modified",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_8c05b0cd2780616b558c34ed41407d42"
+      ],
+      "gold_addresses": [
+        "httpx/_config.py::create_ssl_context"
+      ],
+      "query_sha256": "38ff9949451b45e2018e9f5d68b31e306bedd3a8757fb846ac47130080be5131",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 10,
+      "query_id": "q9_f0388906dcdf64",
+      "query_family_id": "f9_f0388906dcdf64",
+      "split": "test",
+      "category": "hard_semantic_modified",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_62e28c2a92376693ac39be614cfea305"
+      ],
+      "gold_addresses": [
+        "httpx/_api.py::options"
+      ],
+      "query_sha256": "c855a7d99ebea278161cdd5ca3fb41b402fd965cdf3f3e0a24f75779c08f6c6e",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 11,
+      "query_id": "q9_72903a136e1211",
+      "query_family_id": "f9_72903a136e1211",
+      "split": "test",
+      "category": "hard_semantic_added",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_27df079563c990fd2fd38654115b897d"
+      ],
+      "gold_addresses": [
+        "httpx/_urls.py::URL.raw"
+      ],
+      "query_sha256": "bd4b4594a143eedfb4c3d0bd40e38d1914b3e3ab73dd50d4fb06174fa2898541",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 12,
+      "query_id": "q9_1df4a5a93310e4",
+      "query_family_id": "f9_1df4a5a93310e4",
+      "split": "test",
+      "category": "hard_semantic_added",
+      "repository_slug": "pallets/click",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_beb28bd4c323b39bdaf07d06f9c3fa6c"
+      ],
+      "gold_addresses": [
+        "src/click/core.py::Option._pick_type"
+      ],
+      "query_sha256": "499448916775f674997260639bf0472c2053a1a9f0a134f2249f869867967ce6",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 13,
+      "query_id": "q9_55a574b856577b",
+      "query_family_id": "f9_55a574b856577b",
+      "split": "test",
+      "category": "hard_semantic_added",
+      "repository_slug": "pallets/click",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_00d3e10bead3d92051034e6065869a32"
+      ],
+      "gold_addresses": [
+        "src/click/core.py::Option._validate"
+      ],
+      "query_sha256": "49218017a8a4d17ad7b5d9e70533b91e1fdeb82ab21a92da720899f3e5605de4",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 14,
+      "query_id": "q9_19085c9cd186ba",
+      "query_family_id": "f9_19085c9cd186ba",
+      "split": "test",
+      "category": "hard_semantic_moved_or_renamed",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_c9ad48bb47cd3ea7b9dfc85d2d4e2141"
+      ],
+      "gold_addresses": [
+        "httpx/_client.py::_is_https_redirect"
+      ],
+      "query_sha256": "d62653044e15a09bdb7fcebcb0211b2ccd49e9e88161aac2c09b1e88e09d0716",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 15,
+      "query_id": "q9_2d797114c1d649",
+      "query_family_id": "f9_2d797114c1d649",
+      "split": "test",
+      "category": "hard_semantic_moved_or_renamed",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_97b1ecabff274c99cab48e04f7d511fe"
+      ],
+      "gold_addresses": [
+        "httpx/_models.py::_parse_content_type_charset"
+      ],
+      "query_sha256": "9e4ae64ad7c7273ec046288689bfc58699528181b796820f4051debc2fbe7cd4",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 16,
+      "query_id": "q9_5bc7ff438e87cc",
+      "query_family_id": "f9_961407b7e2c736",
+      "split": "test",
+      "category": "temporal_deleted_absent_at_s2",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": false,
+      "gold_symbol_version_ids": [],
+      "gold_addresses": [],
+      "query_sha256": "e1761955aec4382c6c52fab61931a8e59b044b30c6bd57a89160f50d844badb3",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 17,
+      "query_id": "q9_18476e009402ea",
+      "query_family_id": "f9_ec6aff23c8bbb6",
+      "split": "test",
+      "category": "temporal_deleted_absent_at_s2",
+      "repository_slug": "pallets/click",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "chain_index": 2,
+      "answerable": false,
+      "gold_symbol_version_ids": [],
+      "gold_addresses": [],
+      "query_sha256": "e9555b1400b2c0760e45ef266c0472e31d1b2abf73c719d0c8ab324532828d9e",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 18,
+      "query_id": "q9_8479e938bcf9e5",
+      "query_family_id": "f9_789b6225f2c370",
+      "split": "test",
+      "category": "temporal_deleted_absent_at_s2",
+      "repository_slug": "pallets/click",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "chain_index": 2,
+      "answerable": false,
+      "gold_symbol_version_ids": [],
+      "gold_addresses": [],
+      "query_sha256": "428836f3fa0af28acdef1968e954f029bc648855ad46a198f0a1b26e2eb92532",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 19,
+      "query_id": "q9_483a2b7008171f",
+      "query_family_id": "f9_09452ede1f5800",
+      "split": "test",
+      "category": "temporal_not_yet_absent_at_s0",
+      "repository_slug": "pallets/click",
+      "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+      "chain_index": 0,
+      "answerable": false,
+      "gold_symbol_version_ids": [],
+      "gold_addresses": [],
+      "query_sha256": "6bebc2df56a2132731be81da2f5e19ffb031efa191e0ddd1ed2bd89c98b73c1b",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 20,
+      "query_id": "q9_c320d71379768e",
+      "query_family_id": "f9_45cbe28683f818",
+      "split": "test",
+      "category": "temporal_not_yet_absent_at_s0",
+      "repository_slug": "pallets/click",
+      "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+      "chain_index": 0,
+      "answerable": false,
+      "gold_symbol_version_ids": [],
+      "gold_addresses": [],
+      "query_sha256": "0ad477d86c4247b74d594147768574aacced6b2e11916621550c0db62087018b",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 21,
+      "query_id": "q9_cceb50d0ef9e08",
+      "query_family_id": "f9_5fcce6bed5bcc8",
+      "split": "test",
+      "category": "temporal_not_yet_absent_at_s0",
+      "repository_slug": "pallets/click",
+      "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+      "chain_index": 0,
+      "answerable": false,
+      "gold_symbol_version_ids": [],
+      "gold_addresses": [],
+      "query_sha256": "cadbf8d722d972e02fd5e620d045cb1e15db6e3b9f497a05dd8363a1dc99adf6",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 22,
+      "query_id": "q9_4d0e43490186ca",
+      "query_family_id": "f9_4d0e43490186ca",
+      "split": "test",
+      "category": "out_of_scope_negative",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "chain_index": 2,
+      "answerable": false,
+      "gold_symbol_version_ids": [],
+      "gold_addresses": [],
+      "query_sha256": "5eaab0d679999454149a1f15b82b22a24c7f7479bb2fd24c20a641c83420a574",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 23,
+      "query_id": "q9_01dd5b5d58aaee",
+      "query_family_id": "f9_01dd5b5d58aaee",
+      "split": "test_unseen_repo",
+      "category": "unseen_repo_hard_semantic",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "chain_index": 0,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_463a4eb59b3a6eb72adc3050a092e256"
+      ],
+      "gold_addresses": [
+        "src/itsdangerous/serializer.py::Serializer.loads_unsafe"
+      ],
+      "query_sha256": "c7ffdc5a419b91ad6e1c33ea1344db69f59aeb7de4f0100f1da2d7bafb1d9e3c",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 24,
+      "query_id": "q9_0429418e2d7df0",
+      "query_family_id": "f9_0429418e2d7df0",
+      "split": "test_unseen_repo",
+      "category": "unseen_repo_hard_semantic",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "chain_index": 0,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_fa39d29e017a5b853ee9a7710cf892cb"
+      ],
+      "gold_addresses": [
+        "src/itsdangerous/exc.py::BadTimeSignature"
+      ],
+      "query_sha256": "5cefee19e21404d929a87af7852b08d3d3def625d3a5c328f049ada7b5b8762c",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 25,
+      "query_id": "q9_05be444c55cccd",
+      "query_family_id": "f9_05be444c55cccd",
+      "split": "test_unseen_repo",
+      "category": "unseen_repo_hard_semantic",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "chain_index": 0,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_a4cf11d7341930a40580d0839aae0399"
+      ],
+      "gold_addresses": [
+        "src/itsdangerous/url_safe.py::URLSafeSerializerMixin.dump_payload"
+      ],
+      "query_sha256": "2cf2e9796034dce6d19b1d3b7ba49b4030fc9dc3a508006159b696df9c06c63c",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 26,
+      "query_id": "q9_0ee2f4d149beab",
+      "query_family_id": "f9_0ee2f4d149beab",
+      "split": "test_unseen_repo",
+      "category": "unseen_repo_hard_semantic",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "chain_index": 0,
+      "answerable": true,
+      "gold_symbol_version_ids": [
+        "sv_55fc49c61ce70f52f1c21be18068e700"
+      ],
+      "gold_addresses": [
+        "src/itsdangerous/encoding.py::want_bytes"
+      ],
+      "query_sha256": "deeac367549a24eb8232f2a37df7140ff420a8869dbbcf8867c58fa8c7c9d2e6",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 27,
+      "query_id": "q9_16d8ee7d13ed36",
+      "query_family_id": "f9_16d8ee7d13ed36",
+      "split": "test_unseen_repo",
+      "category": "out_of_scope_negative",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "chain_index": 0,
+      "answerable": false,
+      "gold_symbol_version_ids": [],
+      "gold_addresses": [],
+      "query_sha256": "575c83fd3181b1bebdb4ef1c78ece55bb8f177805f99ebf8095fc8960d4812b0",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 28,
+      "query_id": "q9_32e220513f741a",
+      "query_family_id": "f9_32e220513f741a",
+      "split": "test_unseen_repo",
+      "category": "out_of_scope_negative",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "chain_index": 0,
+      "answerable": false,
+      "gold_symbol_version_ids": [],
+      "gold_addresses": [],
+      "query_sha256": "302ae6724baf5706b5279afce0d8231e6c3b50916ef60587d75b5ec6c8024680",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    }
+  ]
+}

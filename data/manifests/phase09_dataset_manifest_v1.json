@@ -1,0 +1,91 @@
+{
+  "schema_version": "stratum_dataset_final_v1",
+  "dataset_id": "stratum_py_real_final_v1",
+  "evaluation_label": "final_hard_semantic_and_temporal_absence_v1",
+  "authorship_origin": "ai_authored_stage_a_pending_human_sample_review",
+  "created_at_utc": "2026-12-26T21:27:30.365608+00:00",
+  "protocol_id": "stratum_eval_v1",
+  "protocol_sha256": "b49e841b0f08576d0f35adb71eb2aed408db1c509993a0fd50b0ebc742b2256d",
+  "addendum_id": "stratum_eval_v1_addendum_p09",
+  "addendum_sha256": "499cb3f89928877fc8feab2c52be9e25aa20d98f632686c235b951f91ca868e9",
+  "readme_lf_sha256": "b1702f3c1f0cc03033205207b82d48aee6b5da975cebae9b321c0f8ac2ef4cbf",
+  "preserved_manifests": {
+    "v1": "eff7ba0d62e43d285be79d6413bef7c4c7edbf728e649ff4f9078479308960b6",
+    "v2": "2f9c9a23bae0c38d3ca2024990f4ed287327bc708cc6bc33679c28219aea5e3b",
+    "v3": "ae43e07ce815e62143085439ed6960ca094e7687ac979722539bc06af69dc666"
+  },
+  "canonical_line_endings": "LF",
+  "synthetic_fixture_excluded": true,
+  "human_review_status": "pending_human_review",
+  "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+  "queries_jsonl_sha256": "ff1d6338cda58be145de613a8df7a5ff69c756a5fb295877b5e462f4cca854d6",
+  "absence_evidence_sha256": "576f935025b0fbac4882718dcbcd67d83fcfac1af755960504162d6e33b2d93a",
+  "corpus_candidate_count": 4230,
+  "query_count": 133,
+  "unique_family_count": 102,
+  "temporal_absence_pair_count": 16,
+  "split_counts": {
+    "test": 81,
+    "test_unseen_repo": 24,
+    "val": 28
+  },
+  "split_answerable_counts": {
+    "test": 63,
+    "test_unseen_repo": 18,
+    "val": 19
+  },
+  "split_no_answer_counts": {
+    "test": 18,
+    "test_unseen_repo": 6,
+    "val": 9
+  },
+  "category_counts": {
+    "hard_semantic_added": 13,
+    "hard_semantic_modified": 14,
+    "hard_semantic_moved_or_renamed": 9,
+    "hard_semantic_unchanged_s0": 15,
+    "hard_semantic_unchanged_s2": 15,
+    "out_of_scope_negative": 17,
+    "temporal_deleted_absent_at_s2": 8,
+    "temporal_deleted_present_at_s0": 8,
+    "temporal_not_yet_absent_at_s0": 8,
+    "temporal_not_yet_present_at_s2": 8,
+    "unseen_repo_hard_semantic": 18
+  },
+  "slice_type_counts": {
+    "changed_acquisition_added": 13,
+    "changed_acquisition_modified": 14,
+    "changed_acquisition_renamed": 9,
+    "unchanged_retention_s0": 15,
+    "unchanged_retention_s2": 15,
+    "no_answer_out_of_scope": 17,
+    "no_answer_temporal_deleted": 8,
+    "temporal_pair_present": 16,
+    "no_answer_temporal_not_yet": 8,
+    "unseen_repo": 18
+  },
+  "lexical_class_counts": {
+    "hard_semantic_paraphrase": 84,
+    "out_of_scope": 17,
+    "temporal_explicit_api": 20,
+    "temporal_behavioral": 12
+  },
+  "leakage_audit": {
+    "query_family_violations": 0,
+    "val_test_target_lineage_overlap": 0,
+    "destructive_mask_count": 0,
+    "hard_semantic_identifier_leaks": 0,
+    "hard_semantic_path_leaks": 0,
+    "hard_semantic_docstring_copy_ge5": 0,
+    "max_hard_semantic_docstring_ngram": 3,
+    "cross_split_dups_ge_065": 0,
+    "max_cross_split_jaccard": 0.2759,
+    "prior_v1_v2_v3_dups_ge_065": 0,
+    "max_prior_v1_v2_v3_jaccard": 0.4231
+  },
+  "review_packet_path": "data/manifests/phase09_human_review_packet_v1.md",
+  "review_template_path": "data/manifests/phase09_human_review_template_v1.json",
+  "absence_evidence_path": "data/manifests/phase09_absence_evidence_v1.json",
+  "review_packet_row_count": 28,
+  "manifest_sha256": "c50909549dbb13d1d589b0bf57e1f841dbaee6d7bc1ca78350b40ff0f890fb11"
+}

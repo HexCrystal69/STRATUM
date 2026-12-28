@@ -1,0 +1,68 @@
+{
+  "from_dataset_id": "stratum_py_real_final_v1",
+  "from_manifest_sha256": "c50909549dbb13d1d589b0bf57e1f841dbaee6d7bc1ca78350b40ff0f890fb11",
+  "to_dataset_id": "stratum_py_real_final_v2",
+  "created_at_utc": "2026-12-26T21:37:46.118581+00:00",
+  "pre_outcome_adjudication": true,
+  "stage_b_executed_before_diff": false,
+  "excluded_rows": [
+    {
+      "query_id": "q9_74b7ee59e6b12b",
+      "query_family_id": "f9_a969ffbd0d569d",
+      "split": "val",
+      "category": "temporal_not_yet_absent_at_s0",
+      "query_text": "Which Option method introduced for Click 8.6 warns callers about an explicit parameter name that Click 9.0 will normalize differently?",
+      "reason": "Excluded whole temporal pair: Option._check_name_is_normalized overlapped phase04_v1 q_a6bac35ed0d66cf9 and phase04_v3 q3_be1993db317afa61 (identical feature & near-identical wording)."
+    },
+    {
+      "query_id": "q9_756dc5ffaf8e5a",
+      "query_family_id": "f9_a969ffbd0d569d",
+      "split": "val",
+      "category": "temporal_not_yet_present_at_s2",
+      "query_text": "Which Option method introduced for Click 8.6 warns callers about an explicit parameter name that Click 9.0 will normalize differently?",
+      "reason": "Excluded whole temporal pair: Option._check_name_is_normalized overlapped phase04_v1 q_a6bac35ed0d66cf9 and phase04_v3 q3_be1993db317afa61 (identical feature & near-identical wording)."
+    }
+  ],
+  "reclassified_rows": [
+    {
+      "query_id": "q9_1df4a5a93310e4",
+      "old_category": "hard_semantic_added",
+      "new_category": "hard_semantic_extracted_helper",
+      "reason": "Option._pick_type extracted from s0 Option.__init__ (count/is_flag logic existed in s0)."
+    },
+    {
+      "query_id": "q9_55a574b856577b",
+      "old_category": "hard_semantic_added",
+      "new_category": "hard_semantic_extracted_helper",
+      "reason": "Option._validate extracted from s0 Option.__init__ (deprecated+prompt check existed in s0)."
+    }
+  ],
+  "cross_repo_semantic_clusters": [
+    {
+      "query_id": "q9_25d8fd1c51d6f1",
+      "split": "test",
+      "repository_slug": "encode/httpx",
+      "query_family_id": "f9_c3a642efcf130f",
+      "semantic_cluster_id": "sc_str_to_bytes_norm"
+    },
+    {
+      "query_id": "q9_186394c1eb603f",
+      "split": "test",
+      "repository_slug": "encode/httpx",
+      "query_family_id": "f9_c3a642efcf130f",
+      "semantic_cluster_id": "sc_str_to_bytes_norm"
+    },
+    {
+      "query_id": "q9_0ee2f4d149beab",
+      "split": "test_unseen_repo",
+      "repository_slug": "pallets/itsdangerous",
+      "query_family_id": "f9_0ee2f4d149beab",
+      "semantic_cluster_id": "sc_str_to_bytes_norm"
+    }
+  ],
+  "prior_v3_train_symbol_overlap_row_count": 26,
+  "prior_v3_train_symbol_overlap_by_split": {
+    "test": 19,
+    "val": 7
+  }
+}

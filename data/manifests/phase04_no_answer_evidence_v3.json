@@ -1,0 +1,1029 @@
+{
+  "dataset_id": "stratum_py_real_v3",
+  "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+  "count": 26,
+  "evidence": [
+    {
+      "query_id": "q3_val-oos-gps",
+      "split": "val",
+      "repository_slug": "pytest-dev/pluggy",
+      "commit_sha": "83ecca46129a375743c3f58696a3261ba24bd5e6",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 158,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Compute Kalman filter covariance update for dual-frequency GNSS satellite orbit",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/pluggy/_manager.py::PluginManager.subset_hook_caller",
+          "bm25_score": 4.4991,
+          "symbol_version_id": "sv_e4428e12bc76fc4c9299c1588f6bb28b"
+        },
+        {
+          "address": "downstream/run_downstream.py::build_parser",
+          "bm25_score": 3.9863,
+          "symbol_version_id": "sv_1d1ed1d5368c44012dc9a6211d7ce48f"
+        },
+        {
+          "address": "src/pluggy/_manager.py::_warn_for_function",
+          "bm25_score": 1.9882,
+          "symbol_version_id": "sv_c89b5960c6047e2a8bb28c8fe47aac74"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "update": 2
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "54fb4ddda7": {
+          "dual": 1,
+          "update": 2
+        },
+        "0484f3b0ac": {
+          "update": 2
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_val-oos-mesh",
+      "split": "val",
+      "repository_slug": "pallets/click",
+      "commit_sha": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 683,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Decimate manifold triangle mesh using quadric error edge collapse weights",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/click/types.py::DateTime",
+          "bm25_score": 5.6571,
+          "symbol_version_id": "sv_c9b6ad74a6332a61eafdb7deb9998dab"
+        },
+        {
+          "address": "src/click/shell_completion.py::PowerShellComplete",
+          "bm25_score": 5.4129,
+          "symbol_version_id": "sv_542971772e8ae9eab86e39d69e0735af"
+        },
+        {
+          "address": "src/click/shell_completion.py::PowerShellComplete.format_completion",
+          "bm25_score": 5.3171,
+          "symbol_version_id": "sv_e4294f6e3240042416affe55593b6b20"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "collapse": 3,
+        "error": 304
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6ec99f8926": {
+          "collapse": 1,
+          "error": 292
+        },
+        "433aba86a6": {
+          "collapse": 3,
+          "error": 289
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_val-oos-audio",
+      "split": "val",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "4fb9528c2f5ac000441c3634d297e77da23067cd",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 556,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Apply pitch-preserving phase vocoder time stretch to stereo PCM waveforms",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "httpx/_config.py::Limits",
+          "bm25_score": 6.1624,
+          "symbol_version_id": "sv_3fd6b7ea7d13bc9f7eaf7b162918ee20"
+        },
+        {
+          "address": "httpx/_models.py::Response.elapsed#property_getter-1",
+          "bm25_score": 5.9312,
+          "symbol_version_id": "sv_3552b44b961b6195860db04a4fe1d546"
+        },
+        {
+          "address": "httpx/_client.py::BoundSyncStream.close",
+          "bm25_score": 5.231,
+          "symbol_version_id": "sv_6b265f5fa70739154a3ba70857b52b03"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "time": 299
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6212e8fa3b": {
+          "time": 286
+        },
+        "e347fb5e93": {
+          "time": 299
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_val-oos-chess",
+      "split": "val",
+      "repository_slug": "pytest-dev/pluggy",
+      "commit_sha": "83ecca46129a375743c3f58696a3261ba24bd5e6",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 158,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Evaluate alpha-beta quiescence search using bitboard king-safety tables",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/pluggy/_caller.py::HookCaller.call_extra",
+          "bm25_score": 4.3182,
+          "symbol_version_id": "sv_b389d171d596a1d5734b98e64637d57f"
+        },
+        {
+          "address": "src/pluggy/_manager.py::PluginManager.register",
+          "bm25_score": 3.7441,
+          "symbol_version_id": "sv_db5af09cf86bf43aca618b9973f6b07f"
+        },
+        {
+          "address": "src/pluggy/_decorators.py::HookimplMarker.__call__#def-1",
+          "bm25_score": 3.4205,
+          "symbol_version_id": "sv_2aa95edaace873ee9118fa2c7d05a28b"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "evaluate": 2,
+        "king": 16,
+        "search": 4,
+        "tables": 13
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "54fb4ddda7": {
+          "evaluate": 2,
+          "king": 14,
+          "search": 4,
+          "tables": 13
+        },
+        "0484f3b0ac": {
+          "evaluate": 2,
+          "king": 16,
+          "search": 4,
+          "tables": 13
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_val-oos-dicom",
+      "split": "val",
+      "repository_slug": "pallets/click",
+      "commit_sha": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 683,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Segment cortical gray matter voxels from anisotropic MRI DICOM slices",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/click/utils.py::_LazyFile.close",
+          "bm25_score": 10.7642,
+          "symbol_version_id": "sv_7de26b901d6bea60f3725c45b914ee1c"
+        },
+        {
+          "address": "src/click/core.py",
+          "bm25_score": 3.9984,
+          "symbol_version_id": "sv_911bf508fea4ee6e6a3f210f98fefbff"
+        },
+        {
+          "address": "src/click/__init__.py",
+          "bm25_score": 3.815,
+          "symbol_version_id": "sv_4e4fe39b8c431432de98bb2576d10d97"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "gray": 1,
+        "matter": 86
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6ec99f8926": {
+          "gray": 1,
+          "matter": 86
+        },
+        "433aba86a6": {
+          "gray": 1,
+          "matter": 85
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_val-oos-ldap",
+      "split": "val",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "4fb9528c2f5ac000441c3634d297e77da23067cd",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 556,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Negotiate Kerberos GSSAPI ticket delegation over Active Directory LDAP bind",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "httpx/_models.py::Response.iter_raw",
+          "bm25_score": 4.9846,
+          "symbol_version_id": "sv_ff8edc444dc3dfcdc35c5bb27f8f3236"
+        },
+        {
+          "address": "httpx/_models.py::Response.iter_text",
+          "bm25_score": 4.9522,
+          "symbol_version_id": "sv_05cee3f9758fafa5f47e96f60375def0"
+        },
+        {
+          "address": "httpx/_models.py::Response.aiter_raw",
+          "bm25_score": 4.9203,
+          "symbol_version_id": "sv_567d9198bf4410ffc7c19e3b317120c7"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "bind": 5
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6212e8fa3b": {
+          "bind": 5
+        },
+        "e347fb5e93": {
+          "bind": 5
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_val-abs-pluggy-grpc",
+      "split": "val",
+      "repository_slug": "pytest-dev/pluggy",
+      "commit_sha": "83ecca46129a375743c3f58696a3261ba24bd5e6",
+      "category": "no_answer_absent_in_snapshot",
+      "active_symbol_count_inspected": 158,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Register a bidirectional gRPC protobuf streaming interceptor in pluggy",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/pluggy/_manager.py::PluginManager.register",
+          "bm25_score": 8.3482,
+          "symbol_version_id": "sv_db5af09cf86bf43aca618b9973f6b07f"
+        },
+        {
+          "address": "downstream/run_downstream.py::build_uv_install_argv",
+          "bm25_score": 8.0302,
+          "symbol_version_id": "sv_4d5362b34265bd1994ce88004ddfdafd"
+        },
+        {
+          "address": "src/pluggy/_manager.py::PluginManager.get_canonical_name",
+          "bm25_score": 6.9865,
+          "symbol_version_id": "sv_fb317816a01dfc0e788618b826952296"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "pluggy": 175,
+        "register": 94
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "54fb4ddda7": {
+          "pluggy": 170,
+          "register": 92
+        },
+        "0484f3b0ac": {
+          "pluggy": 175,
+          "register": 94
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_val-abs-click-gui",
+      "split": "val",
+      "repository_slug": "pallets/click",
+      "commit_sha": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+      "category": "no_answer_absent_in_snapshot",
+      "active_symbol_count_inspected": 683,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Render a native Qt desktop window menu bar with drag-and-drop docks",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/click/_termui_impl.py::ProgressBar.render_finish",
+          "bm25_score": 16.5081,
+          "symbol_version_id": "sv_8575a1a9549862183ced8b2280134ba3"
+        },
+        {
+          "address": "src/click/_termui_impl.py::ProgressBar.__iter__",
+          "bm25_score": 14.2634,
+          "symbol_version_id": "sv_3438bd206dc9a1ee405f1510eabfe06d"
+        },
+        {
+          "address": "src/click/_termui_impl.py::ProgressBar.render_progress",
+          "bm25_score": 14.2469,
+          "symbol_version_id": "sv_9a0696192754a90f29c4f7439f136c0e"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "drop": 3,
+        "native": 9,
+        "render": 15,
+        "window": 60
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6ec99f8926": {
+          "drop": 1,
+          "native": 9,
+          "render": 13,
+          "window": 62
+        },
+        "433aba86a6": {
+          "drop": 3,
+          "native": 9,
+          "render": 15,
+          "window": 61
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_val-abs-httpx-graphql",
+      "split": "val",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "4fb9528c2f5ac000441c3634d297e77da23067cd",
+      "category": "no_answer_absent_in_snapshot",
+      "active_symbol_count_inspected": 556,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Compile GraphQL federation subgraph schemas with Apollo subscription hooks",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "httpx/_client.py::BaseClient.event_hooks#property_setter-1",
+          "bm25_score": 9.5103,
+          "symbol_version_id": "sv_3db21680db1043e2cbaf64316559d2ee"
+        },
+        {
+          "address": "httpx/_client.py::BaseClient.event_hooks#property_getter-1",
+          "bm25_score": 9.3021,
+          "symbol_version_id": "sv_273caf2d75322eec5c3162d239b3c2c5"
+        },
+        {
+          "address": "httpx/_client.py::BaseClient.__init__",
+          "bm25_score": 6.7218,
+          "symbol_version_id": "sv_b1c44beb36dca389af4f056be329d192"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "compile": 2,
+        "hooks": 24
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6212e8fa3b": {
+          "compile": 2,
+          "hooks": 24
+        },
+        "e347fb5e93": {
+          "compile": 2,
+          "hooks": 24
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_val-abs-httpx-webrtc",
+      "split": "val",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "4fb9528c2f5ac000441c3634d297e77da23067cd",
+      "category": "no_answer_absent_in_snapshot",
+      "active_symbol_count_inspected": 556,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Open a WebRTC ICE TURN peer data channel for video frame broadcasting",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "httpx/_status_codes.py::codes",
+          "bm25_score": 8.1742,
+          "symbol_version_id": "sv_e8c26edef88e56c169cdfb192ceb952e"
+        },
+        {
+          "address": "httpx/_client.py::Client.__enter__",
+          "bm25_score": 8.0907,
+          "symbol_version_id": "sv_f88cecdd38164ffe2e42a238f9810b7a"
+        },
+        {
+          "address": "httpx/_client.py::BaseClient._redirect_method",
+          "bm25_score": 8.0445,
+          "symbol_version_id": "sv_95f726ee11032b0a8afb8b1d77dbd6b1"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "data": 243,
+        "frame": 3,
+        "open": 17,
+        "peer": 12,
+        "turn": 522
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6212e8fa3b": {
+          "data": 238,
+          "frame": 3,
+          "open": 17,
+          "peer": 12,
+          "turn": 528
+        },
+        "e347fb5e93": {
+          "data": 243,
+          "frame": 3,
+          "open": 17,
+          "peer": 12,
+          "turn": 522
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_test-oos-quantum",
+      "split": "test",
+      "repository_slug": "pytest-dev/pluggy",
+      "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 158,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Calculate quantum entanglement fidelity matrix for multi-qubit teleportation",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/pluggy/_tracing.py::_format_block",
+          "bm25_score": 8.4442,
+          "symbol_version_id": "sv_f8113773cb1752da64e789ac3d798976"
+        },
+        {
+          "address": "src/pluggy/_manager.py::_warn_for_function",
+          "bm25_score": 1.9884,
+          "symbol_version_id": "sv_2951ada4ea59837f847f3d8d0df439d8"
+        },
+        {
+          "address": "src/pluggy/_manager.py::PluginManager.list_plugin_distinfo",
+          "bm25_score": 1.7929,
+          "symbol_version_id": "sv_5bafa0725955820898dca59a8be0a8df"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "multi": 11
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "54fb4ddda7": {
+          "multi": 9
+        },
+        "83ecca4612": {
+          "multi": 11
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_test-oos-blockchain",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 658,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Verify proof-of-stake validator slashing penalty on an Ethereum beacon chain",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/click/core.py::Group.invoke",
+          "bm25_score": 9.8119,
+          "symbol_version_id": "sv_76e35d04aa44ef184a98fd4a6b2dce3d"
+        },
+        {
+          "address": "src/click/core.py::_check_nested_chain",
+          "bm25_score": 8.7971,
+          "symbol_version_id": "sv_56ca261039b83db95a2f50b7f1803b4e"
+        },
+        {
+          "address": "src/click/core.py::Group",
+          "bm25_score": 8.2964,
+          "symbol_version_id": "sv_30b4f2773bebb42bf0be632db821761b"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "chain": 30
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6ec99f8926": {
+          "chain": 30
+        },
+        "61b69e967e": {
+          "chain": 30
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_test-oos-cuda",
+      "split": "test",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 556,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Launch fused flash-attention CUDA warp kernel with shared memory tiling",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "httpx/_client.py::AsyncClient",
+          "bm25_score": 7.8773,
+          "symbol_version_id": "sv_71e1922ebcf78cb19d56d9c478873beb"
+        },
+        {
+          "address": "httpx/_client.py::Client",
+          "bm25_score": 7.348,
+          "symbol_version_id": "sv_78514392d58bb675807bd7105d4e4c81"
+        },
+        {
+          "address": "httpx/_api.py::stream",
+          "bm25_score": 5.9997,
+          "symbol_version_id": "sv_d6e55754a8cca0c4670ea7959c576bfe"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "memory": 9,
+        "shared": 4
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6212e8fa3b": {
+          "memory": 9,
+          "shared": 4
+        },
+        "4fb9528c2f": {
+          "memory": 9,
+          "shared": 4
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_test-oos-protein",
+      "split": "test",
+      "repository_slug": "pytest-dev/pluggy",
+      "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 158,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Predict peptide backbone torsion angles using Ramachandran potential scoring",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/pluggy/_caller.py::HookCaller.call_extra",
+          "bm25_score": 4.3198,
+          "symbol_version_id": "sv_5b5bbb532b6ed78868b66e216a0545d7"
+        },
+        {
+          "address": "src/pluggy/_manager.py::PluginManager.register",
+          "bm25_score": 3.7458,
+          "symbol_version_id": "sv_fe85bbde330704f9483425a5b76a77b1"
+        },
+        {
+          "address": "src/pluggy/_decorators.py::HookimplMarker.__call__#def-1",
+          "bm25_score": 3.4222,
+          "symbol_version_id": "sv_b02629061fccb5f5805968f162fc9d91"
+        }
+      ],
+      "non_zero_term_counts_at_target": {},
+      "non_zero_term_counts_other_snapshots": {
+        "54fb4ddda7": {},
+        "83ecca4612": {}
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_test-oos-pdf",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 658,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Sign XFA interactive PDF forms using hardware PKCS11 smartcard certificates",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/click/types.py::DateTime",
+          "bm25_score": 5.6347,
+          "symbol_version_id": "sv_2d59c8679119b808c253b39ad5a5587d"
+        },
+        {
+          "address": "src/click/core.py::Option._consume_value",
+          "bm25_score": 5.2557,
+          "symbol_version_id": "sv_688ff647eccf98555738f864b7a83240"
+        },
+        {
+          "address": "src/click/testing.py::CliRunner.isolation._patched_pdb_init",
+          "bm25_score": 5.1017,
+          "symbol_version_id": "sv_85cdae1b4a67efe6c044175d7ed52c97"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "forms": 4,
+        "interactive": 8,
+        "sign": 23
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6ec99f8926": {
+          "forms": 2,
+          "interactive": 6,
+          "sign": 14
+        },
+        "61b69e967e": {
+          "forms": 2,
+          "interactive": 8,
+          "sign": 16
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_test-oos-cfd",
+      "split": "test",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 556,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Solve compressible Navier-Stokes shock waves on adaptive octree grids",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "httpx/_config.py::Timeout",
+          "bm25_score": 4.9385,
+          "symbol_version_id": "sv_dd076be8dd92779501eebc2a1e09b27d"
+        },
+        {
+          "address": "httpx/_models.py::Cookies.set_cookie_header",
+          "bm25_score": 4.152,
+          "symbol_version_id": "sv_ec4f26d54b5dbc8db4be4920876796bd"
+        },
+        {
+          "address": "httpx/_models.py::Cookies.extract_cookies",
+          "bm25_score": 4.0296,
+          "symbol_version_id": "sv_16044354c3e72107c22d79903d8723bc"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "solve": 3
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6212e8fa3b": {
+          "solve": 3
+        },
+        "4fb9528c2f": {
+          "solve": 3
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_test-abs-pluggy-orm",
+      "split": "test",
+      "repository_slug": "pytest-dev/pluggy",
+      "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+      "category": "no_answer_absent_in_snapshot",
+      "active_symbol_count_inspected": 158,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Generate Alembic SQL database table migration scripts from ORM classes",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "downstream/run_downstream.py::venv_bin_dir",
+          "bm25_score": 5.9894,
+          "symbol_version_id": "sv_c2c0fbfafaf8d7c7b94fa994d559965e"
+        },
+        {
+          "address": "src/pluggy/_decorators.py::varnames",
+          "bm25_score": 5.3603,
+          "symbol_version_id": "sv_1b4f321c986b1e5aae6c5aaec2cd8eda"
+        },
+        {
+          "address": "src/pluggy/_manager.py",
+          "bm25_score": 3.6887,
+          "symbol_version_id": "sv_8519c51ebf0bd408cab9890c7db5f3a3"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "classes": 6,
+        "generate": 2,
+        "scripts": 1,
+        "table": 20
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "54fb4ddda7": {
+          "classes": 6,
+          "generate": 2,
+          "migration": 1,
+          "scripts": 1,
+          "table": 19
+        },
+        "83ecca4612": {
+          "classes": 6,
+          "generate": 2,
+          "scripts": 1,
+          "table": 20
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_test-abs-click-oauth",
+      "split": "test",
+      "repository_slug": "pallets/click",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "category": "no_answer_absent_in_snapshot",
+      "active_symbol_count_inspected": 658,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Rotate OAuth2 RS256 JWKS signing keys stored in AWS KMS hardware vaults",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/click/core.py::Context.meta",
+          "bm25_score": 9.6308,
+          "symbol_version_id": "sv_b7ad912c54040e0fcd1b071341679d46"
+        },
+        {
+          "address": "src/click/types.py::Choice._normalized_mapping",
+          "bm25_score": 8.2377,
+          "symbol_version_id": "sv_cb4f25bc9c10cfb4dc42b5816c38e856"
+        },
+        {
+          "address": "src/click/core.py::Context._default_map_has",
+          "bm25_score": 8.0367,
+          "symbol_version_id": "sv_3eac8b331c92c9d83f8fce2499dbebea"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "keys": 7,
+        "stored": 5
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6ec99f8926": {
+          "keys": 6,
+          "stored": 3
+        },
+        "61b69e967e": {
+          "keys": 7,
+          "stored": 5
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_test-abs-httpx-smtp",
+      "split": "test",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "category": "no_answer_absent_in_snapshot",
+      "active_symbol_count_inspected": 556,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Send MIME multipart email attachments over authenticated SMTP relay sockets",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "httpx/_main.py::get_lexer_for_response",
+          "bm25_score": 8.4116,
+          "symbol_version_id": "sv_73479ba20db2b9448e667e44bb475855"
+        },
+        {
+          "address": "httpx/_models.py::Cookies._CookieCompatResponse.info",
+          "bm25_score": 8.0974,
+          "symbol_version_id": "sv_9811059356104fe600eb2b4c652938c1"
+        },
+        {
+          "address": "httpx/_models.py::Cookies._CookieCompatResponse",
+          "bm25_score": 7.1165,
+          "symbol_version_id": "sv_361646693f28c277487bd7ace14535d3"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "authenticated": 2,
+        "email": 25,
+        "mime": 7,
+        "multipart": 62,
+        "send": 131,
+        "sockets": 1
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6212e8fa3b": {
+          "authenticated": 2,
+          "email": 26,
+          "mime": 7,
+          "multipart": 62,
+          "send": 131,
+          "sockets": 1
+        },
+        "4fb9528c2f": {
+          "authenticated": 2,
+          "email": 25,
+          "mime": 7,
+          "multipart": 62,
+          "send": 131,
+          "sockets": 1
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_test-abs-httpx-kafka",
+      "split": "test",
+      "repository_slug": "encode/httpx",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "category": "no_answer_absent_in_snapshot",
+      "active_symbol_count_inspected": 556,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Rebalance Kafka consumer group partitions using cooperative sticky assignors",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "httpx/_multipart.py::_format_form_param.replacer",
+          "bm25_score": 6.7526,
+          "symbol_version_id": "sv_2de98c8225d19db0898206eb07282848"
+        },
+        {
+          "address": "httpx/_decoders.py::ZStandardDecoder.__init__",
+          "bm25_score": 6.1076,
+          "symbol_version_id": "sv_2bfc8ac4fccb7b803f3f36460619fbf5"
+        },
+        {
+          "address": "httpx/_decoders.py::ZStandardDecoder",
+          "bm25_score": 5.8122,
+          "symbol_version_id": "sv_87d12c5fd76ac8a57f399160ebbf7857"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "group": 4
+      },
+      "non_zero_term_counts_other_snapshots": {
+        "6212e8fa3b": {
+          "group": 4
+        },
+        "4fb9528c2f": {
+          "group": 4
+        }
+      },
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_unseen-oos-verilog",
+      "split": "test_unseen_repo",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 87,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Synthesize pipelined RISC-V Verilog RTL timing closure constraints for FPGA",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/itsdangerous/signer.py::Signer.verify_signature",
+          "bm25_score": 2.3454,
+          "symbol_version_id": "sv_f6b9eeab1447d81d13a756b0bef04c46"
+        },
+        {
+          "address": "src/itsdangerous/serializer.py::Serializer.iter_unsigners",
+          "bm25_score": 2.3132,
+          "symbol_version_id": "sv_c6c4e948ef21588016798b5494aac05c"
+        },
+        {
+          "address": "src/itsdangerous/signer.py::SigningAlgorithm.get_signature",
+          "bm25_score": 2.2875,
+          "symbol_version_id": "sv_6de85f6854f6d7083778ba721358ceed"
+        }
+      ],
+      "non_zero_term_counts_at_target": {},
+      "non_zero_term_counts_other_snapshots": {},
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_unseen-oos-robotics",
+      "split": "test_unseen_repo",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 87,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Compute inverse kinematics Jacobian damping for a seven-DOF robotic arm",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/itsdangerous/serializer.py::Serializer.loads_unsafe",
+          "bm25_score": 3.395,
+          "symbol_version_id": "sv_463a4eb59b3a6eb72adc3050a092e256"
+        },
+        {
+          "address": "src/itsdangerous/exc.py::BadHeader",
+          "bm25_score": 3.2074,
+          "symbol_version_id": "sv_0f1d25e45308b3bf1fa9fc2fa15ab50d"
+        },
+        {
+          "address": "src/itsdangerous/signer.py::Signer.__init__",
+          "bm25_score": 2.8395,
+          "symbol_version_id": "sv_15f73f49618e853314b2bf7d36805fa7"
+        }
+      ],
+      "non_zero_term_counts_at_target": {},
+      "non_zero_term_counts_other_snapshots": {},
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_unseen-oos-seismic",
+      "split": "test_unseen_repo",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 87,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Deconvolve marine seismic reflection traces for salt-dome velocity migration",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/itsdangerous/serializer.py::Serializer.iter_unsigners",
+          "bm25_score": 4.9105,
+          "symbol_version_id": "sv_c6c4e948ef21588016798b5494aac05c"
+        },
+        {
+          "address": "src/itsdangerous/serializer.py::Serializer.__init__#def-1",
+          "bm25_score": 4.0599,
+          "symbol_version_id": "sv_68785d13943392ef6e7cadd7d4e8b10f"
+        },
+        {
+          "address": "src/itsdangerous/serializer.py::Serializer.loads_unsafe",
+          "bm25_score": 3.3954,
+          "symbol_version_id": "sv_463a4eb59b3a6eb72adc3050a092e256"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "salt": 64
+      },
+      "non_zero_term_counts_other_snapshots": {},
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_unseen-oos-shader",
+      "split": "test_unseen_repo",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "category": "no_answer_out_of_scope",
+      "active_symbol_count_inspected": 87,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Compile ray-marched signed distance field volumetric cloud shaders in Vulkan",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/itsdangerous/signer.py::Signer.unsign",
+          "bm25_score": 5.817,
+          "symbol_version_id": "sv_edffe27e91b52099bd43e34490a52dcd"
+        },
+        {
+          "address": "src/itsdangerous/exc.py::BadTimeSignature.__init__",
+          "bm25_score": 4.7509,
+          "symbol_version_id": "sv_96763919c9b843a7ffff78c93c713bc5"
+        },
+        {
+          "address": "src/itsdangerous/exc.py::BadTimeSignature",
+          "bm25_score": 4.1537,
+          "symbol_version_id": "sv_fa39d29e017a5b853ee9a7710cf892cb"
+        }
+      ],
+      "non_zero_term_counts_at_target": {
+        "signed": 27
+      },
+      "non_zero_term_counts_other_snapshots": {},
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_unseen-abs-itsd-argon",
+      "split": "test_unseen_repo",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "category": "no_answer_absent_in_snapshot",
+      "active_symbol_count_inspected": 87,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Enroll FIDO2 WebAuthn passkey biometric authenticators for tenant login",
+      "top3_bm25_nearest_active_symbols": [
+        {
+          "address": "src/itsdangerous/signer.py::Signer.verify_signature",
+          "bm25_score": 2.3454,
+          "symbol_version_id": "sv_f6b9eeab1447d81d13a756b0bef04c46"
+        },
+        {
+          "address": "src/itsdangerous/serializer.py::Serializer.iter_unsigners",
+          "bm25_score": 2.3132,
+          "symbol_version_id": "sv_c6c4e948ef21588016798b5494aac05c"
+        },
+        {
+          "address": "src/itsdangerous/signer.py::SigningAlgorithm.get_signature",
+          "bm25_score": 2.2875,
+          "symbol_version_id": "sv_6de85f6854f6d7083778ba721358ceed"
+        }
+      ],
+      "non_zero_term_counts_at_target": {},
+      "non_zero_term_counts_other_snapshots": {},
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    },
+    {
+      "query_id": "q3_unseen-abs-itsd-redis",
+      "split": "test_unseen_repo",
+      "repository_slug": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "category": "no_answer_absent_in_snapshot",
+      "active_symbol_count_inspected": 87,
+      "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+      "query_text": "Cluster Redis Sentinel failover elections across three availability zones",
+      "top3_bm25_nearest_active_symbols": [],
+      "non_zero_term_counts_at_target": {},
+      "non_zero_term_counts_other_snapshots": {},
+      "scope_caveat": "Automated lexical inspection covers all parsed eligible Python symbols in this snapshot (not non-Python assets/docs/tests excluded from corpus)."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "fixture_id": "stratum-fixture-py",
+  "spec_version": "1.0.0",
+  "fixture_path": "data/fixtures/stratum-fixture-py",
+  "commits": [
+    {
+      "logical_id": "C0",
+      "commit_sha": "0e73dbe4b51dc28748cba6f125284d17460396f8",
+      "parent_sha": null
+    },
+    {
+      "logical_id": "C1",
+      "commit_sha": "dfe2eb27a7fda76e784d8154038c4a689263d0f0",
+      "parent_sha": "0e73dbe4b51dc28748cba6f125284d17460396f8"
+    },
+    {
+      "logical_id": "C2",
+      "commit_sha": "e4cc9987ea1d0c2dd2978294884c62118f37d0f2",
+      "parent_sha": "dfe2eb27a7fda76e784d8154038c4a689263d0f0"
+    },
+    {
+      "logical_id": "C3",
+      "commit_sha": "cd0fdcfd1433a5d761525e0913124cbca37c4306",
+      "parent_sha": "e4cc9987ea1d0c2dd2978294884c62118f37d0f2"
+    },
+    {
+      "logical_id": "C4",
+      "commit_sha": "4b0016e379e658c8aa7168c58bfd3343fc5bd3eb",
+      "parent_sha": "cd0fdcfd1433a5d761525e0913124cbca37c4306"
+    }
+  ]
+}

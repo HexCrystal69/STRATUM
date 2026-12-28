@@ -1,0 +1,172 @@
+# STRATUM Phase 01–02 Platform Stack — Local Compose
+# Four persistent services (postgres, api, worker, web) + one-shot migrate service.
+# Host API port defaults to 8000 (use STRATUM_API_PORT=8001 if 8000 is occupied).
+# No model weights or GPU/CUDA dependencies required in Phase 02.
+
+services:
+  postgres:
+    image: stratum-postgres:16-hardened
+    build:
+      context: db/postgres
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - stratum_pgdata_v1616:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: "no"
+    environment:
+      STRATUM_DATABASE_URL: ${STRATUM_DATABASE_URL:?Set STRATUM_DATABASE_URL in .env}
+      STRATUM_ENV: ${STRATUM_ENV:-local}
+      STRATUM_LOG_LEVEL: ${STRATUM_LOG_LEVEL:-INFO}
+      STRATUM_LOG_FORMAT: ${STRATUM_LOG_FORMAT:-json}
+      STRATUM_BOOTSTRAP_ADMIN_USERNAME: ${STRATUM_BOOTSTRAP_ADMIN_USERNAME:-}
+      STRATUM_BOOTSTRAP_ADMIN_PASSWORD: ${STRATUM_BOOTSTRAP_ADMIN_PASSWORD:-}
+    command:
+      - sh
+      - -c
+      - alembic -c db/alembic.ini upgrade head && python scripts/bootstrap_admin.py
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 1g
+    pids_limit: 256
+    environment:
+      STRATUM_DATABASE_URL: ${STRATUM_DATABASE_URL:?Set STRATUM_DATABASE_URL in .env}
+      STRATUM_ENV: ${STRATUM_ENV:-local}
+      STRATUM_LOG_LEVEL: ${STRATUM_LOG_LEVEL:-INFO}
+      STRATUM_LOG_FORMAT: ${STRATUM_LOG_FORMAT:-json}
+      STRATUM_COOKIE_SECURE: ${STRATUM_COOKIE_SECURE:-false}
+      STRATUM_COOKIE_NAME: ${STRATUM_COOKIE_NAME:-stratum_session}
+      STRATUM_CSRF_HEADER: ${STRATUM_CSRF_HEADER:-X-STRATUM-CSRF}
+      STRATUM_SESSION_TTL_SECONDS: ${STRATUM_SESSION_TTL_SECONDS:-43200}
+      STRATUM_LOGIN_MAX_ATTEMPTS: ${STRATUM_LOGIN_MAX_ATTEMPTS:-5}
+      STRATUM_LOGIN_WINDOW_SECONDS: ${STRATUM_LOGIN_WINDOW_SECONDS:-300}
+      STRATUM_WORKER_READY_MAX_AGE_SECONDS: ${STRATUM_WORKER_READY_MAX_AGE_SECONDS:-35}
+      STRATUM_ARTIFACTS_DIR: /app/artifacts
+      STRATUM_ALLOW_LOCAL_FIXTURE_INGEST: ${STRATUM_ALLOW_LOCAL_FIXTURE_INGEST:-false}
+      STRATUM_FIXTURES_DIR: /app/fixtures
+      STRATUM_REQUIRE_EXACT_COMMIT_SHA: ${STRATUM_REQUIRE_EXACT_COMMIT_SHA:-true}
+      STRATUM_INGESTION_CHECK_DNS: ${STRATUM_INGESTION_CHECK_DNS:-true}
+      STRATUM_CORS_ALLOWED_ORIGINS: ""
+      STRATUM_MODEL_MODE_ENABLED: "false"
+      STRATUM_ML_SIDECAR_URL: ${STRATUM_ML_SIDECAR_URL:-}
+      STRATUM_ML_SIDECAR_TOKEN: ${STRATUM_ML_SIDECAR_TOKEN:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - stratum_artifacts:/app/artifacts:ro
+    ports:
+      - "127.0.0.1:${STRATUM_API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - backend
+      - frontend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3).read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 2g
+    pids_limit: 256
+    environment:
+      STRATUM_DATABASE_URL: ${STRATUM_DATABASE_URL:?Set STRATUM_DATABASE_URL in .env}
+      STRATUM_ENV: ${STRATUM_ENV:-local}
+      STRATUM_LOG_LEVEL: ${STRATUM_LOG_LEVEL:-INFO}
+      STRATUM_LOG_FORMAT: ${STRATUM_LOG_FORMAT:-json}
+      STRATUM_WORKER_POLL_INTERVAL_SECONDS: ${STRATUM_WORKER_POLL_INTERVAL_SECONDS:-1.0}
+      STRATUM_WORKER_HEARTBEAT_INTERVAL_SECONDS: ${STRATUM_WORKER_HEARTBEAT_INTERVAL_SECONDS:-10.0}
+      STRATUM_WORKER_LEASE_SECONDS: ${STRATUM_WORKER_LEASE_SECONDS:-60}
+      STRATUM_JOB_MAX_ATTEMPTS: ${STRATUM_JOB_MAX_ATTEMPTS:-3}
+      STRATUM_ARTIFACTS_DIR: /app/artifacts
+      STRATUM_ALLOW_LOCAL_FIXTURE_INGEST: ${STRATUM_ALLOW_LOCAL_FIXTURE_INGEST:-false}
+      STRATUM_FIXTURES_DIR: /app/fixtures
+      STRATUM_REQUIRE_EXACT_COMMIT_SHA: ${STRATUM_REQUIRE_EXACT_COMMIT_SHA:-true}
+      STRATUM_INGESTION_CHECK_DNS: ${STRATUM_INGESTION_CHECK_DNS:-true}
+      STRATUM_ML_SIDECAR_URL: ${STRATUM_ML_SIDECAR_URL:-}
+      STRATUM_ML_SIDECAR_TOKEN: ${STRATUM_ML_SIDECAR_TOKEN:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - stratum_artifacts:/app/artifacts
+      - ./data/fixtures:/app/fixtures:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks:
+      - backend
+      - egress
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 256m
+    pids_limit: 128
+    ports:
+      - "127.0.0.1:${STRATUM_WEB_PORT:-3000}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - frontend
+
+networks:
+  backend:
+    internal: true
+  frontend:
+  egress:
+
+volumes:
+  # Phase 10B cutover shadow volume; original `stratum_stratum_pgdata` retained offline for rollback!
+  stratum_pgdata_v1616:
+  stratum_artifacts:

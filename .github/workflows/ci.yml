@@ -1,0 +1,102 @@
+name: STRATUM CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python-quality-and-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.6-alpine
+        env:
+          POSTGRES_DB: stratum_test
+          POSTGRES_USER: stratum_test
+          POSTGRES_PASSWORD: stratum_ci_ephemeral_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U stratum_test -d stratum_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.14.0"
+
+      - name: Set up Python 3.11 and sync locked dependencies
+        run: uv sync --frozen --all-packages --group dev --python 3.11
+
+      - name: Lint (Ruff)
+        run: uv run ruff check packages apps/api apps/worker tests scripts
+
+      - name: Typecheck (mypy --strict)
+        run: uv run mypy
+
+      - name: Apply Alembic migrations from empty DB
+        env:
+          STRATUM_DATABASE_URL: postgresql+psycopg://stratum_test:stratum_ci_ephemeral_password@127.0.0.1:5432/stratum_test
+        run: uv run alembic -c db/alembic.ini upgrade head
+
+      - name: Run unit, contract, and PostgreSQL integration tests
+        env:
+          STRATUM_DATABASE_URL: postgresql+psycopg://stratum_test:stratum_ci_ephemeral_password@127.0.0.1:5432/stratum_test
+          STRATUM_TEST_DATABASE_URL: postgresql+psycopg://stratum_test:stratum_ci_ephemeral_password@127.0.0.1:5432/stratum_test
+          STRATUM_ENV: test
+        run: uv run pytest --cov=stratum_core --cov=stratum_api --cov=stratum_worker --cov-report=term-missing
+
+  web-and-openapi-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.14.0"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install locked Python deps for OpenAPI export
+        run: uv sync --frozen --all-packages --group dev --python 3.11
+
+      - name: Install locked Node deps
+        working-directory: apps/web
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify OpenAPI schema and generated TS types have zero drift
+        run: |
+          uv run python scripts/export_openapi.py /tmp/openapi.check.json
+          diff -u apps/web/openapi.json /tmp/openapi.check.json
+          cp apps/web/src/api/generated/schema.d.ts /tmp/schema.d.ts.orig
+          (cd apps/web && npm run gen:api)
+          diff -u /tmp/schema.d.ts.orig apps/web/src/api/generated/schema.d.ts
+
+      - name: Lint (ESLint)
+        working-directory: apps/web
+        run: npm run lint
+
+      - name: Typecheck (tsc)
+        working-directory: apps/web
+        run: npm run typecheck
+
+      - name: Component tests (Vitest)
+        working-directory: apps/web
+        run: npm test
+
+      - name: Production build
+        working-directory: apps/web
+        run: npm run build

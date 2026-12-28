@@ -1,0 +1,685 @@
+{
+  "dataset_id": "stratum_py_real_v3",
+  "addendum_sha256": "4ecfccbec8eaed397c56a3c846a1d6c5ded90922a73e59873b410b92b82ced65",
+  "seeds": [
+    13,
+    42,
+    1337
+  ],
+  "run_count": 27,
+  "aggregate_mean_std": {
+    "constrained_uncal": {
+      "val": {
+        "recall_at_1": {
+          "mean": 0.4366,
+          "std": 0.07,
+          "values": [
+            0.338028,
+            0.478873,
+            0.492958
+          ]
+        },
+        "recall_at_5": {
+          "mean": 0.5869,
+          "std": 0.0176,
+          "values": [
+            0.56338,
+            0.605634,
+            0.591549
+          ]
+        },
+        "mrr_at_10": {
+          "mean": 0.497,
+          "std": 0.0532,
+          "values": [
+            0.421831,
+            0.536385,
+            0.532864
+          ]
+        },
+        "ndcg_at_10": {
+          "mean": 0.5197,
+          "std": 0.0442,
+          "values": [
+            0.457246,
+            0.554186,
+            0.547677
+          ]
+        },
+        "raw_invalid_identifier_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "published_version_violations": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "coverage": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "no_answer_recall": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "test": {
+        "recall_at_1": {
+          "mean": 0.3754,
+          "std": 0.0112,
+          "values": [
+            0.36036,
+            0.378378,
+            0.387387
+          ]
+        },
+        "recall_at_5": {
+          "mean": 0.5375,
+          "std": 0.0112,
+          "values": [
+            0.540541,
+            0.522523,
+            0.54955
+          ]
+        },
+        "mrr_at_10": {
+          "mean": 0.4422,
+          "std": 0.0109,
+          "values": [
+            0.431532,
+            0.437988,
+            0.457207
+          ]
+        },
+        "ndcg_at_10": {
+          "mean": 0.4664,
+          "std": 0.0102,
+          "values": [
+            0.458958,
+            0.459422,
+            0.480819
+          ]
+        },
+        "raw_invalid_identifier_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "published_version_violations": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "coverage": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "no_answer_recall": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "test_unseen_repo": {
+        "recall_at_1": {
+          "mean": 0.3444,
+          "std": 0.0416,
+          "values": [
+            0.4,
+            0.333333,
+            0.3
+          ]
+        },
+        "recall_at_5": {
+          "mean": 0.5556,
+          "std": 0.0685,
+          "values": [
+            0.633333,
+            0.466667,
+            0.566667
+          ]
+        },
+        "mrr_at_10": {
+          "mean": 0.4254,
+          "std": 0.0422,
+          "values": [
+            0.484444,
+            0.388889,
+            0.402778
+          ]
+        },
+        "ndcg_at_10": {
+          "mean": 0.4582,
+          "std": 0.0471,
+          "values": [
+            0.521624,
+            0.408729,
+            0.444116
+          ]
+        },
+        "raw_invalid_identifier_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "published_version_violations": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "coverage": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "no_answer_recall": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "constrained_valcal": {
+      "val": {
+        "recall_at_1": {
+          "mean": 0.4366,
+          "std": 0.07,
+          "values": [
+            0.338028,
+            0.478873,
+            0.492958
+          ]
+        },
+        "recall_at_5": {
+          "mean": 0.5822,
+          "std": 0.0239,
+          "values": [
+            0.549296,
+            0.605634,
+            0.591549
+          ]
+        },
+        "mrr_at_10": {
+          "mean": 0.4947,
+          "std": 0.0565,
+          "values": [
+            0.414789,
+            0.536385,
+            0.532864
+          ]
+        },
+        "ndcg_at_10": {
+          "mean": 0.5167,
+          "std": 0.0484,
+          "values": [
+            0.44836,
+            0.554186,
+            0.547677
+          ]
+        },
+        "raw_invalid_identifier_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "published_version_violations": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "coverage": {
+          "mean": 0.8889,
+          "std": 0.0462,
+          "values": [
+            0.876543,
+            0.839506,
+            0.950617
+          ]
+        },
+        "no_answer_recall": {
+          "mean": 0.4667,
+          "std": 0.2055,
+          "values": [
+            0.5,
+            0.7,
+            0.2
+          ]
+        }
+      },
+      "test": {
+        "recall_at_1": {
+          "mean": 0.3694,
+          "std": 0.0074,
+          "values": [
+            0.36036,
+            0.369369,
+            0.378378
+          ]
+        },
+        "recall_at_5": {
+          "mean": 0.5285,
+          "std": 0.0112,
+          "values": [
+            0.540541,
+            0.513514,
+            0.531532
+          ]
+        },
+        "mrr_at_10": {
+          "mean": 0.4347,
+          "std": 0.0064,
+          "values": [
+            0.431532,
+            0.428979,
+            0.443694
+          ]
+        },
+        "ndcg_at_10": {
+          "mean": 0.4585,
+          "std": 0.0064,
+          "values": [
+            0.458958,
+            0.450413,
+            0.466126
+          ]
+        },
+        "raw_invalid_identifier_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "published_version_violations": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "coverage": {
+          "mean": 0.9036,
+          "std": 0.0434,
+          "values": [
+            0.942149,
+            0.842975,
+            0.92562
+          ]
+        },
+        "no_answer_recall": {
+          "mean": 0.2667,
+          "std": 0.1247,
+          "values": [
+            0.3,
+            0.4,
+            0.1
+          ]
+        }
+      },
+      "test_unseen_repo": {
+        "recall_at_1": {
+          "mean": 0.3333,
+          "std": 0.0471,
+          "values": [
+            0.4,
+            0.3,
+            0.3
+          ]
+        },
+        "recall_at_5": {
+          "mean": 0.5444,
+          "std": 0.0831,
+          "values": [
+            0.633333,
+            0.433333,
+            0.566667
+          ]
+        },
+        "mrr_at_10": {
+          "mean": 0.4143,
+          "std": 0.0532,
+          "values": [
+            0.484444,
+            0.355556,
+            0.402778
+          ]
+        },
+        "ndcg_at_10": {
+          "mean": 0.447,
+          "std": 0.0597,
+          "values": [
+            0.521624,
+            0.375395,
+            0.444116
+          ]
+        },
+        "raw_invalid_identifier_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "published_version_violations": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "coverage": {
+          "mean": 0.8333,
+          "std": 0.1039,
+          "values": [
+            0.861111,
+            0.694444,
+            0.944444
+          ]
+        },
+        "no_answer_recall": {
+          "mean": 0.5556,
+          "std": 0.2833,
+          "values": [
+            0.666667,
+            0.833333,
+            0.166667
+          ]
+        }
+      }
+    },
+    "raw_unconstrained": {
+      "val": {
+        "recall_at_1": {
+          "mean": 0.1362,
+          "std": 0.0332,
+          "values": [
+            0.112676,
+            0.112676,
+            0.183099
+          ]
+        },
+        "recall_at_5": {
+          "mean": 0.1362,
+          "std": 0.0332,
+          "values": [
+            0.112676,
+            0.112676,
+            0.183099
+          ]
+        },
+        "mrr_at_10": {
+          "mean": 0.1362,
+          "std": 0.0332,
+          "values": [
+            0.112676,
+            0.112676,
+            0.183099
+          ]
+        },
+        "ndcg_at_10": {
+          "mean": 0.1362,
+          "std": 0.0332,
+          "values": [
+            0.112676,
+            0.112676,
+            0.183099
+          ]
+        },
+        "raw_invalid_identifier_rate": {
+          "mean": 0.7613,
+          "std": 0.0507,
+          "values": [
+            0.753086,
+            0.82716,
+            0.703704
+          ]
+        },
+        "published_version_violations": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "coverage": {
+          "mean": 0.2387,
+          "std": 0.0507,
+          "values": [
+            0.246914,
+            0.17284,
+            0.296296
+          ]
+        },
+        "no_answer_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "test": {
+        "recall_at_1": {
+          "mean": 0.1471,
+          "std": 0.0185,
+          "values": [
+            0.144144,
+            0.126126,
+            0.171171
+          ]
+        },
+        "recall_at_5": {
+          "mean": 0.1471,
+          "std": 0.0185,
+          "values": [
+            0.144144,
+            0.126126,
+            0.171171
+          ]
+        },
+        "mrr_at_10": {
+          "mean": 0.1471,
+          "std": 0.0185,
+          "values": [
+            0.144144,
+            0.126126,
+            0.171171
+          ]
+        },
+        "ndcg_at_10": {
+          "mean": 0.1471,
+          "std": 0.0185,
+          "values": [
+            0.144144,
+            0.126126,
+            0.171171
+          ]
+        },
+        "raw_invalid_identifier_rate": {
+          "mean": 0.7521,
+          "std": 0.0351,
+          "values": [
+            0.77686,
+            0.77686,
+            0.702479
+          ]
+        },
+        "published_version_violations": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "coverage": {
+          "mean": 0.2479,
+          "std": 0.0351,
+          "values": [
+            0.22314,
+            0.22314,
+            0.297521
+          ]
+        },
+        "no_answer_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "test_unseen_repo": {
+        "recall_at_1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "recall_at_5": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "mrr_at_10": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ndcg_at_10": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "raw_invalid_identifier_rate": {
+          "mean": 0.9907,
+          "std": 0.0131,
+          "values": [
+            1.0,
+            0.972222,
+            1.0
+          ]
+        },
+        "published_version_violations": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "coverage": {
+          "mean": 0.0093,
+          "std": 0.0131,
+          "values": [
+            0.0,
+            0.027778,
+            0.0
+          ]
+        },
+        "no_answer_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "created_at_utc": "2026-12-26T13:10:23.758558+00:00"
+}

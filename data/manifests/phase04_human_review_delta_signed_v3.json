@@ -1,0 +1,350 @@
+{
+  "dataset_id": "stratum_py_real_v3",
+  "manifest_sha256": "ae43e07ce815e62143085439ed6960ca094e7687ac979722539bc06af69dc666",
+  "source_packet_path": "data/manifests/phase04_human_review_delta_v3.md",
+  "source_packet_sha256": "758bffed49cb5c1e07a6e3277391ce80df2239723af20c0432cb95f84962515c",
+  "source_template_path": "data/manifests/phase04_human_review_delta_template_v3.json",
+  "source_template_sha256": "bd7a190ddefab5443f56aebca052a75f6196839518bb073c7f98919e1a05c585",
+  "status": "human_reviewed_approved_with_exclusions",
+  "reviewer_signoff": {
+    "reviewer": "Prayas Kar",
+    "date": "2026-12-26",
+    "accepted_rows": 19,
+    "rejected_rows": 1,
+    "rejected_query_ids": [
+      "q3_8a91ebd1b87f70ab"
+    ],
+    "out_of_domain_caveat_rows": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "staged_benchmark_plan_approved": true,
+    "staged_plan_summary": "Retain v3 as engineering diagnostic benchmark; build a separate independently reviewed semantic and version-specific absence benchmark before final Phase 09 claims."
+  },
+  "rows": [
+    {
+      "row": 1,
+      "query_id": "q3_00b35b51257cd941",
+      "query_family_id": "f81e6f5c646fa856",
+      "split": "train",
+      "lexical_class": "lexical_structural",
+      "commit_sha": "54fb4ddda7d0e0dc9dde12fa5cebb9ae13d8cff9",
+      "gold_symbol_version_ids": [
+        "sv_2a25bc874b678de389d7d1b1b9dca668"
+      ],
+      "query_sha256": "82c61c4b5f4b3ecf5607a33bd9dfb3559f1aaf2706465d101ce288f8c37aec3a",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 2,
+      "query_id": "q3_035969a5df481190",
+      "query_family_id": "a4af0ef9dbdfc356",
+      "split": "train",
+      "lexical_class": "lexical_structural",
+      "commit_sha": "54fb4ddda7d0e0dc9dde12fa5cebb9ae13d8cff9",
+      "gold_symbol_version_ids": [
+        "sv_90be6a9c68397976edf0a153f585d699"
+      ],
+      "query_sha256": "cd0f1fa187965c92a2ac71c469e80920b30b527f35182db5432c8c23ad53bc15",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 3,
+      "query_id": "q3_3c20545f938d0518",
+      "query_family_id": "374f856f40a396ad",
+      "split": "val",
+      "lexical_class": "lexical_structural",
+      "commit_sha": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+      "gold_symbol_version_ids": [
+        "sv_2905a6a481fd8c0da2d487f295b9f5e6"
+      ],
+      "query_sha256": "d702321afe1511d52f5a6bfa10c39de0212452a212748b4f631a1e1db7e84725",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 4,
+      "query_id": "q3_8a91ebd1b87f70ab",
+      "query_family_id": "07be11b0db0da520",
+      "split": "val",
+      "lexical_class": "lexical_structural",
+      "commit_sha": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+      "gold_symbol_version_ids": [
+        "sv_6ef53992c8eb5e1d48a69307dc9422fb"
+      ],
+      "query_sha256": "f50816ff5c8ef1de5631bcebee6c663a9ca0f7e29e956e9df2386df6b8a11a2d",
+      "decision": "REJECT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Ambiguously identifies typing @overload stub (prompt#overload-2) rather than the implementation body (prompt#def-1).",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 5,
+      "query_id": "q3_8b32490e2e738821",
+      "query_family_id": "8bf420e87da97cb6",
+      "split": "val",
+      "lexical_class": "lexical_structural",
+      "commit_sha": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+      "gold_symbol_version_ids": [
+        "sv_824e44879fb71f8732d250b16bb600cc"
+      ],
+      "query_sha256": "fe801c5724ee4ad9962b6519109abae13e93b9125c17c60de4ead9ba84ffb6f5",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 6,
+      "query_id": "q3_44b7877aa4da469c",
+      "query_family_id": "a8ffb49bc9612ef8",
+      "split": "test",
+      "lexical_class": "lexical_structural",
+      "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+      "gold_symbol_version_ids": [
+        "sv_375ee8bd8902b52fa723f8fd823e966d"
+      ],
+      "query_sha256": "2ebbac38146f225935689af28f3f31bfd89403fb32945ef8c1735114f60488ed",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 7,
+      "query_id": "q3_7790cd5530c47c1f",
+      "query_family_id": "6114fab7f95b5762",
+      "split": "test",
+      "lexical_class": "lexical_structural",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "gold_symbol_version_ids": [
+        "sv_55dab5c19a607760f80c086756f4da78"
+      ],
+      "query_sha256": "124d3108445c36ecafccaa0def2fe537e83d4f06537e893c873e3fa59dfa0fe5",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 8,
+      "query_id": "q3_78b0af878208e368",
+      "query_family_id": "7600ade40d1588ac",
+      "split": "test",
+      "lexical_class": "lexical_structural",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "gold_symbol_version_ids": [
+        "sv_0d431a05e21b9421a3cf2875de679483"
+      ],
+      "query_sha256": "53b47b921211c81f21e79098a99ceb867a0e601f433a8f65b186a44bb4b306d1",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 9,
+      "query_id": "q3_0333bd88c211b1a4",
+      "query_family_id": "fb86f0d82267c4eb",
+      "split": "test_unseen_repo",
+      "lexical_class": "copied_docstring_wrapped",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "gold_symbol_version_ids": [
+        "sv_7920a2540246e26eba4314060f80e2a5"
+      ],
+      "query_sha256": "588e603245f23e1f3b299ee01ae8d79cf4b05d436f746781de5d503087105405",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 10,
+      "query_id": "q3_05429198f44aeabb",
+      "query_family_id": "56188cc1c91211d3",
+      "split": "test_unseen_repo",
+      "lexical_class": "copied_docstring_wrapped",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "gold_symbol_version_ids": [
+        "sv_0fe2ae1de51c72a4e40952cfc5e1f06f"
+      ],
+      "query_sha256": "c96858d4ba83cc1b3794a3d6e3ac25c7125fb38e88ef08528b60c74515e37bd5",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Verified alternates at itsdangerous@672971d66a: _PDataSerializer.loads (L25) is an empty typing/protocol stub; _CompactJSON.loads (L10-12) is unrelated JSON helper; TimedSerializer.loads (L185-220) is a distinct subclass adding max_age. Serializer.loads (L328-343) matches the exact docstring unambiguously.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 11,
+      "query_id": "q3_08da6b378bf87b17",
+      "query_family_id": "00982cb507cadde3",
+      "split": "test_unseen_repo",
+      "lexical_class": "copied_docstring_wrapped",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "gold_symbol_version_ids": [
+        "sv_5b7ffadbf86777f44945d28c66e91baa"
+      ],
+      "query_sha256": "64116e2595cb6e87eac8b4fc69d38436d68a544a6a91cbd751b232f1b98a5f8d",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 12,
+      "query_id": "q3_test-oos-cfd",
+      "query_family_id": "fam3_test-oos-cfd",
+      "split": "test",
+      "lexical_class": "out_of_scope",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "c785d1ca1927bea768cf26ba8a9227f40e50495cd6e50dd8ad16b235c64aa3df",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 13,
+      "query_id": "q3_test-oos-cuda",
+      "query_family_id": "fam3_test-oos-cuda",
+      "split": "test",
+      "lexical_class": "out_of_scope",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "868870937306b223275334a09ef003e89dfceab800f0eb6cbaf652f7883fff16",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 14,
+      "query_id": "q3_test-oos-blockchain",
+      "query_family_id": "fam3_test-oos-blockchain",
+      "split": "test",
+      "lexical_class": "out_of_scope",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "8d2ec44d98f8cbfdd91b05b1ae1a463b615498c8e602e594b6e7786c80de65b1",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 15,
+      "query_id": "q3_test-oos-pdf",
+      "query_family_id": "fam3_test-oos-pdf",
+      "split": "test",
+      "lexical_class": "out_of_scope",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "a0939de097bac282e72934dd3fe04cf0fdd40c0993dd90cbc31859878083df4a",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 16,
+      "query_id": "q3_test-oos-protein",
+      "query_family_id": "fam3_test-oos-protein",
+      "split": "test",
+      "lexical_class": "out_of_scope",
+      "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "eea87c417c6e151cd95043f1843713b1f0a730ec9ed02a039b94b256435dc2e7",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted per explicit human review.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 17,
+      "query_id": "q3_test-abs-httpx-kafka",
+      "query_family_id": "fam3_test-abs-httpx-kafka",
+      "split": "test",
+      "lexical_class": "absent_in_snapshot",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "868f64be440e9a53f2af8638b526a6b20b09a42c45385e1cd7ff05d1074995ce",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted strictly as out-of-domain no-answer example, NOT as evidence of historical symbol deletion.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 18,
+      "query_id": "q3_test-abs-httpx-smtp",
+      "query_family_id": "fam3_test-abs-httpx-smtp",
+      "split": "test",
+      "lexical_class": "absent_in_snapshot",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "96b175ac0e9934d7aa7a8e7389eb42d22a2572d98cfa531e37ec649c65bfcdbe",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted strictly as out-of-domain no-answer example, NOT as evidence of historical symbol deletion.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 19,
+      "query_id": "q3_test-abs-click-oauth",
+      "query_family_id": "fam3_test-abs-click-oauth",
+      "split": "test",
+      "lexical_class": "absent_in_snapshot",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "81510eecb9f5624551afe63573e62f7a67159b111879fa60bbde0128e22a4561",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted strictly as out-of-domain no-answer example, NOT as evidence of historical symbol deletion.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    },
+    {
+      "row": 20,
+      "query_id": "q3_test-abs-pluggy-orm",
+      "query_family_id": "fam3_test-abs-pluggy-orm",
+      "split": "test",
+      "lexical_class": "absent_in_snapshot",
+      "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "fb4aa28322901da1ddde4684bde49b205359d3eb3b35d61555877884f2bdbc07",
+      "decision": "ACCEPT",
+      "corrected_symbol_version_ids": null,
+      "notes": "Accepted strictly as out-of-domain no-answer example, NOT as evidence of historical symbol deletion.",
+      "reviewer": "Prayas Kar",
+      "reviewed_date": "2026-12-26"
+    }
+  ]
+}

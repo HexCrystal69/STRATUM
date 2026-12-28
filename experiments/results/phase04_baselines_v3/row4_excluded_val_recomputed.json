@@ -1,0 +1,112 @@
+{
+  "note": "Non-destructive recomputation of v3 val metrics excluding human-rejected Row 4 (q3_8a91ebd1b87f70ab). Original v3 files & 93 DB rows untouched.",
+  "excluded_query_ids": [
+    "q3_8a91ebd1b87f70ab"
+  ],
+  "modes": {
+    "bm25_uncal_val_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.914286,
+      "recall_at_5": 0.985714,
+      "mrr_at_10": 0.949405,
+      "no_answer_recall": 0.0
+    },
+    "bm25_valcal_val_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.9,
+      "recall_at_5": 0.957143,
+      "mrr_at_10": 0.930357,
+      "no_answer_recall": 1.0
+    },
+    "dense_uncal_val_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.842857,
+      "recall_at_5": 0.985714,
+      "mrr_at_10": 0.907619,
+      "no_answer_recall": 0.0
+    },
+    "dense_valcal_val_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.842857,
+      "recall_at_5": 0.971429,
+      "mrr_at_10": 0.900476,
+      "no_answer_recall": 1.0
+    },
+    "dsi_lineage_indexed_val_seed1337_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "no_answer_recall": 0.4
+    },
+    "dsi_lineage_indexed_val_seed13_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.014286,
+      "recall_at_5": 0.014286,
+      "mrr_at_10": 0.014286,
+      "no_answer_recall": 0.4
+    },
+    "dsi_lineage_indexed_val_seed42_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.042857,
+      "recall_at_5": 0.042857,
+      "mrr_at_10": 0.042857,
+      "no_answer_recall": 0.3
+    },
+    "dsi_strict_v1_compat_val_seed1337_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "no_answer_recall": 1.0
+    },
+    "dsi_strict_v1_compat_val_seed13_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "no_answer_recall": 1.0
+    },
+    "dsi_strict_v1_compat_val_seed42_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0,
+      "mrr_at_10": 0.0,
+      "no_answer_recall": 1.0
+    },
+    "hybrid_uncal_val_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.914286,
+      "recall_at_5": 1.0,
+      "mrr_at_10": 0.952381,
+      "no_answer_recall": 0.0
+    },
+    "hybrid_valcal_val_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.914286,
+      "recall_at_5": 0.985714,
+      "mrr_at_10": 0.947619,
+      "no_answer_recall": 1.0
+    },
+    "zero_shot_structural_val_v3": {
+      "original_n": 81,
+      "recomputed_n": 80,
+      "recall_at_1": 0.171429,
+      "recall_at_5": 0.242857,
+      "mrr_at_10": 0.202381,
+      "no_answer_recall": 0.4
+    }
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "experiment_id": "phase06_dynamic_memory_and_cost_v1",
+  "created_at_utc": "2026-12-26T14:15:30.815258+00:00",
+  "fixture_checkpoint_key": "cpu_fixture_c0_anchor_v1",
+  "fixture_checkpoint_sha_before": "90c602eb89a12fb4ab0dd9ae81d24f0c224c03e0bd46ddce4884e704fc2ae7fa",
+  "fixture_checkpoint_sha_after": "90c602eb89a12fb4ab0dd9ae81d24f0c224c03e0bd46ddce4884e704fc2ae7fa",
+  "fixture_weights_unchanged": true,
+  "b6_seed42_sha256": "5c85d21a6b0e2300746639b1b28db5a87d45d62aca4d589194c21edba12a217b",
+  "fixture_timeline": [
+    {
+      "logical_commit": "C0",
+      "commit_sha": "0e73dbe4b51dc28748cba6f125284d17460396f8",
+      "diff_vs_prev": {
+        "initial_anchor": 23
+      },
+      "member_count": 0,
+      "tombstone_count": 0,
+      "counts_by_reason": {},
+      "cost_comparison": {
+        "equivalence_verified": true,
+        "logical_checksum_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "eligible_count": 23,
+        "member_count": 0,
+        "tombstone_count": 0,
+        "incremental": {
+          "median_ms": 0.0166,
+          "min_ms": 0.0153,
+          "max_ms": 0.0207,
+          "reused_entries": 0,
+          "computed_entries": 0,
+          "bytes_reused": 0,
+          "bytes_written": 0
+        },
+        "full_dynamic_rebuild": {
+          "median_ms": 0.016,
+          "min_ms": 0.0157,
+          "max_ms": 0.0188,
+          "reused_entries": 0,
+          "computed_entries": 0,
+          "bytes_reused": 0,
+          "bytes_written": 0
+        }
+      }
+    },
+    {
+      "logical_commit": "C1",
+      "commit_sha": "dfe2eb27a7fda76e784d8154038c4a689263d0f0",
+      "diff_vs_prev": {
+        "added": 3,
+        "modified": 3,
+        "unchanged": 20
+      },
+      "member_count": 6,
+      "tombstone_count": 0,
+      "counts_by_reason": {
+        "modified_since_anchor": 3,
+        "added_since_anchor": 3
+      },
+      "cost_comparison": {
+        "equivalence_verified": true,
+        "logical_checksum_sha256": "362c23a4b60c95c707979ed32231e616b133287e6c322ccff062e09acb39d5a7",
+        "eligible_count": 26,
+        "member_count": 6,
+        "tombstone_count": 0,
+        "incremental": {
+          "median_ms": 0.3617,
+          "min_ms": 0.3279,
+          "max_ms": 0.4699,
+          "reused_entries": 0,
+          "computed_entries": 6,
+          "bytes_reused": 0,
+          "bytes_written": 1921
+        },
+        "full_dynamic_rebuild": {
+          "median_ms": 0.703,
+          "min_ms": 0.3312,
+          "max_ms": 1.9625,
+          "reused_entries": 0,
+          "computed_entries": 6,
+          "bytes_reused": 0,
+          "bytes_written": 1921
+        }
+      }
+    },
+    {
+      "logical_commit": "C2",
+      "commit_sha": "e4cc9987ea1d0c2dd2978294884c62118f37d0f2",
+      "diff_vs_prev": {
+        "modified": 2,
+        "moved": 2,
+        "renamed": 1,
+        "unchanged": 21
+      },
+      "member_count": 9,
+      "tombstone_count": 3,
+      "counts_by_reason": {
+        "modified_since_anchor": 3,
+        "moved_or_renamed_since_anchor": 3,
+        "added_since_anchor": 3
+      },
+      "cost_comparison": {
+        "equivalence_verified": true,
+        "logical_checksum_sha256": "23cff6bfce8bbff3392311cb9a3943f28d1a6f5530dd0969be68c75beb05ff7d",
+        "eligible_count": 26,
+        "member_count": 9,
+        "tombstone_count": 3,
+        "incremental": {
+          "median_ms": 0.3643,
+          "min_ms": 0.3505,
+          "max_ms": 0.3802,
+          "reused_entries": 4,
+          "computed_entries": 5,
+          "bytes_reused": 671,
+          "bytes_written": 1789
+        },
+        "full_dynamic_rebuild": {
+          "median_ms": 0.5244,
+          "min_ms": 0.4968,
+          "max_ms": 0.5374,
+          "reused_entries": 0,
+          "computed_entries": 9,
+          "bytes_reused": 0,
+          "bytes_written": 3063
+        }
+      }
+    },
+    {
+      "logical_commit": "C3",
+      "commit_sha": "cd0fdcfd1433a5d761525e0913124cbca37c4306",
+      "diff_vs_prev": {
+        "ambiguous_match": 4,
+        "deleted": 2,
+        "modified": 1,
+        "unchanged": 21
+      },
+      "member_count": 12,
+      "tombstone_count": 7,
+      "counts_by_reason": {
+        "modified_since_anchor": 4,
+        "moved_or_renamed_since_anchor": 3,
+        "added_since_anchor": 5
+      },
+      "cost_comparison": {
+        "equivalence_verified": true,
+        "logical_checksum_sha256": "9f03f09767312af041fca168fd9ea6305049a96f2f3899fbd70bb5ba676567eb",
+        "eligible_count": 24,
+        "member_count": 12,
+        "tombstone_count": 7,
+        "incremental": {
+          "median_ms": 0.2463,
+          "min_ms": 0.2163,
+          "max_ms": 0.2659,
+          "reused_entries": 9,
+          "computed_entries": 3,
+          "bytes_reused": 1748,
+          "bytes_written": 592
+        },
+        "full_dynamic_rebuild": {
+          "median_ms": 0.6469,
+          "min_ms": 0.5975,
+          "max_ms": 0.8538,
+          "reused_entries": 0,
+          "computed_entries": 12,
+          "bytes_reused": 0,
+          "bytes_written": 3655
+        }
+      }
+    },
+    {
+      "logical_commit": "C4",
+      "commit_sha": "4b0016e379e658c8aa7168c58bfd3343fc5bd3eb",
+      "diff_vs_prev": {
+        "added": 5,
+        "unchanged": 24
+      },
+      "member_count": 17,
+      "tombstone_count": 7,
+      "counts_by_reason": {
+        "modified_since_anchor": 4,
+        "moved_or_renamed_since_anchor": 3,
+        "added_since_anchor": 10
+      },
+      "cost_comparison": {
+        "equivalence_verified": true,
+        "logical_checksum_sha256": "b056031c56806398d6fdc93407fa1aeec647d621589580993e988415524f66a0",
+        "eligible_count": 29,
+        "member_count": 17,
+        "tombstone_count": 7,
+        "incremental": {
+          "median_ms": 0.4091,
+          "min_ms": 0.3984,
+          "max_ms": 0.4322,
+          "reused_entries": 12,
+          "computed_entries": 5,
+          "bytes_reused": 1957,
+          "bytes_written": 1153
+        },
+        "full_dynamic_rebuild": {
+          "median_ms": 1.0122,
+          "min_ms": 0.9295,
+          "max_ms": 1.0704,
+          "reused_entries": 0,
+          "computed_entries": 17,
+          "bytes_reused": 0,
+          "bytes_written": 4808
+        }
+      }
+    }
+  ],
+  "fixture_query_evals": [
+    {
+      "commit": "C0",
+      "category": "anchor_hit",
+      "query": "validate authentication token",
+      "expected": "pkg/auth/tokens.py::TokenService.validate_token",
+      "parametric_top1": "pkg/auth/tokens.py::TokenService.validate_token",
+      "dynamic_top1": null,
+      "fused_top1": "pkg/auth/tokens.py::TokenService.validate_token",
+      "fused_top5": [
+        "pkg/auth/tokens.py::TokenService.validate_token",
+        "pkg/auth/tokens.py::TokenService",
+        "pkg/auth/tokens.py",
+        "pkg/auth/tokens.py::TokenService.refresh_token",
+        "pkg/auth/tokens.py::TokenService.__init__"
+      ],
+      "deleted_leaked": false,
+      "fusion_provenance": {
+        "sv_ac923878d94d9f626b2a9121": {
+          "parametric_rank": 1,
+          "parametric_score": -0.002271
+        },
+        "sv_49dca860d045b3ec43130f67": {
+          "parametric_rank": 2,
+          "parametric_score": -0.258766
+        },
+        "sv_5da8f38dfd954f1149174240": {
+          "parametric_rank": 3,
+          "parametric_score": -0.558035
+        },
+        "sv_f231121b8e75dea4abe063cd": {
+          "parametric_rank": 4,
+          "parametric_score": -1.207517
+        },
+        "sv_ae9f45fd379cf970f5c0ffeb": {
+          "parametric_rank": 5,
+          "parametric_score": -1.805242
+        }
+      },
+      "dynamic_doc_count": 0
+    },
+    {
+      "commit": "C1",
+      "category": "added_since_anchor",
+      "query": "invoice billing helper",
+      "expected": "pkg/billing/invoice.py::compute_total",
+      "parametric_top1": "pkg/auth/tokens.py::TokenService.validate_token",
+      "dynamic_top1": "pkg/billing/invoice.py",
+      "fused_top1": "pkg/auth/tokens.py::TokenService.validate_token",
+      "fused_top5": [
+        "pkg/auth/tokens.py::TokenService.validate_token",
+        "pkg/billing/invoice.py",
+        "pkg/auth/tokens.py",
+        "pkg/billing/invoice.py::compute_total.apply_tax",
+        "pkg/auth/tokens.py::TokenService"
+      ],
+      "deleted_leaked": false,
+      "fusion_provenance": {
+        "sv_654e84c0830db72e9ecdc7aa": {
+          "parametric_rank": 1,
+          "parametric_score": -2.584317
+        },
+        "sv_edcd357711ede7156dcdab53": {
+          "dynamic_rank": 1,
+          "dynamic_score": 2.515287
+        },
+        "sv_98a3ecd2416dca5a0b843e8c": {
+          "parametric_rank": 2,
+          "parametric_score": -2.797644
+        },
+        "sv_0a177fb8942501192f284885": {
+          "dynamic_rank": 2,
+          "dynamic_score": 2.066624
+        },
+        "sv_5a9bafdfcff00d6d62290acd": {
+          "parametric_rank": 3,
+          "parametric_score": -2.809597
+        }
+      },
+      "dynamic_doc_count": 6
+    },
+    {
+      "commit": "C2",
+      "category": "renamed_since_anchor",
+      "query": "rotate authentication token",
+      "expected": "pkg/auth/tokens.py::TokenService.rotate_token",
+      "parametric_top1": "pkg/auth/tokens.py::TokenService",
+      "dynamic_top1": "pkg/auth/tokens.py::TokenService.rotate_token",
+      "fused_top1": "pkg/auth/tokens.py::TokenService",
+      "fused_top5": [
+        "pkg/auth/tokens.py::TokenService",
+        "pkg/auth/tokens.py::TokenService.validate_token",
+        "pkg/auth/tokens.py",
+        "pkg/auth/tokens.py::TokenService.rotate_token",
+        "pkg/auth/__init__.py"
+      ],
+      "deleted_leaked": false,
+      "fusion_provenance": {
+        "sv_83b095a4d0a445fba9aa1bc3": {
+          "parametric_rank": 1,
+          "parametric_score": -3.694704,
+          "dynamic_rank": 3,
+          "dynamic_score": 1.616484
+        },
+        "sv_2c29c0a79dc096182a4613ab": {
+          "parametric_rank": 2,
+          "parametric_score": -3.890068,
+          "dynamic_rank": 2,
+          "dynamic_score": 1.783139
+        },
+        "sv_8e347a9a043ad946699a2b20": {
+          "parametric_rank": 4,
+          "parametric_score": -4.074799,
+          "dynamic_rank": 4,
+          "dynamic_score": 1.179467
+        },
+        "sv_e9395ebd492a900369b37fa1": {
+          "dynamic_rank": 1,
+          "dynamic_score": 5.529808
+        },
+        "sv_20c4b86219ee6f67f10a6f6e": {
+          "parametric_rank": 3,
+          "parametric_score": -4.003485
+        }
+      },
+      "dynamic_doc_count": 9
+    },
+    {
+      "commit": "C3",
+      "category": "deleted_absent_at_C3",
+      "query": "old legacy verify function",
+      "expected": null,
+      "parametric_top1": "pkg/validators.py",
+      "dynamic_top1": null,
+      "fused_top1": "pkg/validators.py",
+      "fused_top5": [
+        "pkg/validators.py",
+        "pkg/validators.py::make_validator",
+        "pkg/validators.py::make_validator.check",
+        "pkg/auth/tokens.py",
+        "pkg/auth/tokens.py::TokenService"
+      ],
+      "deleted_leaked": false,
+      "fusion_provenance": {
+        "sv_cb3119ee7992fea7c9d7a246": {
+          "parametric_rank": 1,
+          "parametric_score": -1.908479
+        },
+        "sv_6642ff2d0fe5ec4d764f5fa7": {
+          "parametric_rank": 2,
+          "parametric_score": -2.253534
+        },
+        "sv_843eb32e47e951f514035dde": {
+          "parametric_rank": 3,
+          "parametric_score": -2.792213
+        },
+        "sv_dc916cb138dd8eece099f657": {
+          "parametric_rank": 4,
+          "parametric_score": -3.061321
+        },
+        "sv_ed80abc804f03b874a0b0e80": {
+          "parametric_rank": 5,
+          "parametric_score": -3.221996
+        }
+      },
+      "dynamic_doc_count": 12
+    },
+    {
+      "commit": "C4",
+      "category": "persisted_dynamic_at_C4",
+      "query": "invoice billing helper",
+      "expected": "pkg/billing/invoice.py::compute_total",
+      "parametric_top1": "pkg/auth/tokens.py::TokenService.validate_token",
+      "dynamic_top1": "pkg/billing/invoice.py",
+      "fused_top1": "pkg/auth/tokens.py::TokenService.validate_token",
+      "fused_top5": [
+        "pkg/auth/tokens.py::TokenService.validate_token",
+        "pkg/billing/invoice.py",
+        "pkg/auth/tokens.py::TokenService",
+        "pkg/billing/invoice.py::compute_total.apply_tax",
+        "pkg/billing/invoice.py::compute_total"
+      ],
+      "deleted_leaked": false,
+      "fusion_provenance": {
+        "sv_60addb436b86ed3341806988": {
+          "parametric_rank": 1,
+          "parametric_score": -0.300852
+        },
+        "sv_2f8fb85ebe37327167d75194": {
+          "dynamic_rank": 1,
+          "dynamic_score": 5.747405
+        },
+        "sv_b486532e588c7db5cb576146": {
+          "parametric_rank": 2,
+          "parametric_score": -0.409036
+        },
+        "sv_7a53802b1564cee5aac9b30a": {
+          "dynamic_rank": 2,
+          "dynamic_score": 4.655355
+        },
+        "sv_6de8fe52d168e7ad2ec9ecb1": {
+          "dynamic_rank": 3,
+          "dynamic_score": 4.157761
+        }
+      },
+      "dynamic_doc_count": 17
+    },
+    {
+      "commit": "C0",
+      "category": "historical_C0_still_retrievable",
+      "query": "old legacy verify function",
+      "expected": "pkg/auth/legacy.py::old_verify",
+      "parametric_top1": "pkg/auth/legacy.py::old_verify",
+      "dynamic_top1": null,
+      "fused_top1": "pkg/auth/legacy.py::old_verify",
+      "fused_top5": [
+        "pkg/auth/legacy.py::old_verify",
+        "pkg/auth/legacy.py",
+        "pkg/auth/tokens.py",
+        "pkg/auth/tokens.py::TokenService",
+        "pkg/auth/tokens.py::TokenService.validate_token"
+      ],
+      "deleted_leaked": false,
+      "fusion_provenance": {
+        "sv_75c1b45a5e6f56f042a2de84": {
+          "parametric_rank": 1,
+          "parametric_score": -0.00098
+        },
+        "sv_c4799db263dabef1e0ad2c74": {
+          "parametric_rank": 2,
+          "parametric_score": -0.543403
+        },
+        "sv_5da8f38dfd954f1149174240": {
+          "parametric_rank": 3,
+          "parametric_score": -2.016381
+        },
+        "sv_49dca860d045b3ec43130f67": {
+          "parametric_rank": 4,
+          "parametric_score": -2.342287
+        },
+        "sv_ac923878d94d9f626b2a9121": {
+          "parametric_rank": 5,
+          "parametric_score": -2.629541
+        }
+      },
+      "dynamic_doc_count": 0
+    }
+  ],
+  "real_repo_transition": {
+    "repository_slug": "encode/httpx",
+    "anchor_commit_sha": "4fb9528c2f5ac000441c3634d297e77da23067cd",
+    "target_commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "anchor_symbols": 556,
+    "target_symbols": 556,
+    "counts_by_reason": {
+      "modified_since_anchor": 9
+    },
+    "tombstone_count": 0,
+    "cost_comparison": {
+      "equivalence_verified": true,
+      "logical_checksum_sha256": "eea5aebf1a2e898628a2487ffabd98a5cfad0305359add2e4072136fcd0339ed",
+      "eligible_count": 556,
+      "member_count": 9,
+      "tombstone_count": 0,
+      "incremental": {
+        "median_ms": 1.2856,
+        "min_ms": 1.2075,
+        "max_ms": 1.3698,
+        "reused_entries": 0,
+        "computed_entries": 9,
+        "bytes_reused": 0,
+        "bytes_written": 4134
+      },
+      "full_dynamic_rebuild": {
+        "median_ms": 1.2294,
+        "min_ms": 1.1921,
+        "max_ms": 1.2483,
+        "reused_entries": 0,
+        "computed_entries": 9,
+        "bytes_reused": 0,
+        "bytes_written": 4134
+      }
+    },
+    "sample_dynamic_query": {
+      "query": "httpx/  init  .py",
+      "target_delta_symbol": "httpx/__init__.py",
+      "top1_sv_id": "sv_b86563a3b1fc080b6f2f14fb261d0316",
+      "doc_count": 9,
+      "elapsed_ms": 0.174
+    }
+  }
+}

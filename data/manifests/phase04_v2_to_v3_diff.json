@@ -1,0 +1,12 @@
+{
+  "v2_manifest_sha256": "2f9c9a23bae0c38d3ca2024990f4ed287327bc708cc6bc33679c28219aea5e3b",
+  "v2_query_count": 383,
+  "v3_query_count": 373,
+  "v2_masked_queries_removed": 83,
+  "v2_paraphrased_doc_relabeled_to_copied_docstring_wrapped": 263,
+  "v3_dropped_substantive_cross_split_dups_ge_070": 4,
+  "v3_remaining_substantive_cross_split_dups_ge_070": 0,
+  "v3_remaining_raw_cross_split_dups_ge_080": 0,
+  "v3_destructive_mask_count": 0,
+  "retained_or_repaired_from_v2_symbols": 92
+}

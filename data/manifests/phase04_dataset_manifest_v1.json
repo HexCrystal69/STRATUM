@@ -1,0 +1,208 @@
+{
+  "schema_version": "stratum_dataset_v1",
+  "dataset_id": "stratum_py_real_v1",
+  "created_at_utc": "2026-12-25T15:45:23.105474+00:00",
+  "protocol_id": "stratum_eval_v1",
+  "protocol_sha256": "b49e841b0f08576d0f35adb71eb2aed408db1c509993a0fd50b0ebc742b2256d",
+  "seed": 42,
+  "synthetic_fixture_excluded": true,
+  "query_origin_policy": "synthetic_code_verified_no_external_llm",
+  "human_review_status": "pending_human_review",
+  "human_review_packet_path": "data/manifests/phase04_human_review_packet.md",
+  "corpus_jsonl_sha256": "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032",
+  "queries_jsonl_sha256": "5b380953ea1ec824734cf5b8c38d3208067754529a46d2b3013303c5bebff10b",
+  "corpus_candidate_count": 4230,
+  "query_count": 314,
+  "split_counts": {
+    "test": 110,
+    "test_unseen_repo": 33,
+    "train": 120,
+    "val": 51
+  },
+  "split_answerable_counts": {
+    "test": 104,
+    "test_unseen_repo": 30,
+    "train": 120,
+    "val": 51
+  },
+  "split_no_answer_counts": {
+    "test": 6,
+    "test_unseen_repo": 3
+  },
+  "category_counts": {
+    "unchanged": 122,
+    "modified": 16,
+    "added": 14,
+    "renamed_or_moved_fuzzy": 2,
+    "moved": 1,
+    "no_answer_out_of_scope": 9,
+    "anchor": 150
+  },
+  "lexical_class_counts": {
+    "paraphrased_doc": 220,
+    "lexical_structural": 85,
+    "out_of_scope": 9
+  },
+  "leakage_audit": {
+    "query_family_violations": 0,
+    "dropped_near_duplicates_vs_train": 10,
+    "remaining_cross_split_near_duplicates_ge_080": 6
+  },
+  "repositories": [
+    {
+      "id": "cand-03",
+      "slug": "pytest-dev/pluggy",
+      "url": "https://github.com/pytest-dev/pluggy",
+      "license_spdx": "MIT",
+      "license_file_sha256": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606",
+      "role": "seen_repo",
+      "allow_parametric_training": true,
+      "repository_id": "648fc6ef-6c3f-52a7-8773-e98c1a3d498b",
+      "snapshots": [
+        {
+          "commit_sha": "54fb4ddda7d0e0dc9dde12fa5cebb9ae13d8cff9",
+          "tree_sha": "c7a9a5ac27cddacdcfc0ce1f87dc0d37cde6788b",
+          "parent_shas": [
+            "f51e3a70c7f8414bff96e05c4ddb066972353376",
+            "f2c8133592fc1649f2f78f2474d817c8af291776"
+          ],
+          "commit_date": "2026-09-25T07:16:08+00:00",
+          "symbol_count": 153,
+          "manifest_sha256": "e284af21c41326472985c4dac7626ec80c73ef75600b556cbf165342e2b36c53"
+        },
+        {
+          "commit_sha": "83ecca46129a375743c3f58696a3261ba24bd5e6",
+          "tree_sha": "362269fb8b3d74c7f6f479f75b065d61cb70c964",
+          "parent_shas": [
+            "6f948fe2d144681223192d301bdff24c4015b7b7"
+          ],
+          "commit_date": "2026-11-03T20:10:45+00:00",
+          "symbol_count": 158,
+          "manifest_sha256": "23b5d6113d2ea54a521bbec2e618ffdaa1024c73354c7a8a17c9668b4386b22f"
+        },
+        {
+          "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+          "tree_sha": "bef8082bd505080b5ec527e3b9804e914bbe19fb",
+          "parent_shas": [
+            "e4bca5b594d9c25a627961f057388bce8cf21256",
+            "b067f05fd9d256eb535deb508a976f70628e6462"
+          ],
+          "commit_date": "2026-12-22T08:25:50+00:00",
+          "symbol_count": 158,
+          "manifest_sha256": "ace06745975bc9e1b9e717cede7b938a3bb0240bd546250e517d88f3d29fe3bc"
+        }
+      ]
+    },
+    {
+      "id": "cand-01",
+      "slug": "pallets/click",
+      "url": "https://github.com/pallets/click",
+      "license_spdx": "BSD-3-Clause",
+      "license_file_sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+      "role": "seen_repo",
+      "allow_parametric_training": true,
+      "repository_id": "86132de2-0fe8-5248-8fac-fbd755394f8f",
+      "snapshots": [
+        {
+          "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+          "tree_sha": "4188c2fe89e103efd062c47d4c24618110594d61",
+          "parent_shas": [
+            "240603f240a9ff179d834fede836060d897c6980",
+            "30749b45c50f4811a3487fc9d11da2b7afc6007f"
+          ],
+          "commit_date": "2026-07-01T10:13:04+00:00",
+          "symbol_count": 662,
+          "manifest_sha256": "03fe6be72f9e7d4eca6ebbe1732cb23b0ff984c9f5da76e3742691184aef13f6"
+        },
+        {
+          "commit_sha": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+          "tree_sha": "9a54368b2768c6ec6443b0b90795eb1df6d83494",
+          "parent_shas": [
+            "f36d58bbd7f188178de2d4fe1d0292c510375ca7",
+            "9835b0f7612d1b1ea180a975fd6d24cf16791ba8"
+          ],
+          "commit_date": "2026-08-18T16:24:12+00:00",
+          "symbol_count": 683,
+          "manifest_sha256": "6779bab68af882d4f0144b87ff508ec064c27921393e8017b1b454c7f7ca8134"
+        },
+        {
+          "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+          "tree_sha": "b22263d1a5a7fb65c17ca11ab4f1bf8eb6acd523",
+          "parent_shas": [
+            "656c391b60c93f2cb052967f7e9c66a8d678900d",
+            "f3028a5341d6c0a3d555498756f7f2cad88759f1"
+          ],
+          "commit_date": "2026-12-24T15:53:07+00:00",
+          "symbol_count": 658,
+          "manifest_sha256": "e07115c9bbbc7297ca2ae3602d8317ed81bab071ddcf14ee5245be12a63663a6"
+        }
+      ]
+    },
+    {
+      "id": "cand-02",
+      "slug": "encode/httpx",
+      "url": "https://github.com/encode/httpx",
+      "license_spdx": "BSD-3-Clause",
+      "license_file_sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+      "role": "seen_repo",
+      "allow_parametric_training": true,
+      "repository_id": "193d9d2e-fea4-5e09-a427-13800bd6d373",
+      "snapshots": [
+        {
+          "commit_sha": "6212e8fa3bf90154b891c7721f6d29737caac861",
+          "tree_sha": "7e15d39c936d887a9f22d5e4635e848b00338151",
+          "parent_shas": [
+            "83a85189c79708b732d04e7b906e388fb0fbde94"
+          ],
+          "commit_date": "2024-11-01T12:54:13+00:00",
+          "symbol_count": 559,
+          "manifest_sha256": "6a1352c8e6639c0c69605076c3b6b2141b00092d3cd7ae2476ac105b35af6ddc"
+        },
+        {
+          "commit_sha": "4fb9528c2f5ac000441c3634d297e77da23067cd",
+          "tree_sha": "7becfb8b91d95f3af0e11c16580f14cb71a452d9",
+          "parent_shas": [
+            "336204f0121a9aefdebac5cacd81f912bafe8057"
+          ],
+          "commit_date": "2025-06-27T10:45:12+00:00",
+          "symbol_count": 556,
+          "manifest_sha256": "291ceba02bbb82c3186994cfc70ece92059654d83901f66bfb0f638af10cd08c"
+        },
+        {
+          "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+          "tree_sha": "c04fdda69409a87e8218fbd46d01477f0806f13c",
+          "parent_shas": [
+            "c894c553dbbc6ecc25843d9ea8159a1e826f01d3"
+          ],
+          "commit_date": "2026-11-26T15:49:11+00:00",
+          "symbol_count": 556,
+          "manifest_sha256": "470615970a73c564091644d32905cf5987ed668a6bbdff699cdf6b7f14cb6336"
+        }
+      ]
+    },
+    {
+      "id": "cand-04",
+      "slug": "pallets/itsdangerous",
+      "url": "https://github.com/pallets/itsdangerous",
+      "license_spdx": "BSD-3-Clause",
+      "license_file_sha256": "63af09891b6be8ad1a4252ed43af0f4efba7fc948e228367bed7f3c5ae0b09d7",
+      "role": "test_unseen_repo",
+      "allow_parametric_training": false,
+      "repository_id": "00a27f55-448a-5be9-ae71-faa6adf3af79",
+      "snapshots": [
+        {
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+          "tree_sha": "ef4287f82d8234404b58c7b29d38197e1f38e207",
+          "parent_shas": [
+            "8953020d029bfc9f9d5a4f853e6dafd11a54a902",
+            "b0410878b9e46bd4c008eeac8cf4ed3d345e69b4"
+          ],
+          "commit_date": "2025-06-14T20:35:42+00:00",
+          "symbol_count": 87,
+          "manifest_sha256": "dbb8682e51f6649ff9ac7ed614bd3e59243bfcf53dd19c626560dae7214d114f"
+        }
+      ]
+    }
+  ],
+  "manifest_sha256": "eff7ba0d62e43d285be79d6413bef7c4c7edbf728e649ff4f9078479308960b6"
+}

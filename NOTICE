@@ -1,0 +1,35 @@
+STRATUM — Version-Consistent Continual Structure-Aware Generative Retrieval
+for Evolving Software Repositories
+
+Copyright 2026 Prayas Kar and STRATUM contributors
+
+This product includes original software licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+Third-Party Notices
+-------------------
+This Apache-2.0 license applies solely to original STRATUM source code and
+documentation. Third-party dependencies, base models, container base images,
+and evaluated public source repositories remain governed by their own licenses:
+
+1. Evaluated Public Python Repositories (manifests in data/manifests/):
+   - pallets/click (BSD-3-Clause)
+   - encode/httpx (BSD-3-Clause)
+   - pytest-dev/pluggy (MIT)
+   - pallets/itsdangerous (BSD-3-Clause)
+
+2. External Pretrained Model Weights (NOT redistributed inside release archives):
+   - Qwen/Qwen2.5-Coder-1.5B-Instruct
+     Revision: 2e1fd397ee46e1388853d2af2c993145b0f1098a
+     License: Apache-2.0 (downloaded independently at pinned revision)
+   - BAAI/bge-small-en-v1.5
+     Revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+     License: MIT (downloaded independently at pinned revision)
+
+3. Runtime Dependencies & Base Images:
+   - Python / Node dependency inventories and licenses are recorded in
+     uv.lock, apps/web/package-lock.json, and the CycloneDX 1.5 SBOM under
+     artifacts/phase10_scans/stratum_sbom_cdx.json.
+   - Container images: postgres:16-alpine (PostgreSQL License / Alpine packages),
+     nginx/nginx-unprivileged:alpine (2-clause BSD / Alpine packages),
+     python:3.11-slim-trixie (PSF License / Debian 13 packages).

@@ -1,0 +1,382 @@
+{
+  "dataset_id": "stratum_py_real_v2",
+  "manifest_sha256": "2f9c9a23bae0c38d3ca2024990f4ed287327bc708cc6bc33679c28219aea5e3b",
+  "status": "pending_human_review",
+  "reviewer_signoff": null,
+  "rows": [
+    {
+      "row": 1,
+      "query_id": "q2_bef831caa69f31f6",
+      "query_family_id": "c712a89faad290eb",
+      "split": "train",
+      "commit_sha": "54fb4ddda7d0e0dc9dde12fa5cebb9ae13d8cff9",
+      "gold_symbol_version_ids": [
+        "sv_e4858891b2141f9cd9e518b500d5c4d4"
+      ],
+      "query_sha256": "0fdd5d0b2f1277bda1b3d8c8357066e640b92b0b69bf32ecf77782a6570d2b0f",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 2,
+      "query_id": "q2_00e30e322a3529e4",
+      "query_family_id": "2f651eb0578e33a6",
+      "split": "val",
+      "commit_sha": "83ecca46129a375743c3f58696a3261ba24bd5e6",
+      "gold_symbol_version_ids": [
+        "sv_902ab9bc7d7b033306855abe2414b1de"
+      ],
+      "query_sha256": "70a7491d9700a57308c5d303d5e94763d18877081abf507ab16bb8bda70b9db8",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 3,
+      "query_id": "q2_b9f3d2086c224338",
+      "query_family_id": "69bc6cf7637331fd",
+      "split": "val",
+      "commit_sha": "83ecca46129a375743c3f58696a3261ba24bd5e6",
+      "gold_symbol_version_ids": [
+        "sv_d2f5a661ce2a852dac069e28164b361e"
+      ],
+      "query_sha256": "0fd585e74f5a8d9726ebd655f0bfd44a029d1640d335e74878cc866938223d1f",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 4,
+      "query_id": "q2_2939da109196e68b",
+      "query_family_id": "e46f7d2945a558cf",
+      "split": "test",
+      "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+      "gold_symbol_version_ids": [
+        "sv_375ee8bd8902b52fa723f8fd823e966d"
+      ],
+      "query_sha256": "f79c2d0757f18de90f25f61412e5e7e6c3622bbf9297caada9a2190cf705d50d",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 5,
+      "query_id": "q2_74d5ab9e809f7695",
+      "query_family_id": "485c41545628789b",
+      "split": "test",
+      "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+      "gold_symbol_version_ids": [
+        "sv_e18f54395470b3c93b3f6fcb2002eaf9"
+      ],
+      "query_sha256": "a5e909d87615086fc4071d1b8a3e51f07c1e210c0230cfc59c5ddcd004480fda",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 6,
+      "query_id": "q2_afa1ed37cf50302f",
+      "query_family_id": "708ff4e011bdf16c",
+      "split": "train",
+      "commit_sha": "6ec99f89261b32f8a50848786eca055e1967659f",
+      "gold_symbol_version_ids": [
+        "sv_f8d086f0bf6454719a8d5fa059819b49"
+      ],
+      "query_sha256": "0aac7489afa2b0b8be8af3460181433ac79a51a381eb4288c2ca2ef38fdad0ef",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 7,
+      "query_id": "q2_1c16984df93f77b6",
+      "query_family_id": "62ea35df672d6981",
+      "split": "val",
+      "commit_sha": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+      "gold_symbol_version_ids": [
+        "sv_5c2195be0a82917e4eb663fcb2c0eb0a"
+      ],
+      "query_sha256": "4ff755e80b5b30aaa70fce80283389cef02ebea1d40373660b1e70d0597c9fd8",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 8,
+      "query_id": "q2_a90ac403cb1582b0",
+      "query_family_id": "337afb0164d39637",
+      "split": "val",
+      "commit_sha": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+      "gold_symbol_version_ids": [
+        "sv_1c7b3762a532a5c8dab952e84d64fa5c"
+      ],
+      "query_sha256": "776294f7694838e7777ae803f826996d64d2746be468f5fe962e8a63b08f6543",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 9,
+      "query_id": "q2_46daa10698382095",
+      "query_family_id": "f0817b0f95dc3769",
+      "split": "test",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "gold_symbol_version_ids": [
+        "sv_ce6ed2997af5a60c28b66efb23bec9ed"
+      ],
+      "query_sha256": "d557e36ff9ea9dbd7fdb3fade75370183e21519f3bea20962ecd31d811feb09e",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 10,
+      "query_id": "q2_702a937452f80fe2",
+      "query_family_id": "6457d894624ac396",
+      "split": "test",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "gold_symbol_version_ids": [
+        "sv_0549ef1f1fd8c3979bbbf9b58775af64"
+      ],
+      "query_sha256": "4375105c7d4464d049d0546ca41ea4bb103b65a3b2a79cf984cc6aabe89952c0",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 11,
+      "query_id": "q2_b315a50e485d4808",
+      "query_family_id": "2aad35507e27a2ca",
+      "split": "train",
+      "commit_sha": "6212e8fa3bf90154b891c7721f6d29737caac861",
+      "gold_symbol_version_ids": [
+        "sv_dc180ced0f76eb0eac1848f82ee976d8"
+      ],
+      "query_sha256": "96192c13b5da8af14a6ad825f7b6fa4487420c4ef3ff237c051688ff58eceeb2",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 12,
+      "query_id": "q2_7f4c30e08b629c60",
+      "query_family_id": "47f216d4c46f9119",
+      "split": "val",
+      "commit_sha": "4fb9528c2f5ac000441c3634d297e77da23067cd",
+      "gold_symbol_version_ids": [
+        "sv_1ab94ca580ad4f8bb2478741f0c46c03"
+      ],
+      "query_sha256": "98674d0613bb0422e875f65ecc10cb97babf4ef79ffae03e9b78efe2ac6472f9",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 13,
+      "query_id": "q2_f150d8f53e468234",
+      "query_family_id": "1b4d73b4cbbc6b4e",
+      "split": "val",
+      "commit_sha": "4fb9528c2f5ac000441c3634d297e77da23067cd",
+      "gold_symbol_version_ids": [
+        "sv_25d56f0c2871603a57bfc09ecdd189a6"
+      ],
+      "query_sha256": "c93675d66cb389a6f9010a68504d3153b16a29f40bd91e1458b94e41b409fb10",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 14,
+      "query_id": "q2_2882ab3d39f45d5f",
+      "query_family_id": "f4b24aecff7d1682",
+      "split": "test",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "gold_symbol_version_ids": [
+        "sv_cfc28fe756477ad059002fae31707e4d"
+      ],
+      "query_sha256": "ce442b619b9b31b1bd67f29b8d7f45e5af4fb4a54b5ae14b8c2f2662bfe7543a",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 15,
+      "query_id": "q2_28a7891270a9cc1c",
+      "query_family_id": "2fbca5329798b0ed",
+      "split": "test",
+      "commit_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "gold_symbol_version_ids": [
+        "sv_d8c7e90b6d4ee323eb94edb69740d73c"
+      ],
+      "query_sha256": "cfc66f5f0d59d2c1b17e668914cc7e072f9c04a8c0f6df111b74655b641db543",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 16,
+      "query_id": "q2_09fdb9eda676b191",
+      "query_family_id": "3bdc82d925222c4a",
+      "split": "test_unseen_repo",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "gold_symbol_version_ids": [
+        "sv_7e8be2b95cf2431c0c99aa119b8bdacd"
+      ],
+      "query_sha256": "9163c2b6cbedbaaea8d81659c9bbf1cd1aae57dc34526615b32aedb16c626c32",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 17,
+      "query_id": "q2_98d0349c1b3c82fe",
+      "query_family_id": "7687657d3e8879c1",
+      "split": "test_unseen_repo",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "gold_symbol_version_ids": [
+        "sv_cff329d16a75d99c2b4701df103cb120"
+      ],
+      "query_sha256": "178288ff0ba08c87e25297f7805f2b4c14489ef6ec8db2d5bb7c612e1319418d",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 18,
+      "query_id": "q2_d4a515ad0a2adb22",
+      "query_family_id": "26c0950495caa94f",
+      "split": "test_unseen_repo",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "gold_symbol_version_ids": [
+        "sv_8c7fafe045d27b8e7e527cd01584fdf1"
+      ],
+      "query_sha256": "f4ab9635a01fa2460d4c7a303f49bacdfc144e4458e2b02a401d69d14a485d96",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 19,
+      "query_id": "q2_ec85980e8631d2fd",
+      "query_family_id": "0213aee451f7fcf0",
+      "split": "test_unseen_repo",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "gold_symbol_version_ids": [
+        "sv_307b0a81a44f1cb9f7109cef2bbf70dc"
+      ],
+      "query_sha256": "ece1df3e67d0cd20d5deb43e5ce714fd1fdc92dc73f9dd1b24e643b297f1aa01",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 20,
+      "query_id": "q2_val-oos-gps",
+      "query_family_id": "fam2_val-oos-gps",
+      "split": "val",
+      "commit_sha": "83ecca46129a375743c3f58696a3261ba24bd5e6",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "f19e122be4afbcacbe8dd0b01e444ff4ea7d3763095eae6e35f3a4b2222ecefe",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 21,
+      "query_id": "q2_val-oos-mesh",
+      "query_family_id": "fam2_val-oos-mesh",
+      "split": "val",
+      "commit_sha": "61b69e967e525bd502f5bf42def4d551e761fe0e",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "46ece948151bc4c229fd6cedb37e1dec746787457666dfad6edb764783df354c",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 22,
+      "query_id": "q2_test-oos-quantum",
+      "query_family_id": "fam2_test-oos-quantum",
+      "split": "test",
+      "commit_sha": "0484f3b0ac17c056a1ddcb0edf1cde924146b63f",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "00ab379656e1e810ecc84282e0a88d1e506e160966d3da0629f606bfcfab8841",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 23,
+      "query_id": "q2_test-oos-blockchain",
+      "query_family_id": "fam2_test-oos-blockchain",
+      "split": "test",
+      "commit_sha": "433aba86a63681012bf7173a8881d3aca0ecc9e8",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "8d2ec44d98f8cbfdd91b05b1ae1a463b615498c8e602e594b6e7786c80de65b1",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    },
+    {
+      "row": 24,
+      "query_id": "q2_unseen-oos-verilog",
+      "query_family_id": "fam2_unseen-oos-verilog",
+      "split": "test_unseen_repo",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "gold_symbol_version_ids": [],
+      "query_sha256": "07359185fb21f6c411a242a01be0f7b148c55cf3684e91bb029d8cfcca2625a6",
+      "decision": "PENDING",
+      "corrected_symbol_version_ids": null,
+      "notes": "",
+      "reviewer": "",
+      "reviewed_date": ""
+    }
+  ]
+}

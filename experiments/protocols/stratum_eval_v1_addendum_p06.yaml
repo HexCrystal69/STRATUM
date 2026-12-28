@@ -1,0 +1,85 @@
+# STRATUM Protocol Addendum — Phase 06 (Dynamic Memory & Fixed Routing Prototype)
+# Frozen BEFORE Phase 06 fixture replay, real-repo transition, or cost measurements.
+# Preserves v1/v2/v3 datasets, 120 historical evaluation_runs, and 4 Phase 05 checkpoints untouched.
+
+addendum_id: stratum_eval_v1_addendum_p06
+parent_protocol_id: stratum_eval_v1
+parent_protocol_sha256: b49e841b0f08576d0f35adb71eb2aed408db1c509993a0fd50b0ebc742b2256d
+phase05_addendum_sha256: 4ecfccbec8eaed397c56a3c846a1d6c5ded90922a73e59873b410b92b82ced65
+status: pre_registered_before_phase06_experiments
+created_date: "2026-12-26"
+
+non_goals:
+  - adaptive_routing_phase07
+  - replay_or_selective_consolidation_phase07
+  - candidate_adapter_promotion_phase07
+  - b7_b8_or_full_p1
+  - retraining_b6_weights
+  - final_semantic_benchmark_claims_phase09
+
+dynamic_memory:
+  algorithm_version: dynamic_bm25_v1
+  membership_policy: cumulative_delta_from_immutable_anchor
+  revert_policy: drop_from_delta_on_exact_lineage_address_body_sig_match
+  cold_start_policy: full_eligible_active_symbols_labeled_cold_start
+  scoring:
+    method: okapi_bm25
+    tokenizer: code_snake_camel_v1
+    k1: 1.5
+    b: 0.75
+    field_weights:
+      symbol_name: 3
+      qualified_address_and_path: 2
+      signature_and_snippet: 1
+    score_type: dynamic_bm25_okapi_uncalibrated
+  bounds:
+    max_dynamic_entries_per_revision: 20000
+    max_dynamic_terms_per_entry: 512
+    max_query_tokens: 64
+    max_top_k: 50
+  equivalence_checksum: canonical_sorted_sha256_entries_v1
+
+fixed_routing_prototype:
+  mode_name: stair_dynamic_prototype
+  fusion: reciprocal_rank_fusion
+  rrf_k0: 60
+  w_parametric: 1.0
+  w_dynamic: 1.0
+  degraded_fallback: forbidden_return_503_when_parametric_unavailable
+  dedup_key: exact_symbol_version_id
+
+fixture_c0_to_c4_experiment:
+  fixture_id: stratum-fixture-py
+  anchor_commit_logical: C0
+  anchor_commit_sha: 0e73dbe4b51dc28748cba6f125284d17460396f8
+  transitions:
+    - C1: dfe2eb27a7fda76e784d8154038c4a689263d0f0
+    - C2: e4cc9987ea1d0c2dd2978294884c62118f37d0f2
+    - C3: cd0fdcfd1433a5d761525e0913124cbca37c4306
+    - C4: 4b0016e379e658c8aa7168c58bfd3343fc5bd3eb
+  parametric_checkpoint_key: cpu_fixture_c0_anchor_v1
+  parametric_weights_frozen: true
+
+real_repo_transition_experiment:
+  candidate_repo: encode/httpx
+  anchor_commit_sha: 4fb9528c2f5ac000441c3634d297e77da23067cd
+  target_commit_sha: e347fb5e93b91f7cf63a575f595f33db8d90fe20
+  parametric_checkpoint_key: b6_stair_v3_seed42
+  parametric_weights_frozen: true
+  source: read_only_v3_corpus_snapshots
+
+cost_comparison:
+  matched_reference: full_dynamic_rebuild_from_same_eligible_subset
+  separate_reference: full_repository_index_build
+  repeats: 5
+  metrics:
+    - eligible_candidates
+    - previous_dynamic_members
+    - current_dynamic_members
+    - added_modified_moved_deleted_tombstones
+    - reused_entries_computed_entries
+    - bytes_written_bytes_reused
+    - build_wall_ms_median_range
+    - cold_warm_query_latency_ms_p50_p95
+    - peak_rss_mb
+    - canonical_logical_checksum_match

@@ -1,0 +1,28 @@
+# STRATUM Project Backlog (Phases 00–11)
+
+> Ordered execution backlog strictly matching the 12 phases in [README.md](../README.md) Section 9. No unrelated product features are included.
+
+## Phase 00: Implemented vs. Specified Summary
+
+| Category | Item | State |
+| --- | --- | --- |
+| Implemented (on disk) | Git initialization (unborn `master`), `.gitignore`, `SECURITY.md`, `CONTRIBUTING.md`, full architecture/algorithm/data/API/threat/setup/limitations/methodology/ADR/protocol/manifest/backlog/traceability docs, `docs/phases/PHASE_00.md` | Done (documentation & hygiene only) |
+| Specified (not implemented) | Monorepo packages, FastAPI API, worker, PostgreSQL migrations, React SPA, CLI/SDK, Compose stacks, Git/Tree-sitter ingestion, STAIR training, dynamic memory, consolidation, evaluation runner, security/E2E tests | Deferred to Phases `01`–`11` |
+| Open Owner Decisions | Outbound project `LICENSE` (Apache-2.0 vs. MIT); Python 3.11 (`uv` venv) vs. observed global Python 3.10.0 | Pending before Phase 01/11 |
+
+## Ordered 12-Phase Backlog
+
+| Phase | Owner Role | Prerequisites / Dependencies | Key Deliverables | Exit Gate | Primary Blocking Risks |
+| --- | --- | --- | --- | --- | --- |
+| **00** — Research, scope & spec | Principal Architect / Research Lead | `README.md` | Literature matrix, gap/RQ, architecture/algorithms/data/API/threat docs, 5 ADRs, `stratum_eval_v1.yaml`, candidate & fixture manifests, Git init | Approved versioned spec, licensed data plan, protocol, contracts, threat model | Outbound `LICENSE` open; SearchTome inactive link (mitigated via independent benchmark) |
+| **01** — Runnable platform foundation | Full-Stack Infra Engineer | Phase 00 + Python 3.11 decision | `pyproject.toml`/`uv.lock`, React/Vite/TS, FastAPI `/api/v1` + health, PG + Alembic, Argon2id/sessions, PG job queue + worker, 4-service Compose, CI | Fresh Compose boots 4 services; migrations apply; login + real health/jobs work | Docker Compose daemon access & WSL2/Python 3.11 setup on host |
+| **02** — Secure ingestion & parsing | Backend / Security Engineer | Phase 01 | Hardened Git reader (SSRF/hook/exec blocks), Tree-sitter+AST Python parser, `stratum-fixture-py` C0–C4, 1 licensed sample repo, repo manager UI | Exact commit ingestion + hostile-input rejection | Windows path/symlink edge cases; Git subprocess sandboxing |
+| **03** — Versioned indexing & lineage | Retrieval Systems Engineer | Phase 02 | Immutable snapshots, first-parent history, separated IDs, conservative diff/lineage, trie inputs, atomic generation publish, snapshot explorer/diff UI | Fixture old/new commits resolve exact code; failed sync preserves prior gen | Ambiguous rename edge cases; concurrent generation cleanup |
+| **04** — Dataset & baselines | ML Research Engineer | Phase 03 | Cloned licensed repos (`cand-01..04`), reviewed query labels, leakage/near-dup checks, frozen split hashes, B1–B5 baselines, retrieval workspace UI | Repeatable baseline runs, frozen manifests, version-validated evidence | Manual query review effort; pretraining contamination check |
+| **05** — Trained STAIR & decoding | ML / GPU Engineer | Phase 04 + RTX 5070 Ti check | `Qwen2.5-Coder-1.5B-Instruct` BF16 LoRA GPU validation & training, token prefix trie, constrained beam top-k, calibration/abstention, CPU 0.5B demo ckpt | Real trained ckpt generates valid addresses; training log + hashes + smoke ckpt | Blackwell `sm_120` kernel compatibility (`peft`/`bitsandbytes`) |
+| **06** — Dynamic memory & continual indexing | Retrieval Systems Engineer | Phase 05 | Version-scoped delta memory, transparent lexical/structural retrieval, snapshot-pinned routing prototype, atomic commit replay, rebuild vs. delta cost | C0–C4 replay produces correct versioned retrieval with measured cost | Memory cap / stale cache invalidation across concurrent queries |
+| **07** — Consolidation, routing & lifecycle | ML / Infra Engineer | Phase 06 | Validation-calibrated adaptive router + RRF, budgeted replay consolidation vs. B7, validation-only gates, audited promote/rollback, GPU lease | Failed candidate rejected; promotion/rollback demonstrated & measured | Single-GPU VRAM contention during training vs. serving |
+| **08** — Full-stack integration | Full-Stack Engineer | Phase 07 | All 9 UI screens, OpenAPI typegen + CI drift check, CLI/SDK, real smoke setup, Playwright E2E against live 4 services + real checkpoint | Mandatory browser walkthrough (A → query → evidence → B → revisit A → eval → restart) | Flaky polling/race conditions; CPU demo latency |
+| **09** — Evaluation, ablations & analysis | Research Lead | Phase 08 | Frozen `stratum_eval_v1` runs for B1–B8 + P1 + A1–A5, 3 seeds, paired bootstrap CIs, costs/latencies, negative findings, live Benchmark Lab UI | Auditable benchmark report with raw JSONL, rerun commands, honest conclusions | GPU wall-clock budget (≤24h); B8 retrain tractability on larger repos |
+| **10** — Security, reliability & perf | Security / SRE Lead | Phases 08–09 | `T-01..T-15` verification, authz/IDOR matrix, dep/secret/SAST/container/license scans, backup/restore drill, crash recovery, stress test, GPU run | Zero unresolved Critical/High blockers; recovery & target GPU evidence | Upstream dependency CVEs; Windows/WSL2 Docker parity |
+| **11** — Release, reproduction & docs | Principal Engineer | Phase 10 | Final docs/cards/guide, clean-checkout Docker & native Windows verification, SBOM/checksums/notices, benchmark rerun, final demo & release tag | Independent clean setup, real demo, verified release artifacts, all 12 gates passed | Secret/large-file hygiene; license notices for third-party deps |

@@ -1,0 +1,52 @@
+# STRATUM Protocol Addendum — Phase 09 FROZEN (Signed by Prayas Kar, 2026-12-27 IST)
+# Frozen BEFORE any Stage B baseline, GPU training, ablation, or final test evaluation.
+
+addendum_id: stratum_eval_v1_addendum_p09_frozen
+parent_protocol_id: stratum_eval_v1
+parent_protocol_sha256: b49e841b0f08576d0f35adb71eb2aed408db1c509993a0fd50b0ebc742b2256d
+adr_reference: docs/adr/ADR-0014-phase09-final-benchmark-and-evaluation-plan.md
+status: frozen_human_approved_ready_for_stage_b
+frozen_date: "2026-12-27"
+
+human_review:
+  reviewer: "Prayas Kar"
+  review_date: "2026-12-27 (IST)"
+  signed_artifact_path: data/manifests/phase09_human_review_signed_v2.json
+  signed_artifact_sha256: "1c3dbbd34b8b1c6e1baf4a4f4ed24a4d17113a634e10cc2b4097021625a80459"
+  approved_packet_path: data/manifests/phase09_human_review_packet_v2.md
+  approved_packet_sha256: "f905a830ca7830bfcc7f3b8a179c64e21e951a9395f12c4849b1a57abe86bc0c"
+  approved_template_sha256: "d82c6674f374060222dd9672a3987669fd1fed5cd69ddcaebd49af1b29503eab"
+  accepted_active_rows: 27
+  excluded_v1_rows: ["q9_74b7ee59e6b12b (family f9_a969ffbd0d569d, both s0 & s2)"]
+
+frozen_dataset:
+  dataset_id: stratum_py_real_final_v2
+  manifest_path: data/manifests/phase09_dataset_manifest_v2.json
+  manifest_internal_sha256: "4a12fed531fb5ffdb29763b84cd2ba5a3de05d832b3708bd7e1d8a091f1675b0"
+  manifest_raw_sha256: "f37c9ba08d058ef92cd9e6a40160e6acc7673ac8adc5131735fbc9bfb3c28d5b"
+  queries_jsonl_sha256: "676e571b9846e731914f14246bc79ea4b8bffc5e74c94edc2da3d477abebf890"
+  corpus_jsonl_sha256: "3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032"
+  absence_evidence_sha256: "058ab8f8585381a2097414b14f19c592088adbf031e75e6eddb407463f5920f0"
+  query_count: 131
+  split_counts: {val: 26, test: 81, test_unseen_repo: 24}
+  unique_family_count_all_splits: 101
+  heldout_family_count: 81
+  heldout_independent_cluster_count: 80
+  prior_v3_train_symbol_overlap_counts: {val: 7, test: 19}
+  report_prior_train_symbol_disjoint_subset: true
+
+frozen_methods_and_seeds:
+  seeds_stochastic: [13, 42, 1337]
+  deterministic_methods: [B1_bm25, B2_dense, B3_hybrid, B5_zero_shot_structural]
+  stochastic_methods: [B4_dsi_strict, B4_dsi_lineage, B6_trained_stair, B7_naive_no_replay, B7_naive_matched_steps, B8_full_rebuild_retrain, P1_full_adaptive]
+  ablations: [A1_no_structure, A2_no_dynamic, A3_fixed_router, A4_no_replay, A5_no_trie_diag]
+  b8_reference_repo: cand-03 (pytest-dev/pluggy)
+  consolidation_update_rule: source_to_address_s0_to_s1_seen_repos_only_no_val_test_labels
+  calibration_rule: val_only_no_test_tuning
+  bootstrap: {seed: 2026, iterations: 10000, ci: 0.95, cluster_unit: semantic_cluster_id}
+  multiple_comparison_correction: holm_bonferroni
+  hypotheses_unchanged_from_stratum_eval_v1: true
+
+open_engineering_prerequisites_to_close_in_phase09:
+  - live_fixture_p1_stratum_c0_to_c3_browser_e2e
+  - interactive_mobile_tap_through_390x844_e2e

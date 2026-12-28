@@ -1,0 +1,57 @@
+{
+  "repo": "pytest-dev/pluggy",
+  "repo_id": "cand-03",
+  "seeds": {
+    "13": {
+      "checkpoint_dir": "artifacts\\checkpoints\\phase09_v2\\b8_pluggy_full_seed13",
+      "adapter_safetensors_sha256": "b4ab60002ab6035f147c3d59a6b858209e8f545520aa78c47bfd049bff804ae7",
+      "artifact_bytes": 17468861,
+      "pairs": 469,
+      "steps": 236,
+      "tokens": 81412,
+      "train_wall_seconds": 51.154,
+      "peak_gpu_vram_mb": 5067.0,
+      "peak_ram_mb": 2005.8,
+      "loss_curve": [
+        0.28,
+        0.0211
+      ],
+      "full_index_wall_seconds": 0.017,
+      "full_rebuild_total_wall_seconds": 51.171
+    },
+    "42": {
+      "checkpoint_dir": "artifacts\\checkpoints\\phase09_v2\\b8_pluggy_full_seed42",
+      "adapter_safetensors_sha256": "5f48dfdcdd966268225c9497cb79df956744094742da101cf3b3c906d816ce5f",
+      "artifact_bytes": 17468861,
+      "pairs": 469,
+      "steps": 236,
+      "tokens": 81412,
+      "train_wall_seconds": 34.86,
+      "peak_gpu_vram_mb": 5064.4,
+      "peak_ram_mb": 2033.8,
+      "loss_curve": [
+        0.2911,
+        0.0181
+      ],
+      "full_index_wall_seconds": 0.017,
+      "full_rebuild_total_wall_seconds": 34.877
+    },
+    "1337": {
+      "checkpoint_dir": "artifacts\\checkpoints\\phase09_v2\\b8_pluggy_full_seed1337",
+      "adapter_safetensors_sha256": "eb30727b5f1ac538b33e998e48989e09b75869d30d9c5bc9a2d3ab951af44c30",
+      "artifact_bytes": 17468861,
+      "pairs": 469,
+      "steps": 236,
+      "tokens": 81412,
+      "train_wall_seconds": 32.766,
+      "peak_gpu_vram_mb": 5064.4,
+      "peak_ram_mb": 2009.2,
+      "loss_curve": [
+        0.2959,
+        0.0167
+      ],
+      "full_index_wall_seconds": 0.018,
+      "full_rebuild_total_wall_seconds": 32.784
+    }
+  }
+}

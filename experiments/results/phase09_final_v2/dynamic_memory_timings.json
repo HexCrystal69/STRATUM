@@ -1,0 +1,24 @@
+{
+  "pallets/click": {
+    "s0_members": 0,
+    "s0_ms": 1.377,
+    "s2_members": 188,
+    "s2_ms": 13.708
+  },
+  "encode/httpx": {
+    "s0_members": 0,
+    "s0_ms": 1.073,
+    "s2_members": 68,
+    "s2_ms": 6.066
+  },
+  "pytest-dev/pluggy": {
+    "s0_members": 0,
+    "s0_ms": 0.3,
+    "s2_members": 30,
+    "s2_ms": 2.324
+  },
+  "pallets/itsdangerous": {
+    "s0_members": 87,
+    "s0_ms": 4.849
+  }
+}

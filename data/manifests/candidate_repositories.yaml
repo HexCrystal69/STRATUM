@@ -1,0 +1,110 @@
+# STRATUM Candidate Repository Provenance & License Manifest
+# Status: Phase 00 candidate list ONLY. No repository has been cloned, downloaded,
+# or hashed in Phase 00. Commit SHAs and manifest SHA-256 digests are intentionally
+# null until Phase 02-04 authorized ingestion.
+
+manifest_version: "1.0.0"
+created_date: "2026-12-24"
+ingestion_status: not_cloned_phase_00_only
+
+benchmark_constraints:
+  official_stair_searchtome:
+    status: unavailable_or_unverified_official_link
+    notes: >
+      Web verification (2026-12-24) indicates the STAIR preprint (arXiv:2609.03874)
+      referenced an anonymous.4open.science URL that is no longer active. Community
+      subsets exist on Hugging Face, but do not represent evolving Git code repositories.
+      STRATUM uses an independent permissively licensed Python benchmark instead.
+
+candidates:
+  - id: cand-01
+    slug: pallets/click
+    url: https://github.com/pallets/click
+    language: Python
+    license_spdx: BSD-3-Clause
+    license_verified_date: "2026-12-24"
+    license_source: github_repository_metadata_search
+    role: seen_repo_evolution
+    selection_status: candidate_not_cloned
+    pinned_commit_chain_range: null  # to be resolved in Phase 02-04
+    archive_sha256: null
+    planned_exclusions:
+      - "docs/**"
+      - "tests/fixtures/**"
+      - "*.rst"
+      - "*.md"
+    notes: Rich first-parent history, classes, decorators, nested helpers.
+
+  - id: cand-02
+    slug: encode/httpx
+    url: https://github.com/encode/httpx
+    language: Python
+    license_spdx: BSD-3-Clause
+    license_verified_date: "2026-12-24"
+    license_source: github_repository_metadata_search
+    role: seen_repo_evolution
+    selection_status: candidate_not_cloned
+    pinned_commit_chain_range: null
+    archive_sha256: null
+    planned_exclusions:
+      - "docs/**"
+      - "scripts/**"
+      - "*.md"
+    notes: Sync/async methods, typing overloads, clear refactors/renames/deletions.
+
+  - id: cand-03
+    slug: pytest-dev/pluggy
+    url: https://github.com/pytest-dev/pluggy
+    language: Python
+    license_spdx: MIT
+    license_verified_date: "2026-12-24"
+    license_source: github_repository_metadata_search
+    role: seen_repo_compact_and_b8_reference
+    selection_status: phase02_sample_ingested
+    pinned_commit_chain_range: "0484f3b0ac17c056a1ddcb0edf1cde924146b63f"
+    archive_sha256: null
+    planned_exclusions:
+      - "docs/**"
+      - "testing/**"
+      - "*.md"
+    notes: Compact repo suitable for tractable B8 full-retrain reference and ablation sweeps.
+
+  - id: cand-04
+    slug: pallets/itsdangerous
+    url: https://github.com/pallets/itsdangerous
+    language: Python
+    license_spdx: BSD-3-Clause
+    license_verified_date: "2026-12-24"
+    license_source: github_repository_metadata_search
+    role: unseen_repo_generalization_test_only
+    selection_status: candidate_not_cloned
+    pinned_commit_chain_range: null
+    archive_sha256: null
+    planned_exclusions:
+      - "docs/**"
+      - "*.md"
+    notes: Held out completely from training, replay, tuning, and calibration.
+
+  - id: cand-05
+    slug: python-attrs/attrs
+    url: https://github.com/python-attrs/attrs
+    language: Python
+    license_spdx: MIT
+    license_verified_date: "2026-12-24"
+    license_source: github_repository_metadata_search
+    role: reserve_candidate
+    selection_status: reserve_not_cloned
+    pinned_commit_chain_range: null
+    archive_sha256: null
+    planned_exclusions:
+      - "docs/**"
+      - "changelog.d/**"
+    notes: Reserve in case any primary candidate lacks sufficient change-type balance.
+
+redistribution_policy:
+  commit_third_party_source_in_stratum_repo: false
+  prefer_pinned_commit_checkout_scripts: true
+  allow_private_code_ingestion_in_phase_00: false
+  pretrained_contamination_disclosure: >
+    Open-weight code LMs (Qwen2.5-Coder) may have observed public repos during pretraining.
+    Zero-shot baseline B5 and newly authored delta/paraphrased queries quantify this risk.

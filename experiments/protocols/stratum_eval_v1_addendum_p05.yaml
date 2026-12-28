@@ -1,0 +1,82 @@
+# STRATUM Protocol Addendum — Phase 05 (`B6` STAIR-Style Retriever)
+# Frozen BEFORE B6 training or held-out evaluation.
+# Preserves v1/v2/v3 datasets, all 93 DB runs, and all 13 prior LoRA checkpoints untouched.
+
+addendum_id: stratum_eval_v1_addendum_p05
+parent_protocol_id: stratum_eval_v1
+parent_protocol_sha256: b49e841b0f08576d0f35adb71eb2aed408db1c509993a0fd50b0ebc742b2256d
+benchmark_dataset_id: stratum_py_real_v3
+benchmark_manifest_sha256: ae43e07ce815e62143085439ed6960ca094e7687ac979722539bc06af69dc666
+evaluation_label: repeated_public_repo_diagnostic_v3
+human_review_signoff_file: data/manifests/phase04_human_review_delta_signed_v3.json
+excluded_rejected_val_query_ids: ["q3_8a91ebd1b87f70ab"]
+status: pre_registered_before_b6_training
+created_date: "2026-12-26"
+
+model_pin:
+  base_model_id: Qwen/Qwen2.5-Coder-1.5B-Instruct
+  revision_sha: "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+  license: Apache-2.0
+  weights_format: safetensors
+  trust_remote_code: false
+  dtype: bfloat16
+  use_kernels: false
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+cpu_fixture_demo:
+  architecture: stratum_tiny_char_causal_lm_v1
+  license: Apache-2.0
+  dataset: stratum-fixture-py (C0-C4 ONLY, excluded from research claims)
+  purpose: offline_cpu_smoke_and_weight_learning_verification
+
+target_serialization:
+  format_version: stratum_addr_v1
+  target_field: qualified_address
+  prefix_prompt_delimiter: "\nADDRESS:"
+  leading_space_before_target: true
+  terminator: eos_token
+  disambiguation: authoritative_phase02_suffixes (#def-N, #overload-N)
+
+training_tasks:
+  indexing_source_to_address:
+    allowed_splits: ["pre_cutoff_seen_repo_train_commit_only"]
+    expected_count: 1374
+    epochs: 1
+  query_to_address:
+    allowed_splits: ["train"]
+    expected_count: 135
+    epochs_upsample: 3
+  forbidden: ["val", "test", "test_unseen_repo", "post_cutoff_commits", "unconsented_repos"]
+  batch_size: 4
+  total_epochs: 2
+  learning_rate: 3.0e-4
+  max_prompt_tokens: 256
+  seeds: [13, 42, 1337]
+
+decoding:
+  constrained:
+    method: prefix_trie_beam_search
+    beam_width: 5
+    top_k: 5
+    max_new_tokens: 64
+    score_types: ["raw_logprob_sum", "length_norm_logprob"]
+  raw_unconstrained_diagnostic:
+    method: greedy_unconstrained
+    max_new_tokens: 64
+
+abstention_calibration:
+  fit_split: val_only
+  exclude_rejected_row4: true
+  score_field: length_norm_logprob
+  objective: balanced_accuracy_min_answerable_recall_090
+
+comparability_disclosure: >
+  B6 matches B4 dsi_lineage_indexed on base model, revision, LoRA rank/alpha/dropout,
+  batch_size=4, 1,374 pre-cutoff indexing symbols, 135 x 3 train query pairs, 2 epochs,
+  lr=3e-4, and seeds [13,42,1337]. Unlike B4's opaque DOC_XXXXX IDs, B6 targets
+  authoritative structural qualified_address strings conditioned on path/hierarchy metadata.
+  Label-free top-level module directory hints appear in query prompts (never gold-selected).

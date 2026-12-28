@@ -1,0 +1,121 @@
+# STRATUM — Repository Ignore Rules
+# Protects secrets, private source snapshots, model weights, generated data, and local build artifacts.
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*credentials*.json
+*secrets*.yaml
+*secrets*.yml
+id_rsa*
+id_ed25519*
+
+# --- Local Project Tooling ---
+.tools/
+.python-install/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# --- Node / Frontend ---
+node_modules/
+apps/web/dist/
+apps/web/dist-ssr/
+apps/web/.vite/
+apps/web/coverage/
+apps/web/playwright-report/
+apps/web/test-results/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Private / Ingested Source Data & Generated Datasets ---
+data/generated/
+data/raw/
+data/repos/
+data/clones/
+data/private/
+data/cache/
+!data/README.md
+!data/manifests/**
+!data/fixtures/README.md
+data/fixtures/stratum-fixture-py/
+
+# --- Model Weights, Adapters, Tokenizers & Caches ---
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.gguf
+*.pkl
+*.pickle
+models/weights/
+models/checkpoints/
+models/adapters/
+models/cache/
+!models/README.md
+!models/manifests/**
+
+# --- Local Artifacts, Experiment Runs & ML Tracking ---
+artifacts/
+mlruns/
+mlartifacts/
+wandb/
+tensorboard/
+experiments/runs/
+experiments/tmp/
+*.faiss
+*.index
+
+# --- Databases & Backups ---
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+backups/
+pgdata/
+
+# --- Docker / Runtime ---
+docker-data/
+*.pid
+*.log
+logs/
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

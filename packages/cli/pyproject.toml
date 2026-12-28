@@ -1,0 +1,16 @@
+[project]
+name = "stratum-cli"
+version = "0.1.0"
+description = "Minimal CLI for STRATUM reusing stratum-sdk and /api/v1"
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "stratum-sdk",
+]
+
+[project.scripts]
+stratum = "stratum_cli.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

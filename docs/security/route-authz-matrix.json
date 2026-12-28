@@ -1,0 +1,214 @@
+{
+  "generated_at_utc": "2026-12-27T18:38:58.419494+00:00",
+  "openapi_paths": 31,
+  "total_operations": 34,
+  "classified_operations": 34,
+  "missing_operations": [],
+  "default_deny": true,
+  "operations": [
+    {
+      "method": "DELETE",
+      "path": "/api/v1/repositories/{repo_id}",
+      "auth": "member_owner_csrf",
+      "scope": "confirm_name_required"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "auth": "authenticated",
+      "scope": "own_user_only"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/evaluations",
+      "auth": "authenticated",
+      "scope": "authorized_repo_or_public"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/evaluations/{run_id}",
+      "auth": "authenticated_or_member",
+      "scope": "run_repo_scoped"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/evaluations/{run_id}/export",
+      "auth": "authenticated_or_member",
+      "scope": "safe_filename_csv_sanitized"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "auth": "authenticated",
+      "scope": "owner_or_authorized_repo"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/jobs/{job_id}",
+      "auth": "owner_or_member",
+      "scope": "job_id_scoped"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models",
+      "auth": "authenticated",
+      "scope": "verified_registry_metadata"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models/audits",
+      "auth": "authenticated",
+      "scope": "scoped_lifecycle_audits"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models/checkpoints",
+      "auth": "authenticated",
+      "scope": "verified_registry_metadata"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/models/checkpoints/{checkpoint_key}",
+      "auth": "authenticated",
+      "scope": "registry_key_no_raw_weights"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repositories",
+      "auth": "authenticated",
+      "scope": "authorized_memberships_filtered"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repositories/{repo_id}",
+      "auth": "member_viewer",
+      "scope": "repo_id_scoped"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repositories/{repo_id}/diff",
+      "auth": "member_viewer",
+      "scope": "same_repo_both_snapshots"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repositories/{repo_id}/snapshots",
+      "auth": "member_viewer",
+      "scope": "repo_id_scoped"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repositories/{repo_id}/snapshots/{commit_sha}/dynamic-memory",
+      "auth": "member_viewer",
+      "scope": "exact_repo_and_commit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repositories/{repo_id}/snapshots/{commit_sha}/structure",
+      "auth": "member_viewer",
+      "scope": "exact_repo_and_commit"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/repositories/{repo_id}/snapshots/{commit_sha}/symbols/{symbol_version_id}",
+      "auth": "member_viewer",
+      "scope": "composite_repo_commit_symbol_sha"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/retrieval/modes",
+      "auth": "authenticated",
+      "scope": "honest_runtime_readiness"
+    },
+    {
+      "method": "GET",
+      "path": "/health/live",
+      "auth": "public_minimal",
+      "scope": "liveness_only"
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "auth": "public_minimal",
+      "scope": "readiness_no_secrets"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "auth": "public_rate_limited",
+      "scope": "argon2id_session_issue"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "auth": "authenticated_csrf",
+      "scope": "own_session_revoke"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/evaluations",
+      "auth": "member_viewer_csrf",
+      "scope": "allowlisted_protocol_idempotent"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/diagnostics",
+      "auth": "authenticated_csrf",
+      "scope": "allowlisted_probe_only"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/{job_id}/cancel",
+      "auth": "owner_or_maintainer_csrf",
+      "scope": "cooperative_cancel"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/jobs/{job_id}/retry",
+      "auth": "owner_or_maintainer_csrf",
+      "scope": "immutable_new_job_row"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/models/{checkpoint_id}/promote",
+      "auth": "admin_or_owner_csrf",
+      "scope": "cas_epoch_val_gate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/models/{checkpoint_id}/rollback",
+      "auth": "admin_or_owner_csrf",
+      "scope": "cas_epoch_compatible_tuple"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repositories",
+      "auth": "authenticated_csrf",
+      "scope": "server_assigned_owner"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/repositories/{repo_id}/sync",
+      "auth": "member_maintainer_csrf",
+      "scope": "first_parent_allowlisted"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/retrieval/query",
+      "auth": "member_viewer_csrf",
+      "scope": "exact_snapshot_post_validated"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/training/consolidations",
+      "auth": "admin_or_owner_csrf",
+      "scope": "consented_repo_gpu_lease"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/training/runs",
+      "auth": "admin_or_owner_csrf",
+      "scope": "consented_repo_gpu_lease"
+    }
+  ]
+}

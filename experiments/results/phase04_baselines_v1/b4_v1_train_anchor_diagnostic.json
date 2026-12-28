@@ -1,0 +1,64 @@
+{
+  "checkpoint": "artifacts\\checkpoints\\b4_dsi_seed42",
+  "note": "TRAIN-ANCHOR SANITY DIAGNOSTIC ONLY \u2014 NOT a generalization metric.",
+  "train_query_count": 120,
+  "tokenization_roundtrip_ok": "120/120",
+  "exact_gold_id_match": 49,
+  "exact_gold_id_accuracy": 0.4083,
+  "valid_known_opaque_id_count": 118,
+  "unlearned_doc_id_count": 2,
+  "malformed_count": 0,
+  "empty_count": 0,
+  "samples": [
+    {
+      "gold": "DOC_00001",
+      "pred": "DOC_00013",
+      "raw": "DOC_00013"
+    },
+    {
+      "gold": "DOC_00002",
+      "pred": "DOC_00016",
+      "raw": "DOC_00016"
+    },
+    {
+      "gold": "DOC_00003",
+      "pred": "DOC_00013",
+      "raw": "DOC_00013"
+    },
+    {
+      "gold": "DOC_00004",
+      "pred": "DOC_00004",
+      "raw": "DOC_00004"
+    },
+    {
+      "gold": "DOC_00005",
+      "pred": "DOC_00004",
+      "raw": "DOC_00004"
+    },
+    {
+      "gold": "DOC_00006",
+      "pred": "DOC_00016",
+      "raw": "DOC_00016"
+    },
+    {
+      "gold": "DOC_00007",
+      "pred": "DOC_00019",
+      "raw": "DOC_00019"
+    },
+    {
+      "gold": "DOC_00008",
+      "pred": "DOC_00009",
+      "raw": "DOC_00009"
+    },
+    {
+      "gold": "DOC_00009",
+      "pred": "DOC_00008",
+      "raw": "DOC_00008"
+    },
+    {
+      "gold": "DOC_00010",
+      "pred": "DOC_00021",
+      "raw": "DOC_00021"
+    }
+  ]
+}

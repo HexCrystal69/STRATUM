@@ -1,0 +1,145 @@
+# STRATUM Protocol Addendum — Phase 09 (Final Scientific Evaluation, Ablations & Analysis)
+# Frozen BEFORE Stage B final held-out evaluation runs.
+# Stage B is BLOCKED until Prayas Kar records explicit human review sign-off on
+# data/manifests/phase09_human_review_packet_v1.md / phase09_human_review_template_v1.json.
+
+addendum_id: stratum_eval_v1_addendum_p09
+parent_protocol_id: stratum_eval_v1
+parent_protocol_sha256: b49e841b0f08576d0f35adb71eb2aed408db1c509993a0fd50b0ebc742b2256d
+adr_reference: docs/adr/ADR-0014-phase09-final-benchmark-and-evaluation-plan.md
+status: stage_a_frozen_awaiting_human_review
+created_date: "2026-12-26"
+
+preservation:
+  readme_lf_sha256: b1702f3c1f0cc03033205207b82d48aee6b5da975cebae9b321c0f8ac2ef4cbf
+  v1_manifest_sha256: eff7ba0d62e43d285be79d6413bef7c4c7edbf728e649ff4f9078479308960b6
+  v2_manifest_sha256: 2f9c9a23bae0c38d3ca2024990f4ed287327bc708cc6bc33679c28219aea5e3b
+  v3_manifest_sha256: ae43e07ce815e62143085439ed6960ca094e7687ac979722539bc06af69dc666
+  v3_diagnostic_only: true
+  preserved_prior_evaluation_runs: 120
+  preserved_prior_model_checkpoints: 8
+
+non_goals:
+  - phase10_release_hardening_and_scans
+  - phase11_packaging_and_git_publication
+  - post_hoc_threshold_modification
+  - modifying_or_overwriting_v1_v2_v3_or_prior_runs
+
+dataset_design:
+  dataset_id: stratum_py_real_final_v1
+  corpus_source: data/generated/phase04_v3/corpus.jsonl
+  corpus_sha256: 3351290f1e14ede6b253c818ef86fd5f4c02cc101bf11da3336531b5b5869032
+  corpus_candidate_count: 4230
+  authorship_disclosure: ai_authored_behavioral_paraphrases_pending_human_sample_review
+  synthetic_fixture_excluded: true
+  repositories:
+    - id: cand-01
+      slug: pallets/click
+      license: BSD-3-Clause
+      role: seen_repo
+      snapshots:
+        s0: "6ec99f89261b32f8a50848786eca055e1967659f"
+        s1: "61b69e967e525bd502f5bf42def4d551e761fe0e"
+        s2: "433aba86a63681012bf7173a8881d3aca0ecc9e8"
+    - id: cand-02
+      slug: encode/httpx
+      license: BSD-3-Clause
+      role: seen_repo
+      snapshots:
+        s0: "6212e8fa3bf90154b891c7721f6d29737caac861"
+        s1: "4fb9528c2f5ac000441c3634d297e77da23067cd"
+        s2: "e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+    - id: cand-03
+      slug: pytest-dev/pluggy
+      license: MIT
+      role: seen_repo_b8_tractable_reference
+      snapshots:
+        s0: "54fb4ddda7d0e0dc9dde12fa5cebb9ae13d8cff9"
+        s1: "83ecca46129a375743c3f58696a3261ba24bd5e6"
+        s2: "0484f3b0ac17c056a1ddcb0edf1cde924146b63f"
+    - id: cand-04
+      slug: pallets/itsdangerous
+      license: BSD-3-Clause
+      role: test_unseen_repo
+      allow_parametric_training: false
+      snapshots:
+        s0: "672971d66a2ef9f85151e53283113f33d642dabd"
+  splits:
+    val:
+      role: calibration_and_threshold_selection_only
+      tuning_allowed: true
+    test:
+      role: final_frozen_evaluation_seen_repos_with_temporal_pairs
+      tuning_allowed: false
+    test_unseen_repo:
+      role: final_frozen_evaluation_unseen_repo_pallets_itsdangerous
+      tuning_allowed: false
+  categories:
+    - hard_semantic_unchanged_s0
+    - hard_semantic_unchanged_s2
+    - hard_semantic_modified
+    - hard_semantic_added
+    - hard_semantic_moved_or_renamed
+    - temporal_deleted_present_at_s0
+    - temporal_deleted_absent_at_s2
+    - temporal_not_yet_absent_at_s0
+    - temporal_not_yet_present_at_s2
+    - unseen_repo_hard_semantic
+    - out_of_scope_negative
+  pair_isolation_rule: before_and_after_pairs_share_query_family_id_and_stay_in_same_split
+  leakage_thresholds:
+    max_raw_token_jaccard_cross_split: 0.65
+    max_raw_token_jaccard_vs_v1_v2_v3: 0.65
+    max_docstring_longest_common_ngram: 5
+    forbid_destructive_placeholder_masks: true
+    forbid_exact_symbol_name_in_hard_semantic: true
+    forbid_exact_file_path_in_hard_semantic: true
+    forbid_duplicate_family_across_splits: true
+  review_packet:
+    target_rows: 28
+    packet_path: data/manifests/phase09_human_review_packet_v1.md
+    template_path: data/manifests/phase09_human_review_template_v1.json
+    absence_evidence_path: data/manifests/phase09_absence_evidence_v1.json
+
+stage_b_evaluation_matrix:
+  seeds_stochastic: [13, 42, 1337]
+  deterministic_methods: [B1, B2, B3, B5]
+  stochastic_methods: [B4, B6, B7, B8, P1]
+  ablations:
+    - A1_no_structure
+    - A2_no_dynamic
+    - A3_fixed_router
+    - A4_no_replay
+    - A5_no_trie_diag
+  b8_reference_repo: cand-03
+  reuse_existing_verified_checkpoints:
+    B6: [b6_stair_v3_seed13, b6_stair_v3_seed42, b6_stair_v3_seed1337]
+    justification: exact_s0_cutoff_and_zero_query_overlap_with_phase09_final_v1
+  compute_budget:
+    gpu: "NVIDIA GeForce RTX 5070 Ti 16 GB"
+    peak_training_vram_gb_max: 13.0
+    max_single_consolidation_minutes: 30
+    total_benchmark_gpu_hours_max: 24
+    estimated_stage_b_wall_minutes: 60
+
+statistics:
+  bootstrap_seed: 2026
+  bootstrap_iterations: 10000
+  confidence_level: 0.95
+  resampling_unit: query_family_id
+  paired_tests: [wilcoxon_signed_rank, mcnemar_binary]
+  multiple_comparison_correction: holm_bonferroni
+  hypotheses:
+    H1_acquisition: "P1 vs B6 on changed_symbols_test, recall_at_5: delta_pp > 10.0 AND paired_ci95_low > 0.0"
+    H2_retention: "P1 vs B7 on unchanged_symbols_test, retention_loss_pp: loss_p1 < loss_b7 AND paired_ci95_excludes_zero AND loss_p1 <= 2.0"
+    H3_version_consistency: "P1_published vs A5_raw: published_version_violations == 0"
+    H4_update_economics: "P1 vs B8 on cand-03: dynamic_index_time < 0.05 * full_retrain_time AND consolidation_time < 0.35 * full_retrain_time"
+  negative_results_policy: report_all_metrics_cis_failures_and_confounds_without_posthoc_edits
+
+deviations_from_phase00:
+  - id: DEV-P09-01
+    description: "Stage A queries are AI-authored behavioral paraphrases with a 28-row stratified human review sample rather than multi-annotator crowdsourcing."
+  - id: DEV-P09-02
+    description: "Public GitHub repositories may appear in Qwen2.5-Coder-1.5B-Instruct pretraining; test_unseen_repo denotes unseen by STRATUM fine-tuned adapters and dynamic indexes."
+  - id: DEV-P09-03
+    description: "B4/B6/B7/P1 consolidation updates evaluate source-to-address continual indexing strictly without test queries or future snapshots."

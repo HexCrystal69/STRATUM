@@ -1,0 +1,90 @@
+# STRATUM Protocol Addendum — Phase 07 (Adaptive Routing, Replay, Selective Consolidation & Lifecycle)
+# Frozen BEFORE any Phase 07 training, router selection, or promotion evaluations.
+# Preserves v1/v2/v3 datasets, 120 prior evaluation_runs, and 4 original model_checkpoints untouched.
+
+addendum_id: stratum_eval_v1_addendum_p07
+parent_protocol_id: stratum_eval_v1
+parent_protocol_sha256: b49e841b0f08576d0f35adb71eb2aed408db1c509993a0fd50b0ebc742b2256d
+phase05_addendum_sha256: 4ecfccbec8eaed397c56a3c846a1d6c5ded90922a73e59873b410b92b82ced65
+status: pre_registered_before_phase07_runs
+created_date: "2026-12-26"
+
+non_goals:
+  - phase08_full_ui_cli_sdk
+  - phase09_final_hard_semantic_benchmark_claims
+  - phase10_release_hardening
+  - phase11_delivery
+  - b8_full_retrain_claim
+
+parent_checkpoint:
+  checkpoint_key: b6_stair_v3_seed42
+  base_model_id: Qwen/Qwen2.5-Coder-1.5B-Instruct
+  base_model_revision: "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+  adapter_safetensors_sha256: "5c85d21a6b0e2300746639b1b28db5a87d45d62aca4d589194c21edba12a217b"
+  target_format_version: stratum_addr_v1
+
+adaptation_setting:
+  repository_slug: encode/httpx
+  license: BSD-3-Clause
+  source_anchor_sha: "6212e8fa3bf90154b891c7721f6d29737caac861"
+  source_update_target_sha: "4fb9528c2f5ac000441c3634d297e77da23067cd"
+  allowed_update_task: source_to_address_indexing_only
+  forbidden_in_update_and_replay:
+    - val_queries_or_qrels
+    - test_queries_or_qrels
+    - test_unseen_repo_pallets_itsdangerous
+    - post_update_snapshot_e347fb5e93
+    - rejected_row4_q3_8a91ebd1b87f70ab
+
+replay_policy:
+  sampler_version: stratified_replay_v1
+  seed: 42
+  max_examples: 120
+  max_tokens: 16384
+  strata: ["repository_slug", "task_kind", "symbol_kind"]
+  exclude_deleted_or_revoked: true
+
+consolidation_trigger_policy:
+  policy_version: consolidation_policy_v1
+  min_dynamic_members: 5
+  min_change_ratio: 0.01
+  max_update_steps: 200
+  max_vram_mb: 12000
+  single_gpu_lease_ttl_seconds: 600
+
+training_comparison:
+  arms:
+    - B6_static_parent
+    - B7_naive_no_replay
+    - B7_naive_matched_steps
+    - P1_selective_with_replay
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+  batch_size: 4
+  lr: 1.0e-4
+  epochs: 2
+  seeds: [42] # single matched engineering seed disclosed honestly; 3-seed full study reserved for Phase 09
+
+adaptive_router:
+  policy_version: router_policy_v1
+  calibration_split: val_only_ex_row4
+  objective: "mrr_at_10 + 0.25 * no_answer_recall"
+  candidate_grid:
+    dyn_strong_score: [3.0, 5.0, 7.0]
+    dyn_strong_margin: [0.5, 1.5, 2.5]
+    param_abstain_lnorm: [-1.8, -1.5, -1.2]
+    w_dynamic_dual: [1.0, 1.5, 2.0]
+  rrf_k0: 60
+  zero_test_tuning: true
+
+promotion_gates:
+  gate_version: promotion_gate_v1
+  require_checksum_verified: true
+  require_compatibility_match: true
+  require_zero_published_violations: true
+  max_val_retention_loss_pp: 5.0
+  min_val_acquisition_r1_delta_pp: -2.0
+  allow_force_promote: false

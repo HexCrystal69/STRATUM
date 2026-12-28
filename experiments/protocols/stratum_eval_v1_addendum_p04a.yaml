@@ -1,0 +1,87 @@
+# STRATUM Protocol Addendum — Phase 04A (Frozen Before v2 Generation & Evaluation)
+# Parent frozen protocol: experiments/protocols/stratum_eval_v1.yaml
+#   SHA-256: b49e841b0f08576d0f35adb71eb2aed408db1c509993a0fd50b0ebc742b2256d
+# Purpose: Preserve dataset v1 and all 15 v1 results untouched while resolving audit items:
+#   1. Disjoint val/test/test_unseen_repo no-answer families + real val no-answer calibration set.
+#   2. Strict cross-split near-duplicate audit across ALL split pairs (not train-only).
+#   3. Balanced hash-order candidate sampling (eliminating alphabetical B5 cap bias).
+#   4. Separate reporting of seen_lineage_new_query vs post_cutoff_new_symbol slices.
+#   5. Fair B4 lineage-resolved opaque-ID diagnostic variant (distinct from strict v1 B4).
+#   6. Full stochastic seed matrix [13, 42, 1337] for B4; deterministic proof for B1/B2/B3/B5.
+
+addendum_id: stratum_eval_v1_addendum_p04a
+parent_protocol_id: stratum_eval_v1
+parent_protocol_sha256: b49e841b0f08576d0f35adb71eb2aed408db1c509993a0fd50b0ebc742b2256d
+dataset_id: stratum_py_real_v2
+status: pre_registered_before_v2_evaluation
+created_date: "2026-12-26"
+
+preservation_rules:
+  preserve_v1_dataset_manifest_sha256: eff7ba0d62e43d285be79d6413bef7c4c7edbf728e649ff4f9078479308960b6
+  preserve_v1_results_dir: experiments/results/phase04_baselines_v1
+  preserve_v1_db_runs: 15
+  label_reused_repos_honestly: true
+  note: >
+    Because v1 metrics on the same 4 public repositories were already inspected,
+    v2 held-out metrics are labeled 'repeated_public_repo_diagnostic_v2' rather than
+    'untouched_final_blind_test'. Original hypotheses H1-H4 and Phase 05+ gates remain unchanged.
+
+seeds:
+  training_and_stochastic: [13, 42, 1337]
+  deterministic_proof_methods: [bm25, dense, hybrid, zero_shot_structural]
+  sampling_seed: 42
+  bootstrap_resampling: 2026
+  bootstrap_iterations: 10000
+
+split_and_leakage_policy:
+  chronology_rule: explicit_first_parent_chain_only
+  isolate_query_family_id_across_all_splits: true
+  check_near_duplicates_all_split_pairs_jaccard_max: 0.80
+  disjoint_no_answer_templates_across_val_test_unseen: true
+  val_no_answer_min_count: 10
+  test_no_answer_min_count: 10
+  test_unseen_no_answer_min_count: 6
+  canonical_line_endings: LF
+
+evaluation_slices:
+  - seen_lineage_new_query: >
+      Target lineage existed at the pre-cutoff train commit (unchanged/modified/moved),
+      queried with a fresh held-out query text/family never present in train.
+  - post_cutoff_new_symbol: >
+      Target lineage was added after the pre-cutoff train commit; legitimately outside
+      any static pre-cutoff parametric index.
+  - no_answer_out_of_scope: >
+      Out-of-domain technical queries with zero valid match in the repository.
+  - no_answer_deleted_or_absent: >
+      Real repository-scoped symbol concepts absent/removed in the pinned snapshot.
+  - lexical_classes: [paraphrased_doc, lexical_structural, low_overlap_hard, out_of_scope, absent_in_snapshot]
+
+abstention_calibration:
+  fit_split: val_only
+  methods_with_scores: [bm25, dense, hybrid]
+  objective: maximize_f1_balanced_accuracy_on_val_answerable_vs_no_answer
+  constraint_min_answerable_recall_on_val: 0.90
+  tie_breaker: lowest_false_accept_rate_on_val_no_answer
+  generative_methods_policy: >
+    B4/B5 abstain transparently when mandatory snapshot/identifier post-validation rejects
+    all emitted candidates; no heuristic score fabrication is applied.
+
+baseline_variants:
+  B4_dsi_strict_v1_compat: >
+    Matches v1 definition: opaque DOC_XXXXX IDs assigned strictly to train-query symbol_version_ids
+    (commit-specific). Expected to reject post-cutoff snapshots cleanly (negative baseline).
+  B4_dsi_lineage_indexed: >
+    Separately tagged fair diagnostic variant: indexes opaque DOC_XXXXX IDs for ALL active symbols
+    in the pre-cutoff train commit snapshots (document-to-ID indexing only, zero val/test queries!)
+    and resolves predicted opaque IDs via authorized stable lineage -> exact target-snapshot
+    symbol_version_id (rejecting deleted/unknown/unseen symbols cleanly).
+  B5_zero_shot_structural: >
+    Greedy base Qwen2.5-Coder-1.5B-Instruct (no fine-tuning) with deterministic bounded
+    symbol-address outline (max_ctx_symbols=120, disclosed honestly with exact in_top120 vs
+    out_top120 exposure reporting; no label-aware prompt pruning).
+
+human_review:
+  consolidated_packet: data/manifests/phase04_human_review_packet_v2.md
+  response_template: data/manifests/phase04_human_review_response_template.json
+  min_stratified_samples: 24
+  require_actual_human_signoff_for_pass: true
