@@ -8,6 +8,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data" / "generated" / "phase09_final_v1"
 MANIFEST_DIR = ROOT / "data" / "manifests"
@@ -50,16 +52,21 @@ def test_phase09_manifest_and_file_hashes_match() -> None:
     assert manifest["human_review_status"] == "pending_human_review"
     assert manifest["synthetic_fixture_excluded"] is True
 
-    assert _sha256_raw(DATA_DIR / "corpus.jsonl") == manifest["corpus_jsonl_sha256"]
-    assert _sha256_raw(DATA_DIR / "queries.jsonl") == manifest["queries_jsonl_sha256"]
     assert _sha256_raw(MANIFEST_DIR / "phase09_absence_evidence_v1.json") == manifest["absence_evidence_sha256"]
 
     core = {k: v for k, v in manifest.items() if k != "manifest_sha256"}
     recomputed = hashlib.sha256(json.dumps(core, sort_keys=True).encode("utf-8")).hexdigest()
     assert recomputed == manifest["manifest_sha256"]
 
+    if not (DATA_DIR / "corpus.jsonl").is_file() or not (DATA_DIR / "queries.jsonl").is_file():
+        pytest.skip("Gitignored data/generated/phase09_final_v1 JSONL files not present in CI checkout.")
+    assert _sha256_raw(DATA_DIR / "corpus.jsonl") == manifest["corpus_jsonl_sha256"]
+    assert _sha256_raw(DATA_DIR / "queries.jsonl") == manifest["queries_jsonl_sha256"]
+
 
 def test_phase09_zero_leakage_and_pair_isolation() -> None:
+    if not (DATA_DIR / "queries.jsonl").is_file():
+        pytest.skip("Gitignored data/generated/phase09_final_v1/queries.jsonl not present in CI checkout.")
     queries = [json.loads(line) for line in (DATA_DIR / "queries.jsonl").open("r", encoding="utf-8")]
     assert len(queries) == 133
 
@@ -126,6 +133,8 @@ def test_phase09_absence_evidence_and_review_template_integrity() -> None:
     assert all(r["reviewer"] == "" for r in tpl["rows"])
 
     # Every review row query_sha256 matches actual query_text in queries.jsonl
+    if not (DATA_DIR / "queries.jsonl").is_file():
+        pytest.skip("Gitignored data/generated/phase09_final_v1/queries.jsonl not present in CI checkout.")
     qmap = {
         json.loads(line)["query_id"]: json.loads(line)
         for line in (DATA_DIR / "queries.jsonl").open("r", encoding="utf-8")

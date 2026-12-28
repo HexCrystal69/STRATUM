@@ -48,6 +48,9 @@ jobs:
           STRATUM_DATABASE_URL: postgresql+psycopg://stratum_test:stratum_ci_ephemeral_password@127.0.0.1:5432/stratum_test
         run: uv run alembic -c db/alembic.ini upgrade head
 
+      - name: Generate deterministic fixture repo (stratum-fixture-py)
+        run: uv run python scripts/generate_fixture.py
+
       - name: Run unit, contract, and PostgreSQL integration tests
         env:
           STRATUM_DATABASE_URL: postgresql+psycopg://stratum_test:stratum_ci_ephemeral_password@127.0.0.1:5432/stratum_test
